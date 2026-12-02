@@ -70,9 +70,90 @@
     deck.classList.add('is-shut');
     new IntersectionObserver(function (entries, io) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { deck.classList.remove('is-shut'); io.disconnect(); }
+        if (en.isIntersecting) { deck.classList.remove('is-shut'); io.disconnect(); hint(); }
       });
     }, { threshold: 0.3 }).observe(deck);
+  }
+
+  /* The fan is a hand of cards, so it can be dealt through. It opened once and
+     then sat there, and on a phone - where there is no hover to lift a card -
+     the owner called it a static picture. Swipe it, tap a print to bring it to
+     the front, or use the arrows; the prints change places and the fan keeps
+     its shape. Each card's slot is the --i the stylesheet already fans by. */
+  if (deck) {
+    var cards = all('.deck-card', deck), count = cards.length, half = (count - 1) / 2;
+    var front = Math.floor(half), dots = [];
+    var deal = function () {
+      cards.forEach(function (c, k) {
+        var slot = ((k - front) % count + count) % count;
+        if (slot > half) slot -= count;
+        c.style.setProperty('--i', slot);
+      });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === front); });
+    };
+    var turn = function (by) {
+      deck.classList.remove('is-shut');
+      deck.classList.add('is-live');                 /* no opening stagger on a turn */
+      front = ((front + by) % count + count) % count;
+      deal();
+    };
+
+    /* arrows and a row of marks: the keyboard's way in, and the sign that it moves */
+    var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var bar = document.createElement('div'); bar.className = 'deck-ctrl';
+    var mk = function (label, by) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'deck-arrow' + (by > 0 ? ' is-next' : '');
+      b.setAttribute('aria-label', label); b.innerHTML = ARROW;
+      b.addEventListener('click', function () { turn(by); });
+      return b;
+    };
+    var marks = document.createElement('span'); marks.className = 'deck-ticks'; marks.setAttribute('aria-hidden', 'true');
+    cards.forEach(function () { var d = document.createElement('i'); marks.appendChild(d); dots.push(d); });
+    bar.appendChild(mk('Previous photograph', -1)); bar.appendChild(marks); bar.appendChild(mk('Next photograph', 1));
+    deck.parentNode.insertBefore(bar, deck.nextSibling);
+    all('img', deck).forEach(function (im) { im.draggable = false; });
+    deal();
+
+    /* the hand follows the finger, then settles on the next print */
+    var down = null;
+    deck.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      down = { x: e.clientX, y: e.clientY, id: e.pointerId, card: e.target.closest && e.target.closest('.deck-card'), moved: false };
+    });
+    deck.addEventListener('pointermove', function (e) {
+      if (!down || e.pointerId !== down.id) return;
+      var dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (!down.moved) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+        down.moved = true;
+        try { deck.setPointerCapture(down.id); } catch (err) {}
+        if (!reduce) deck.classList.add('is-dragging');
+      }
+      if (!reduce) deck.style.setProperty('--drag', (dx * 0.55).toFixed(1) + 'px');
+    });
+    var release = function (e) {
+      if (!down || e.pointerId !== down.id) return;
+      var d = down, dx = e.clientX - d.x; down = null;
+      deck.classList.remove('is-dragging');
+      deck.style.setProperty('--drag', '0px');
+      if (e.type === 'pointercancel') return;       /* the page took the gesture to scroll */
+      if (d.moved) { if (Math.abs(dx) > 28) turn(dx < 0 ? 1 : -1); return; }
+      if (!d.card) return;
+      /* a tap: that print comes to the front; the front print hands over to the next */
+      var slot = +d.card.style.getPropertyValue('--i');
+      turn(slot === 0 ? 1 : slot);
+    };
+    deck.addEventListener('pointerup', release);
+    deck.addEventListener('pointercancel', release);
+  }
+  /* once, on a touch screen: the hand shifts and comes back, so it is plain that it moves */
+  function hint() {
+    if (reduce || !deck || !window.matchMedia('(hover: none)').matches) return;
+    setTimeout(function () {
+      if (deck.classList.contains('is-live')) return;
+      deck.style.setProperty('--drag', '-26px');
+      setTimeout(function () { if (!deck.classList.contains('is-dragging')) deck.style.setProperty('--drag', '0px'); }, 420);
+    }, 950);
   }
 
   /* ---------------------------------------------------------- the count

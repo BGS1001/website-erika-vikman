@@ -292,7 +292,10 @@ opening; it is no longer the only scene (js/scenes.js).
   figures from her career (2016, 99, #1, 115, 196), each counted up by the
   scroll itself, with a taped print beside them changing. Every figure was
   already stated elsewhere on the site.
-- **The deck** — replaces the pinned rail, which held the phone homepage still
+- **The deck** — it is dealt through: swipe it, tap a print to bring it to the
+  front, or use the arrows under it; the prints change places and the fan
+  keeps its shape. (It used to open once and then sit there, which on a phone
+  is a static picture.) It replaces the pinned rail, which held the phone homepage still
   for a third of its length and stretched 600px photographs to twice their
   size. Five prints fanned like a hand of cards, at a width their files fill.
 - **The count** — days, hours, minutes and seconds to the next tour date, in

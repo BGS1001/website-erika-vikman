@@ -22,6 +22,7 @@
      took bandwidth from it and pushed LCP out by ~700ms. font-display: swap
      lets the text arrive in the fallback and change under you instead. -->
 <link rel="preload" as="image" href="assets/img/live-mic-stand.jpg" fetchpriority="high">
+<script>try{if(sessionStorage.getItem('ev-iris')){sessionStorage.removeItem('ev-iris');document.documentElement.classList.add('iris-in')}}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}
@@ -89,6 +90,7 @@
     <h2 class="section-title">Finland now.<br><em>Europe next.</em></h2>
     <p class="section-lede">In March 2027, the <strong class="hi">first European headline tour</strong> through Germany, the Netherlands, and the UK.</p>
 
+    <div class="countdown" data-countdown hidden></div>
     <h3 class="tour-year">2026 <small>Festival summer, Helsinki &amp; Amsterdam</small></h3>
     <ol class="tour-list">
       <li class="tour-row is-past" data-date="2026-08-23">
@@ -265,6 +267,7 @@
 <script src="js/media-catalog.js" defer></script>
 <script src="js/media.js" defer></script>
 <script src="js/wow.js" defer></script>
+<script src="js/scenes.js" defer></script>
 <script src="js/main.js" defer></script>
 <script>
   window.addEventListener("DOMContentLoaded", function () {

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Scenes — the homepage stops being a column of sections
+   ==========================================================================
+   Borrowed in structure from the best sports-brand sites, rebuilt out of her
+   own material:
+
+     the numbers   a pinned sheet where five figures from her career are
+                   counted up by the scroll, with the plate beside them changing
+     the deck      five prints fanned like a hand of cards, in place of a rail
+                   that held the page still for a third of its length
+     the count     days, hours, minutes, seconds to the next date on the tour
+     the iris      every page change goes through the O, the way the site opens
+
+   Every one of them is an enhancement over a page that is complete without
+   it: with no JS, or with reduced motion, the numbers are a printed list, the
+   deck is simply open, the count is absent and links are plain links.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var all = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+
+  /* ------------------------------------------------------- the numbers */
+  var stats = document.querySelector('[data-stats]');
+  if (stats && !reduce) {
+    var items = all('.stat', stats);
+    var plates = all('.stats-plates img', stats);
+    var ticks = all('.stats-ticks i', stats);
+    var nums = items.map(function (li) {
+      var el = li.querySelector('.stat-num');
+      return { el: el, to: parseFloat(li.getAttribute('data-to')), from: parseFloat(li.getAttribute('data-from') || '0'), pre: li.getAttribute('data-pre') || '' };
+    });
+    stats.style.setProperty('--beats', items.length);
+    stats.classList.add('is-live');
+    var active = -1, queued = false;
+    var paintStats = function () {
+      queued = false;
+      var r = stats.getBoundingClientRect();
+      var p = clamp(-r.top / Math.max(1, r.height - window.innerHeight), 0, 0.9999);
+      var f = p * items.length, i = Math.floor(f), t = f - i;
+      if (i !== active) {
+        active = i;
+        items.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+        plates.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+        ticks.forEach(function (tk, k) { tk.classList.toggle('is-on', k <= i); });
+      }
+      /* the figure is counted by the scroll itself, so it runs backwards too */
+      var n = nums[i];
+      if (!isNaN(n.to)) {
+        var e = 1 - Math.pow(1 - clamp(t / 0.5, 0, 1), 3);
+        n.el.textContent = n.pre + Math.round(n.from + (n.to - n.from) * e);
+      }
+    };
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(paintStats); }
+    }, { passive: true });
+    window.addEventListener('resize', paintStats);
+    paintStats();
+  }
+
+  /* ----------------------------------------------------------- the deck */
+  var deck = document.querySelector('[data-deck]');
+  if (deck && !reduce && 'IntersectionObserver' in window) {
+    deck.classList.add('is-shut');
+    new IntersectionObserver(function (entries, io) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { deck.classList.remove('is-shut'); io.disconnect(); }
+      });
+    }, { threshold: 0.3 }).observe(deck);
+  }
+
+  /* ---------------------------------------------------------- the count
+     Runs after DOMContentLoaded because js/main.js is what decides which
+     date is next, and it is deferred behind this file. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var slot = document.querySelector('[data-countdown]');
+    var next = document.querySelector('.tour-row.next');
+    if (!slot || !next) return;
+    var time = next.querySelector('time[datetime]');
+    var iso = ((time && time.getAttribute('datetime')) || next.getAttribute('data-date') || '').split('-');
+    if (iso.length !== 3) return;
+    var target = new Date(+iso[0], +iso[1] - 1, +iso[2]).getTime();
+    var head = next.querySelector('h3, h4');
+    var place = next.querySelector('.tour-info > span');
+    var venue = head && head.firstChild ? head.firstChild.textContent.trim() : '';
+    var city = place && place.firstChild ? place.firstChild.textContent.trim() : '';
+    var when = new Date(target).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    var label = document.createElement('p');
+    label.className = 'cd-label';
+    label.textContent = [venue, city, when].filter(Boolean).join(' · ');
+    var row = document.createElement('div');
+    row.className = 'cd-row';
+    row.setAttribute('aria-hidden', 'true');
+    var cells = ['days', 'hrs', 'min', 'sec'].map(function (unit) {
+      var cell = document.createElement('span'); cell.className = 'cd-cell';
+      var num = document.createElement('b'); num.className = 'cd-num';
+      var cap = document.createElement('i'); cap.textContent = unit;
+      cell.appendChild(num); cell.appendChild(cap); row.appendChild(cell);
+      return num;
+    });
+    slot.appendChild(label); slot.appendChild(row);
+    slot.setAttribute('role', 'timer');
+    slot.hidden = false;
+
+    var pad = function (v, n) { v = String(v); while (v.length < n) v = '0' + v; return v; };
+    var tick = function () {
+      var ms = target - Date.now();
+      if (ms <= 0) { slot.hidden = true; clearInterval(timer); return; }
+      var s = Math.floor(ms / 1000);
+      var vals = [pad(Math.floor(s / 86400), 2), pad(Math.floor(s % 86400 / 3600), 2), pad(Math.floor(s % 3600 / 60), 2), pad(s % 60, 2)];
+      cells.forEach(function (num, k) {
+        if (num.textContent === vals[k]) return;
+        num.textContent = vals[k];
+        if (reduce) return;
+        num.classList.remove('is-tick'); void num.offsetWidth; num.classList.add('is-tick');
+      });
+      slot.setAttribute('aria-label', 'Next show in ' + (+vals[0]) + ' days: ' + label.textContent);
+    };
+    tick();
+    var timer = setInterval(tick, 1000);
+  });
+
+  /* ----------------------------------------------------------- the iris
+     A page change closes down to the counter of the O and the next page opens
+     out of it - the same shape the site is entered through. Capped at about
+     0.3s each way: this runs on every link, so it is a transition, not a film. */
+  if (!reduce) {
+    var iris = null;
+    var HOLE = { hw: 21, hh: 24, r: 16 };           /* the O, as js/portal.js measures it */
+    var ring = function (cx, cy, s) {
+      var hw = HOLE.hw * s, hh = HOLE.hh * s, r = Math.min(HOLE.r * s, hw, hh);
+      var corners = [[cx + hw - r, cy - hh + r, -90], [cx + hw - r, cy + hh - r, 0], [cx - hw + r, cy + hh - r, 90], [cx - hw + r, cy - hh + r, 180]];
+      var pts = [];
+      for (var c = 0; c < 4; c++) for (var k = 0; k <= 5; k++) {
+        var a = (corners[c][2] + 90 * k / 5) * Math.PI / 180;
+        pts.push((corners[c][0] + r * Math.cos(a)).toFixed(1) + 'px ' + (corners[c][1] + r * Math.sin(a)).toFixed(1) + 'px');
+      }
+      pts.push(pts[0]);
+      return pts.join(',');
+    };
+    var cut = function (cx, cy, s) {
+      var w = window.innerWidth, h = window.innerHeight;
+      var shape = s <= 0.02 ? 'none'
+        : 'polygon(evenodd, 0 0,' + w + 'px 0,' + w + 'px ' + h + 'px,0 ' + h + 'px,0 0,' + ring(cx, cy, s) + ')';
+      iris.style.webkitClipPath = shape; iris.style.clipPath = shape;
+    };
+    var cover = function () {
+      if (!iris) { iris = document.createElement('div'); iris.className = 'iris'; iris.setAttribute('aria-hidden', 'true'); }
+      if (!iris.parentNode) document.body.appendChild(iris);
+    };
+    var reach = function (cx, cy) {
+      var w = window.innerWidth, h = window.innerHeight;
+      var d = Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, cy), Math.hypot(cx, h - cy), Math.hypot(w - cx, h - cy));
+      return d / (HOLE.hw - HOLE.r * 0.3) * 1.05;
+    };
+    var run = function (cx, cy, from, to, ms, ease, done) {
+      var t0 = performance.now();
+      (function step(now) {
+        var t = clamp((now - t0) / ms, 0, 1);
+        cut(cx, cy, from + (to - from) * ease(t));
+        if (t < 1) requestAnimationFrame(step); else done();
+      })(t0);
+    };
+    var lift = function () { if (iris && iris.parentNode) iris.parentNode.removeChild(iris); root.classList.remove('iris-in'); };
+
+    /* arriving: the head script has already drawn the cover, so there is no flash */
+    if (root.classList.contains('iris-in')) {
+      var open = function () {
+        cover(); cut(0, 0, 0);
+        root.classList.remove('iris-in');
+        var cx = window.innerWidth / 2, cy = window.innerHeight * 0.45;
+        requestAnimationFrame(function () {
+          run(cx, cy, 0.03, reach(cx, cy), 340, function (t) { return 1 - Math.pow(1 - t, 3); }, lift);
+        });
+      };
+      if (document.body) open(); else document.addEventListener('DOMContentLoaded', open);
+    }
+
+    /* leaving */
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target || a.hasAttribute('download')) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname) return;              /* same page: let anchors be anchors */
+      e.preventDefault();
+      try { sessionStorage.setItem('ev-iris', '1'); } catch (err) {}
+      cover(); iris.classList.add('is-closing');
+      var cx = e.clientX || window.innerWidth / 2, cy = e.clientY || window.innerHeight / 2;
+      run(cx, cy, reach(cx, cy), 0, 300, function (t) { return t * t * t; }, function () { location.href = url.href; });
+      setTimeout(lift, 2500);                                       /* never leave a page behind a cover */
+    });
+    /* back from the bfcache: the old page must not come back covered */
+    window.addEventListener('pageshow', function (e) { if (e.persisted) lift(); });
+  }
+})();

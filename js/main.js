@@ -352,56 +352,8 @@
      an authored moment of its own, and the site now has one at the door —
      the portal — so the stage rests in its arrived, club state. */
 
-  /* ---- pinned horizontal rail ----
-     The page's one sustained, scroll-controlled moment: the section holds
-     while the archive travels sideways. ease "none" is required so scroll
-     distance maps 1:1 to horizontal position. */
-  var rail = document.querySelector('.rail');
-  var railTrack = rail && rail.querySelector('.rail-track');
-  if (rail && railTrack) {
-    var progFill = rail.querySelector('.rail-prog span');
-
-    var railTween = gsap.to(railTrack, {
-      x: function () {
-        return Math.min(0, rail.offsetWidth - railTrack.scrollWidth);
-      },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: rail,
-        pin: true,
-        /* Touch pins by transform instead of position:fixed. Fixed pinning
-           drifts or drops out entirely when the viewport resizes under it,
-           which is what kept the archive from travelling on a phone. */
-        pinType: touch ? 'transform' : 'fixed',
-        anticipatePin: 1,
-        scrub: 0.8,
-        start: 'top top',
-        end: function () {
-          return '+=' + Math.max(1, railTrack.scrollWidth - rail.offsetWidth);
-        },
-        invalidateOnRefresh: true,
-        onUpdate: function (self) {
-          if (progFill) progFill.style.transform = 'scaleX(' + self.progress + ')';
-        }
-      }
-    });
-
-    // Cards lift in as they cross the middle of the pinned viewport.
-    gsap.utils.toArray('.rail-item').forEach(function (card) {
-      gsap.from(card, {
-        y: 46,
-        autoAlpha: 0,
-        duration: 0.6,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: card,
-          containerAnimation: railTween,
-          start: 'left 92%',
-          once: true
-        }
-      });
-    });
-  }
+  /* The pinned archive rail lived here. It is replaced by the deck in
+     js/scenes.js, which needs no pin and holds nothing still. */
 
   };
 

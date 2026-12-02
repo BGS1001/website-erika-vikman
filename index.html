@@ -28,6 +28,7 @@
       imagesrcset="assets/img/erika-wordmark-stage-480.jpg 480w, assets/img/erika-wordmark-stage-800.jpg 800w, assets/img/erika-wordmark-stage.jpg 1024w"
       imagesizes="(max-width: 860px) 100vw, 46vw"
       href="assets/img/erika-wordmark-stage-800.jpg">
+<script>try{if(sessionStorage.getItem('ev-iris')){sessionStorage.removeItem('ev-iris');document.documentElement.classList.add('iris-in')}}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}
@@ -187,19 +188,50 @@
   </div>
 </section>
 
-<!-- BIG FEATURE -->
-<section class="big-feature pad pavilion">
-  <div class="wrap big-feature-inner">
-    <span class="big-num display" aria-hidden="true">25</span>
-    <div class="big-feature-text">
-      <figure class="snap">
-        <img srcset="assets/img/flying-mic-1-480.jpg 480w, assets/img/flying-mic-1-800.jpg 600w" sizes="17rem" src="assets/img/flying-mic-1.jpg" alt="Erika Vikman lifted on the golden microphone at Eurovision 2025" width="600" height="400" loading="lazy">
-        <figcaption>The golden microphone, Basel 2025</figcaption>
-      </figure>
-      <h3>The golden microphone moment.</h3>
-      <p class="meta-line">Eurovision 2025 · Basel</p>
-      <p>She said she expected to be asked to tone the staging down. What Basel got instead: hoisted skyward on a giant golden microphone, throwing fireworks over the arena. Eleventh in the Grand Final on 196 points, and the Eurovision Awards named her <strong>Style Icon 2025</strong>.</p>
-      <a href="about.html#eurovision" class="btn btn-solid mt-lg">The Eurovision story →</a>
+<!-- THE NUMBERS
+     Replaces the "25" feature, which was one big numeral and a paragraph.
+     Without JS, or with reduced motion, this is a printed list of five
+     figures. js/scenes.js pins it and lets the scroll count each one up. -->
+<section class="stats pavilion" data-stats aria-labelledby="stats-h">
+  <div class="stats-stage">
+    <h2 class="stats-h" id="stats-h">Her career, in five numbers</h2>
+    <div class="stats-plates" aria-hidden="true">
+      <img class="is-on" srcset="assets/img/portrait-gloves-480.jpg 480w, assets/img/portrait-gloves-800.jpg 800w, assets/img/portrait-gloves.jpg 1024w" sizes="(max-width: 900px) 60vw, 30vw" src="assets/img/portrait-gloves.jpg" alt="" width="1024" height="1280" loading="lazy">
+      <img srcset="assets/img/backstage-corset-480.jpg 480w, assets/img/backstage-corset-800.jpg 800w, assets/img/backstage-corset.jpg 1024w" sizes="(max-width: 900px) 60vw, 30vw" src="assets/img/backstage-corset.jpg" alt="" width="1024" height="1280" loading="lazy">
+      <img srcset="assets/img/denim-lifestyle-480.jpg 480w, assets/img/denim-lifestyle-800.jpg 800w, assets/img/denim-lifestyle.jpg 1024w" sizes="(max-width: 900px) 60vw, 30vw" src="assets/img/denim-lifestyle.jpg" alt="" width="1024" height="1280" loading="lazy">
+      <img srcset="assets/img/erika-wordmark-stage-480.jpg 480w, assets/img/erika-wordmark-stage-800.jpg 800w, assets/img/erika-wordmark-stage.jpg 1024w" sizes="(max-width: 900px) 60vw, 30vw" src="assets/img/erika-wordmark-stage.jpg" alt="" width="1024" height="1280" loading="lazy">
+      <img srcset="assets/img/flying-mic-2-480.jpg 480w, assets/img/flying-mic-2-800.jpg 800w, assets/img/flying-mic-2.jpg 1025w" sizes="(max-width: 900px) 60vw, 30vw" src="assets/img/flying-mic-2.jpg" alt="" width="1025" height="1280" loading="lazy">
+    </div>
+    <ol class="stats-list">
+      <li class="stat is-crown is-on" data-from="1993" data-to="2016">
+        <span class="stat-num">2016</span>
+        <p class="stat-what">Crowned Tango Queen of Finland, at twenty-three</p>
+        <p class="stat-src">Tangomarkkinat</p>
+      </li>
+      <li class="stat" data-to="99">
+        <span class="stat-num">99</span>
+        <p class="stat-what">points from the public for “Cicciolina” — she won the vote and lost the contest</p>
+        <p class="stat-src">Uuden Musiikin Kilpailu · 2020</p>
+      </li>
+      <li class="stat" data-to="1" data-pre="#">
+        <span class="stat-num">#1</span>
+        <p class="stat-what">on the Finnish albums chart, with her self-titled debut</p>
+        <p class="stat-src">20 August 2021</p>
+      </li>
+      <li class="stat" data-to="115">
+        <span class="stat-num">115</span>
+        <p class="stat-what">points in the second semi-final — third, and through to the final</p>
+        <p class="stat-src">Eurovision 2025 · Basel</p>
+      </li>
+      <li class="stat" data-to="196">
+        <span class="stat-num">196</span>
+        <p class="stat-what">points in the Grand Final. Eleventh — and Style Icon 2025</p>
+        <p class="stat-src">Eurovision 2025 · Basel</p>
+      </li>
+    </ol>
+    <div class="stats-foot">
+      <span class="stats-ticks" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></span>
+      <a href="about.html#eurovision" class="btn btn-outline">The Eurovision story →</a>
     </div>
   </div>
 </section>
@@ -290,6 +322,7 @@
          still ahead of today and marks it; a "Next show" tag sat on a past
          date twice before this was computed. Without JS all rows show, with
          no badge - a short list, and nothing false. -->
+    <div class="countdown" data-countdown hidden></div>
     <div class="tour-list" data-tour-teaser>
       <div class="tour-row" data-date="2027-03-07">
         <div class="tour-date"><time class="day" datetime="2027-03-07">7</time><span class="mon">Mar 2027</span></div>
@@ -312,29 +345,23 @@
   </div>
 </section>
 
-<!-- PINNED PHOTO RAIL -->
-<section class="rail" id="rail">
-  <div class="rail-head">
-    <div class="wrap">
-      <h2 class="section-title is-minor">Backstage &amp; <em>on stage.</em></h2>
+<!-- THE DECK
+     Was a pinned horizontal rail: 31% of the phone homepage with the page
+     held still, and wide 600px photographs stretched to twice their size.
+     Five prints fanned like a hand of cards - at a width their files can
+     actually fill. Open by default; js/scenes.js only adds the fanning. -->
+<section class="pad deck" id="rail">
+  <div class="wrap">
+    <h2 class="section-title is-minor">Backstage &amp; <em>on stage.</em></h2>
+    <div class="deck-fan" data-deck>
+      <figure class="deck-card" style="--i:-2"><img srcset="assets/img/backstage-corset-480.jpg 480w, assets/img/backstage-corset-800.jpg 800w, assets/img/backstage-corset.jpg 1024w" sizes="(max-width: 700px) 42vw, 16rem" src="assets/img/backstage-corset.jpg" alt="Erika Vikman backstage in a studded corset" width="1024" height="1280" loading="lazy"></figure>
+      <figure class="deck-card" style="--i:-1"><img srcset="assets/img/award-trophy-480.jpg 480w, assets/img/award-trophy-800.jpg 800w, assets/img/award-trophy.jpg 1024w" sizes="(max-width: 700px) 42vw, 16rem" src="assets/img/award-trophy.jpg" alt="Erika Vikman holding the UMK winner's trophy" width="1024" height="1280" loading="lazy"></figure>
+      <figure class="deck-card" style="--i:0"><img srcset="assets/img/flying-mic-2-480.jpg 480w, assets/img/flying-mic-2-800.jpg 800w, assets/img/flying-mic-2.jpg 1025w" sizes="(max-width: 700px) 42vw, 16rem" src="assets/img/flying-mic-2.jpg" alt="Erika Vikman on the golden flying microphone at Eurovision 2025" width="1025" height="1280" loading="lazy"></figure>
+      <figure class="deck-card" style="--i:1"><img srcset="assets/img/erika-crowd-screen-480.jpg 480w, assets/img/erika-crowd-screen-800.jpg 800w, assets/img/erika-crowd-screen.jpg 1024w" sizes="(max-width: 700px) 42vw, 16rem" src="assets/img/erika-crowd-screen.jpg" alt="Erika Vikman on the arena screen above the crowd" width="1024" height="1277" loading="lazy"></figure>
+      <figure class="deck-card" style="--i:2"><img srcset="assets/img/portrait-gloves-480.jpg 480w, assets/img/portrait-gloves-800.jpg 800w, assets/img/portrait-gloves.jpg 1024w" sizes="(max-width: 700px) 42vw, 16rem" src="assets/img/portrait-gloves.jpg" alt="Erika Vikman studio portrait" width="1024" height="1280" loading="lazy"></figure>
     </div>
+    <p class="deck-act"><a href="gallery.html" class="btn btn-outline">View full gallery →</a></p>
   </div>
-  <div class="rail-viewport">
-    <div class="rail-track">
-      <figure class="rail-item"><img srcset="assets/img/flying-mic-2-480.jpg 480w, assets/img/flying-mic-2-800.jpg 800w, assets/img/flying-mic-2.jpg 1025w" sizes="auto" src="assets/img/flying-mic-2.jpg" alt="Erika Vikman on the golden flying microphone at Eurovision 2025" loading="lazy" width="1025" height="1280"><figcaption class="rail-cap">Basel · 2025</figcaption></figure>
-      <figure class="rail-item is-wide"><img srcset="assets/img/silhouette-raise-480.jpg 480w, assets/img/silhouette-raise-800.jpg 599w" sizes="auto" src="assets/img/silhouette-raise.jpg" alt="Erika Vikman raising the microphone stand in silhouette" loading="lazy" width="599" height="399"><figcaption class="rail-cap">Golden hour</figcaption></figure>
-      <figure class="rail-item"><img srcset="assets/img/award-trophy-480.jpg 480w, assets/img/award-trophy-800.jpg 800w, assets/img/award-trophy.jpg 1024w" sizes="auto" src="assets/img/award-trophy.jpg" alt="Erika Vikman holding the UMK winner's trophy" loading="lazy" width="1024" height="1280"><figcaption class="rail-cap">UMK winner</figcaption></figure>
-      <figure class="rail-item"><img srcset="assets/img/backstage-corset-480.jpg 480w, assets/img/backstage-corset-800.jpg 800w, assets/img/backstage-corset.jpg 1024w" sizes="auto" src="assets/img/backstage-corset.jpg" alt="Erika Vikman backstage in a studded corset" loading="lazy" width="1024" height="1280"><figcaption class="rail-cap">Backstage</figcaption></figure>
-      <figure class="rail-item is-wide"><img srcset="assets/img/confetti-crowd-480.jpg 480w, assets/img/confetti-crowd-800.jpg 600w" sizes="auto" src="assets/img/confetti-crowd.jpg" alt="Confetti falling over the crowd at an Erika Vikman show" loading="lazy" width="600" height="400"><figcaption class="rail-cap">Confetti finale</figcaption></figure>
-      <figure class="rail-item"><img srcset="assets/img/erika-crowd-screen-480.jpg 480w, assets/img/erika-crowd-screen-800.jpg 800w, assets/img/erika-crowd-screen.jpg 1024w" sizes="auto" src="assets/img/erika-crowd-screen.jpg" alt="Erika Vikman on the arena screen above the crowd" loading="lazy" width="1024" height="1277"><figcaption class="rail-cap">Arena screen</figcaption></figure>
-      <figure class="rail-item"><img srcset="assets/img/portrait-gloves-480.jpg 480w, assets/img/portrait-gloves-800.jpg 800w, assets/img/portrait-gloves.jpg 1024w" sizes="auto" src="assets/img/portrait-gloves.jpg" alt="Erika Vikman studio portrait with printed gloves" loading="lazy" width="1024" height="1280"><figcaption class="rail-cap">Studio</figcaption></figure>
-      <figure class="rail-item is-wide"><img srcset="assets/img/orange-crowd-480.jpg 480w, assets/img/orange-crowd-800.jpg 599w" sizes="auto" src="assets/img/orange-crowd.jpg" alt="Erika Vikman lifted over the crowd under fireworks" loading="lazy" width="599" height="399"><figcaption class="rail-cap">Fireworks</figcaption></figure>
-      <figure class="rail-item rail-end">
-        <a href="gallery.html" class="btn btn-gold">View full gallery →</a>
-      </figure>
-    </div>
-  </div>
-  <div class="rail-prog" aria-hidden="true"><span></span></div>
 </section>
 
 <!-- TOUR ALERTS CTA -->
@@ -388,6 +415,7 @@
 <script src="js/media-catalog.js" defer></script>
 <script src="js/media.js" defer></script>
 <script src="js/wow.js" defer></script>
+<script src="js/scenes.js" defer></script>
 <script src="js/main.js" defer></script>
 <script>
   window.addEventListener("DOMContentLoaded", function () {

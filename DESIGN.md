@@ -251,7 +251,7 @@ objects and nothing borrowed. Six devices, each traceable:
 | Tape | photographs in the programme, one snapshot on the homepage | pictures pasted in, a little off square, straightening under the cursor |
 | The brush | the accent word of headings on paper | a sign-painter's underline, one loaded stroke |
 | Misregistration | page titles and programme years on paper | a poster run one colour at a time, the plates a hair apart |
-| The eaves | above the footer board, with a colophon beneath | the string of bulbs: warm, with one magenta and one cyan per run |
+| The rig | above the footer board, with a colophon beneath | a lighting truss: three cans to a run, gelled magenta, warm and cyan, beams crossing in haze. It replaced a string of bulbs that read as a Christmas garland |
 
 Rules that keep it from turning into costume: every device sits on paper or is
 itself paper, never on latex; none of them animates on entry; gold still
@@ -277,3 +277,29 @@ visitor, in her vocabulary (js/wow.js):
 
 Reduced motion removes the fireworks, the tilt and the switching, fills KOMME
 outright, and leaves the club light on steady.
+
+### Scenes
+
+Added at the owner's request, after the page still read as a standard column
+of sections: a site reads as authored when its sections are scenes the scroll
+drives. This supersedes two earlier lines of this contract — "one authored
+moment" and the pinned archive rail under WHAT SURVIVES. The door is still the
+opening; it is no longer the only scene (js/scenes.js).
+
+- **The numbers** — replaces the "25" feature. A pinned sheet on paper: five
+  figures from her career (2016, 99, #1, 115, 196), each counted up by the
+  scroll itself, with a taped print beside them changing. Every figure was
+  already stated elsewhere on the site.
+- **The deck** — replaces the pinned rail, which held the phone homepage still
+  for a third of its length and stretched 600px photographs to twice their
+  size. Five prints fanned like a hand of cards, at a width their files fill.
+- **The count** — days, hours, minutes and seconds to the next tour date, in
+  the type the dates are set in. It reads the same computed date as the badge.
+- **The iris** — every page change closes to the counter of the O and opens
+  out of it, about 0.3s each way. It replaces the cross-document view
+  transition; running both would transition twice.
+- **The phone menu** — painted names with a print beside each.
+
+Each has a plain default the scene is added on top of: without JS or with
+reduced motion the numbers are a printed list, the deck is open, the count is
+absent and links are plain links.

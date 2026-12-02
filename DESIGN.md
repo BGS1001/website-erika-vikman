@@ -173,9 +173,9 @@ No illustrated or stock substitutes, ever: on an artist site the photography
 
 - The red curtain hero, black ground, Anton, Inter, gold-as-surface, and the
   red accent as the site's voice.
-- Scattered scroll reveals, and counterfeit gradient covers. The homepage's
-  records were cream title strips banded by era; those are retired too — see
-  "The club takes the list" below. The discography on the music page keeps them.
+- Scattered scroll reveals, and counterfeit gradient covers. Releases
+  were cream title strips banded by era; those are retired too, on the homepage
+  and on the music page — see "The club takes the list" below.
 - The dot-and-glowing-line timeline; the biography is a printed programme.
 
 ## STANDING CHECK
@@ -322,6 +322,10 @@ belongs to the lacquer.
   page after her own, in outline on the lacquer. The one in play fills: under a
   pointer (with that record's photograph standing on the row), crossing the
   middle of a phone screen, or focused from the keyboard. Every row plays here.
+- **The catalogue** — the music page's seven releases are the same list a size
+  down: what the record is sits under its title, and on the right are the one
+  or two things there are to play. A row that is playing stays filled and
+  outranks the scroll. The era colour bands went with the strips.
 - **The jukebox on lacquer** — rows instead of strips and pills: one round
   control per row that carries the row's number until pointed at, a meter on the
   row that is playing (which is also its own pause button), and "Full song" only

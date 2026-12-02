@@ -1392,66 +1392,12 @@ img { height: auto; }
 /* ==========================================================================
    RELEASES — cover-led grid
    ========================================================================== */
-.release-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: var(--s-5);
-  margin-top: var(--s-8);
-}
-.release-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  background: none;
-  border: none;
-  padding: 0;
-}
-.release-cover {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border: 1px solid rgba(243, 237, 226, 0.1);
-  background: var(--charcoal);
-  display: grid;
-  place-items: center;
-}
-.release-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--d-base) var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
 
-  .release-card:hover .release-cover img { transform: scale(1.05); }
-
-}
 
 /* Releases without official cover art get a typographic tile rather than a
    borrowed image — the year carries it, in the show's own palette. The era
    sets the hue so a column of them doesn't read as one repeated asset. */
-.release-cover.is-type {
-  background:
-    radial-gradient(120% 100% at 50% 0%, rgba(216, 19, 36, 0.55), transparent 65%),
-    var(--charcoal);
-}
-.release-cover.era-euro {
-  background:
-    radial-gradient(120% 100% at 50% 0%, rgba(255, 42, 60, 0.6), transparent 68%),
-    var(--charcoal);
-}
-.release-cover.era-pop {
-  background:
-    radial-gradient(130% 105% at 30% 10%, rgba(216, 174, 87, 0.42), transparent 62%),
-    var(--charcoal);
-}
-.release-cover.era-tango {
-  background:
-    radial-gradient(120% 100% at 70% 5%, rgba(142, 14, 25, 0.75), transparent 66%),
-    var(--charcoal);
-}
-.release-cover.era-pop span { -webkit-text-stroke-color: var(--gold-bright); }
-.release-cover.era-tango span { -webkit-text-stroke-color: var(--red-glow); }
+
 
 /* Flagship release — the Eurovision single carries the section. */
 .release-hero {
@@ -1503,48 +1449,6 @@ img { height: auto; }
 }
 .release-hero .facts b { color: var(--gold-bright); font-weight: 800; }
 
-.rel-feat { color: var(--gray); font-weight: 600; }
-.release-cover.is-type span {
-  font-family: var(--font-display);
-  font-size: var(--t-num);
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--gold);
-  letter-spacing: 0.02em;
-}
-.release-cover.is-type::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(14, 9, 18, 0.65), transparent 60%);
-}
-
-.release-meta { display: flex; flex-direction: column; gap: var(--s-1); }
-.release-meta .rel-title {
-  font-weight: 800;
-  font-size: var(--t-md);
-  color: var(--white);
-  line-height: 1.25;
-}
-.release-meta .rel-sub {
-  font-size: var(--t-xs);
-  color: var(--gray);
-  font-variant-numeric: tabular-nums;
-}
-.release-links { display: flex; gap: var(--s-2); margin-top: var(--s-1); flex-wrap: wrap; }
-.release-links a {
-  font-size: var(--t-2xs);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  border-bottom: 1px solid rgba(216, 174, 87, 0.4);
-  padding-bottom: 2px;
-}
-@media (hover: hover) and (pointer: fine) {
-
-  .release-links a:hover { color: var(--white); border-color: var(--white); }
-
-}
 
 /* ==========================================================================
    BIOGRAPHY — long-form reading
@@ -2101,7 +2005,6 @@ imagery
 
 /* --- imagery sits in a lit frame --- */
 .split-media img,
-.release-cover img,
 .release-hero .cover img {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
@@ -2865,106 +2768,6 @@ html.gsap { scroll-behavior: auto; }
    the lights go out, with a margin either side. */
 @media (max-width: 860px) {
   .komme-stage .komme-type { font-size: 21vw; }
-}
-
-/* ==========================================================================
-   RELEASES — jukebox title strips
-   ==========================================================================
-   The grid was ten squares of blurred red-and-gold gradient with a year
-   stroked through the middle, standing in for cover art the site does not
-   hold. That is worse than the rounded album square every streaming platform
-   already renders: it is a counterfeit cover, generated from a gradient, and
-   it reads as a placeholder the moment anyone looks at it.
-
-   The replacement is an object the pavilion actually had. Dance halls ran a
-   jukebox, and a jukebox is labelled with printed paper title strips, banded
-   in colour top and bottom, one per record. No pretend artwork — paper, type
-   and a colour — and legible to anyone, Finnish or not, as "a list of
-   records you can put on". Cream strips on the lacquer ground read as cards
-   lit inside the machine, which is the whole direction inside one component.
-
-   The band colour is the era, derived rather than decorative: pine for the
-   tango years, magenta for the pop records, cyan for the Eurovision run. The
-   one release with real cover art keeps it, small, in the selector slot where
-   a label sticker would sit. */
-.release-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-  gap: var(--s-3) var(--s-5);
-}
-
-.release-grid .release-card {
-  --era: var(--crown);
-  display: grid;
-  grid-template-columns: 4.75rem minmax(0, 1fr);
-  align-items: stretch;
-  gap: 0;
-  background: var(--paper);
-  color: var(--ink);
-  border-top: 5px solid var(--era);
-  border-bottom: 5px solid var(--era);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-}
-.release-grid .release-card:has(.era-tango) { --era: var(--pine); }
-.release-grid .release-card:has(.era-pop)   { --era: var(--magenta); }
-.release-grid .release-card:has(.era-euro)  { --era: var(--cyan); }
-
-/* on the pavilion ground a cream strip needs its own edge to separate */
-.pavilion .release-grid .release-card {
-  background: #fbf7ef;
-  box-shadow: 0 0 0 1px rgba(63, 41, 22, 0.22);
-}
-
-/* the selector slot */
-.release-grid .release-cover {
-  aspect-ratio: auto;
-  min-height: 4.75rem;
-  border: 0;
-  border-right: 2px solid var(--era);
-  background: var(--paper-warm);
-}
-.release-grid .release-cover.is-type::after { display: none; }
-.release-grid .release-cover.is-type span {
-  font-family: var(--font-display);
-  font-variation-settings: 'wdth' 100, 'wght' 800;
-  font-size: var(--t-md);
-  color: var(--ink);
-  -webkit-text-stroke: 0;
-  letter-spacing: 0.02em;
-}
-.release-grid .release-cover img { box-shadow: none; }
-
-/* the strip itself */
-.release-grid .release-meta {
-  justify-content: center;
-  gap: var(--s-1);
-  padding: var(--s-3) var(--s-4);
-}
-.release-grid .rel-title {
-  font-family: var(--font-display);
-  font-variation-settings: 'wdth' 108, 'wght' 800;
-  font-size: var(--t-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  padding-bottom: var(--s-1);
-  border-bottom: 1px solid rgba(28, 21, 16, 0.18);
-}
-.release-grid .rel-feat {
-  font-family: var(--font-body);
-  font-variation-settings: normal;
-  font-weight: 600;
-  text-transform: none;
-  color: var(--ink-soft);
-}
-.release-grid .rel-sub { color: var(--ink-soft); }
-.release-grid .release-links a {
-  color: var(--magenta-dp);
-  border-color: rgba(168, 30, 102, 0.35);
-}
-@media (hover: hover) and (pointer: fine) {
-
-  .release-grid .release-links a:hover { color: var(--ink); border-color: var(--ink); }
-
 }
 
 /* ==========================================================================
@@ -3815,30 +3618,12 @@ html.has-dock body { padding-bottom: 4.5rem; }
 .vd-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 .vd-sub { margin: var(--s-3) 0 0; font-size: var(--t-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-lit); }
 
-/* every video, as strips */
+/* every video, in the same rows */
 .vl-head { margin-top: var(--s-8); font-size: var(--t-lg); }
 .vl-list { margin-top: var(--s-4); background: var(--night); color: var(--paper); box-shadow: 0 24px 60px rgba(23, 16, 31, 0.28); }
 
 /* release strips now play instead of searching elsewhere */
-.release-links button {
-  padding: 0 0 2px;
-  border: 0;
-  border-bottom: 1px solid rgba(168, 30, 102, 0.35);
-  background: none;
-  color: var(--magenta-dp);
-  font-size: var(--t-2xs);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  margin-right: var(--s-3);
-}
-@media (hover: hover) and (pointer: fine) {
 
-  .release-links button:hover { color: var(--ink); border-color: var(--ink); }
-
-}
-.rel-none { font-size: var(--t-2xs); color: var(--ink-faint); letter-spacing: 0.04em; }
 
 @media (max-width: 520px) {
   .jb { padding: 0; align-items: flex-end; }
@@ -3889,11 +3674,7 @@ html.has-dock body { padding-bottom: 4.5rem; }
   min-width: 44px;
   min-height: 44px;
 }
-.release-links button, .release-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
+
 
 /* The footer's page list and badges, the menu button and the skip link are
    standalone controls rather than links inside a sentence, so they take the
@@ -3969,7 +3750,7 @@ html.has-dock body { padding-bottom: 4.5rem; }
 .tag-next { box-shadow: var(--edge), 0 0 20px rgba(168, 30, 102, 0.45); }
 
 /* 2.74:1 on paper. This line has to be read, not merely noticed. */
-.rel-none { color: var(--ink-soft); }
+
 
 /* The tag is a span inside .tour-info, whose own span rule outranked it and
    painted it grey on magenta at 1.98:1. Named where it lives, it wins. */
@@ -4188,19 +3969,35 @@ html.has-dock body { padding-bottom: 4.5rem; }
 
    This block sits last in the file deliberately. Press and hover weigh the
    same, so source order is what lets a press win while a finger is down. */
-.btn, .jb-full, .jb-ctrl, .jb-close, .jb-dock-meta, .nav-toggle,
-.lightbox-nav, .lightbox-close, .portal__replay, .release-links button,
-.footer-social a, .social-row {
+.btn,
+.jb-full,
+.jb-ctrl,
+.jb-close,
+.jb-dock-meta,
+.nav-toggle,
+.lightbox-nav,
+.lightbox-close,
+.portal__replay,
+.footer-social a,
+.social-row {
   transition: transform var(--d-fast) var(--ease-snap),
               background-color var(--d-fast) ease,
               border-color var(--d-fast) ease,
               color var(--d-fast) ease;
   -webkit-tap-highlight-color: transparent;
 }
-.btn:active, .jb-full:active, .jb-play:active, .jb-ctrl:active, .jb-close:active,
-.jb-dock-meta:active, .nav-toggle:active, .lightbox-nav:active,
-.lightbox-close:active, .portal__replay:active, .release-links button:active,
-.footer-social a:active, .social-row:active {
+.btn:active,
+.jb-full:active,
+.jb-play:active,
+.jb-ctrl:active,
+.jb-close:active,
+.jb-dock-meta:active,
+.nav-toggle:active,
+.lightbox-nav:active,
+.lightbox-close:active,
+.portal__replay:active,
+.footer-social a:active,
+.social-row:active {
   transform: scale(0.97);
   transition-duration: var(--d-press);
 }
@@ -4220,10 +4017,19 @@ html.has-dock body { padding-bottom: 4.5rem; }
 /* Reduced motion keeps the press — it is feedback, not decoration — but
    takes the travel out of it and answers in colour instead. */
 @media (prefers-reduced-motion: reduce) {
-  .btn:active, .jb-full:active, .jb-play:active, .jb-ctrl:active, .jb-close:active,
-  .jb-dock-meta:active, .nav-toggle:active, .lightbox-nav:active,
-  .lightbox-close:active, .portal__replay:active, .release-links button:active,
-  .footer-social a:active, .social-row:active, .next-card:active,
+  .btn:active,
+  .jb-full:active,
+  .jb-play:active,
+  .jb-ctrl:active,
+  .jb-close:active,
+  .jb-dock-meta:active,
+  .nav-toggle:active,
+  .lightbox-nav:active,
+  .lightbox-close:active,
+  .portal__replay:active,
+  .footer-social a:active,
+  .social-row:active,
+  .next-card:active,
   .gallery-item:active img { transform: none; }
   .btn:active, .jb-full:active, .lightbox-nav:active { filter: brightness(1.18); }
 }
@@ -4874,12 +4680,19 @@ html.iris-in::before {
   border-bottom: 1px solid rgba(242, 233, 218, 0.18);
 }
 .hit.is-lit,
-.hit:has(.hit-row:focus-visible),
+.hit:has(:focus-visible),
 .hit:has(.hit-row.is-playing) {
   --on: 1;
   --edge: var(--magenta-lit);
   --go-bg: var(--paper);
   --go-ink: var(--latex);
+}
+/* a song that is playing outranks the scroll, or two rows would be lit */
+.hits:has(.hit-row.is-playing) .hit.is-lit:not(:has(.hit-row.is-playing)) {
+  --on: 0;
+  --edge: rgba(242, 233, 218, 0.82);
+  --go-bg: transparent;
+  --go-ink: var(--paper);
 }
 @media (hover: hover) and (pointer: fine) {
   /* the pointer outranks the scroll: one lit row, never two */
@@ -5007,4 +4820,37 @@ html.iris-in::before {
 }
 @media (forced-colors: active) {
   .hit-title { -webkit-text-fill-color: currentColor; background: none; }
+}
+
+/* ---- the catalogue: the same list with more to say per row ---------------
+   The music page's records were the cream strips the homepage has just lost,
+   and the owner picked them out the same way. They are this list now, a size
+   down because there are seven: what the record is sits under its title, and
+   on the right are the one or two things there are to play. The row is not a
+   button here, since a row can hold two; it still answers a click with its
+   first one, and the keyboard goes to the buttons. */
+.hits.is-list { --t-hit: clamp(1.9rem, 5.6vw, 4.6rem); }
+.is-list .hit-row {
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: var(--s-2) var(--s-4);
+  cursor: default;
+}
+.is-list .hit-row[data-play-track], .is-list .hit-row[data-play-video] { cursor: pointer; }
+.is-list .hit-n { grid-row: 1; }
+.is-list .hit-title { grid-column: 2; }
+.is-list .hit-sub { grid-column: 2; grid-row: 2; white-space: normal; }
+.hit-acts {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+button.hit-go { padding: 0; cursor: pointer; }
+.hit-none { font-size: var(--t-2xs); letter-spacing: 0.04em; color: var(--night-soft); }
+@media (max-width: 700px) {
+  .is-list .hit-row { grid-template-columns: 1.75rem minmax(0, 1fr); }
+  .is-list .hit-n { padding-top: 0; align-self: center; }
+  /* under the title the round control leads, as it does in the jukebox */
+  .hit-acts { grid-column: 2; grid-row: 3; margin-top: var(--s-2); flex-direction: row-reverse; justify-content: flex-end; }
 }

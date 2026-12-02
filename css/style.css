@@ -200,6 +200,7 @@
      and a large numeral. --t-xl already was the panel step. */
   --t-card-title: clamp(1.5rem, 2.4vw, 2rem);
   --t-num:        clamp(2.4rem, 4.4vw, 3.6rem);
+  --t-hit:        clamp(2.1rem, 7.4vw, 6rem);   /* a record on the hit list */
 
   /* Spacing, on the same footing as type. The site had thirty distinct rem
      values in its padding, margins and gaps — 1.2, 1.25, 1.3, 1.4, 1.5 and
@@ -3438,8 +3439,8 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
   max-height: min(88vh, 52rem);
   display: flex;
   flex-direction: column;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--night);
+  color: var(--paper);
   border-top: 6px solid var(--magenta);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
@@ -3464,7 +3465,7 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
   gap: var(--s-4);
   padding: var(--s-5) var(--s-5) var(--s-3);
 }
-.jb-title { margin: var(--s-1) 0 0; font-size: var(--t-xl); color: var(--pine-deep); }
+.jb-title { margin: var(--s-1) 0 0; font-size: var(--t-xl); color: var(--paper); }
 .jb-close {
   flex: 0 0 auto;
   width: 44px; height: 44px;
@@ -3478,7 +3479,7 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
 }
 @media (hover: hover) and (pointer: fine) {
 
-  .jb-close:hover { background: rgba(28, 21, 16, 0.08); }
+  .jb-close:hover { background: rgba(242, 233, 218, 0.12); }
 
 }
 
@@ -3488,9 +3489,10 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
   display: flex;
   align-items: center;
   gap: var(--s-4);
-  padding: var(--s-3) var(--s-5);
-  background: var(--pine-deep);
+  padding: var(--s-4) var(--s-5);
+  background: var(--latex);
   color: var(--paper);
+  border-bottom: 1px solid rgba(242, 233, 218, 0.1);
 }
 .jb-ctrls { display: flex; align-items: center; gap: var(--s-1); flex: 0 0 auto; }
 .jb-ctrl {
@@ -3544,104 +3546,203 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
   transition: transform var(--d-base) linear;
 }
 
-/* the strips */
+/* the rows
+   These were title strips on paper: a year, a name and one or two outlined
+   pills per line, forty lines deep - a table, and the owner read it as one
+   ("primitive"). It is the club's machine now, on lacquer. One round control
+   per row carries the row's number until the row is pointed at or playing;
+   the playing row shows a meter and is its own pause button; "Full song"
+   appears only where there are two things to play. The whole row answers a
+   click, the keyboard gets the button. */
 .jb-list {
   list-style: none;
   margin: 0;
-  padding: 0 var(--s-5);
+  padding: var(--s-2) var(--s-3);
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 233, 218, 0.28) transparent;
 }
 .jb-row, .vl-row {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto 3.25rem;
   align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-3) 0;
-  border-bottom: 1px solid rgba(28, 21, 16, 0.14);
-}
-.jb-yr {
-  font-family: var(--font-display);
-  font-variation-settings: 'wdth' 110, 'wght' 800;
-  font-size: var(--t-xs);
-  color: var(--pine);
-  font-variant-numeric: tabular-nums;
-}
-.jb-name { display: flex; flex-direction: column; min-width: 0; }
-.jb-song {
-  font-weight: 700;
-  font-size: var(--t-sm);
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-.jb-name small { font-size: var(--t-2xs); color: var(--ink-soft); }
-.jb-btns { display: flex; gap: var(--s-2); flex-wrap: wrap; justify-content: flex-end; }
-.jb-btn {
-  min-height: 36px;
-  padding: 0 var(--s-3);
-  border: 1.5px solid var(--pine-deep);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--pine-deep);
-  font-size: var(--t-2xs);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: var(--s-4);
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid rgba(242, 233, 218, 0.08);
   cursor: pointer;
-  white-space: nowrap;
 }
-@media (hover: hover) and (pointer: fine) {
+.jb-row:last-child, .vl-row:last-child { border-bottom: 0; }
 
-  .jb-btn:hover { background: var(--pine-deep); color: var(--paper); }
-
-}
-/* Full song is still the better thing to press, and it still says so — but
-   as a nuance, not as a second accent. A viewport of the jukebox showed nine
-   filled magenta buttons at once, which is not an accent, it is the surface
-   colour. The fill now belongs to one control per screen; this keeps the
-   hue, the weight and the position in the hierarchy above Preview. */
-.jb-btn.is-full { border-color: var(--magenta-dp); background: transparent; color: var(--magenta-dp); }
-@media (hover: hover) and (pointer: fine) {
-
-  .jb-btn.is-full:hover { background: var(--magenta-dp); border-color: var(--magenta-dp); color: var(--white); }
-
-}
-/* Which song is playing was a background that swapped in one frame. A
-   gradient has nothing to interpolate from, so the wash rides on a
-   pseudo-element and the strip lights up instead of blinking. */
-.jb-row { position: relative; isolation: isolate; }
-.jb-row::before {
+/* the wash rides on a pseudo-element so the row lights up instead of blinking */
+.jb-row::before, .vl-row::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(224, 51, 140, 0.1), transparent 70%);
+  background: rgba(242, 233, 218, 0.06);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--d-fast) ease;
 }
-.jb-row.is-current::before { opacity: 1; }
-.jb-row .jb-song { transition: color var(--d-fast) ease; }
-.jb-row.is-current .jb-song { color: var(--magenta-dp); }
+.jb-row.is-current::before {
+  background: linear-gradient(90deg, rgba(224, 51, 140, 0.28), rgba(224, 51, 140, 0) 72%);
+  opacity: 1;
+}
+.jb-row.is-current { box-shadow: inset 2px 0 0 var(--magenta-lit); }
+
+/* the control: number, play, pause and meter share one cell */
+.jb-play {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(242, 233, 218, 0.22);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color var(--d-fast) ease, color var(--d-fast) ease, transform var(--d-press) var(--ease-out);
+}
+.jb-play > * { grid-area: 1 / 1; }
+.jb-idx {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110, 'wght' 700;
+  font-size: var(--t-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--night-soft);
+  transition: opacity var(--d-press) ease;
+}
+.jb-play svg { width: 16px; height: 16px; fill: currentColor; }
+.jb-play svg, .jb-eq { opacity: 0; transition: opacity var(--d-press) ease; }
+.jb-eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.jb-eq i {
+  width: 3px;
+  height: 100%;
+  background: var(--magenta-lit);
+  transform-origin: 50% 100%;
+  transform: scaleY(0.4);
+}
+.jb-eq i:nth-child(2) { transform: scaleY(1); }
+.jb-eq i:nth-child(3) { transform: scaleY(0.65); }
+.jb-row.is-playing .jb-eq i { animation: jb-eq 900ms ease-in-out infinite alternate; }
+.jb-row.is-playing .jb-eq i:nth-child(2) { animation-duration: 620ms; }
+.jb-row.is-playing .jb-eq i:nth-child(3) { animation-duration: 780ms; animation-delay: -300ms; }
+@keyframes jb-eq { from { transform: scaleY(0.22); } to { transform: scaleY(1); } }
+
+/* which of the four is showing. Later rules win, in this order:
+   resting -> armed or current -> playing -> playing and armed */
+.jb-row.is-current .jb-idx, .jb-play:focus-visible .jb-idx { opacity: 0; }
+.jb-row.is-current .jb-play svg:first-of-type, .jb-play:focus-visible svg:first-of-type { opacity: 1; }
+.jb-row.is-current .jb-play { border-color: var(--magenta-lit); color: var(--magenta-lit); }
+.jb-row.is-playing .jb-play svg:first-of-type { opacity: 0; }
+.jb-row.is-playing .jb-eq { opacity: 1; }
+.jb-row.is-playing .jb-play:focus-visible .jb-eq { opacity: 0; }
+.jb-row.is-playing .jb-play:focus-visible svg:last-of-type { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .jb-row:hover::before, .vl-row:hover::before { opacity: 1; }
+  .jb-row:hover .jb-idx, .vl-row:hover .jb-idx { opacity: 0; }
+  .jb-row:hover .jb-play svg:first-of-type, .vl-row:hover .jb-play svg:first-of-type { opacity: 1; }
+  .jb-row:not(.is-current):hover .jb-play, .vl-row:hover .jb-play { border-color: var(--paper); }
+  .jb-row:hover .jb-name, .vl-row:hover .jb-name { transform: translateX(3px); }
+  .jb-row.is-playing:hover .jb-play svg:first-of-type,
+  .jb-row.is-playing:hover .jb-eq { opacity: 0; }
+  .jb-row.is-playing:hover .jb-play svg:last-of-type { opacity: 1; }
+}
+/* a finger cannot point, so the row says what it does without being asked */
+@media (hover: none) {
+  .jb-idx { opacity: 0; }
+  .jb-play svg:first-of-type { opacity: 1; }
+}
+
+.jb-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  transition: transform var(--d-fast) var(--ease-out);
+}
+.jb-song {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 104, 'wght' 700;
+  font-size: var(--t-md);
+  line-height: 1.15;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+  transition: color var(--d-fast) ease;
+}
+.jb-name small { font-size: var(--t-2xs); letter-spacing: 0.02em; color: var(--night-soft); }
+.jb-y { display: none; }
+.jb-row.is-current .jb-song { color: var(--magenta-lit); }
+.jb-yr {
+  grid-column: 4;
+  justify-self: end;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110, 'wght' 700;
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--night-soft);
+}
+
+/* the second thing to play, where there is one */
+.jb-full {
+  grid-column: 3;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 2.25rem;
+  padding: 0 var(--s-3);
+  border: 1px solid rgba(242, 233, 218, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font-size: var(--t-2xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--d-fast) ease, border-color var(--d-fast) ease, color var(--d-fast) ease;
+}
+.jb-full svg { width: 11px; height: 11px; fill: currentColor; flex: 0 0 auto; }
+@media (hover: hover) and (pointer: fine) {
+  .jb-full:hover { background: var(--paper); border-color: var(--paper); color: var(--latex); }
+}
+@media (pointer: coarse) {
+  .jb-full { min-height: 44px; }
+}
 
 .jb-row.is-gone { opacity: 0.45; }
-.jb-row.is-gone .jb-btn:not(.is-full) { display: none; }
+.jb-row.is-gone .jb-play[data-i] { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-row.is-playing .jb-eq i { animation: none; }
+  .jb-name { transition: none; }
+}
 
 .jb-credit {
   margin: 0;
   padding: var(--s-3) var(--s-5) var(--s-4);
   font-size: var(--t-2xs);
-  color: var(--ink-soft);
+  color: var(--night-soft);
 }
-.jb-credit a { color: var(--magenta-dp); text-decoration: underline; }
+/* a paragraph inside a pavilion section would take the pavilion's ink */
+p.jb-credit { color: var(--night-soft); }
+.jb-credit a { color: var(--magenta-lit); text-decoration: underline; }
 
 /* the jukebox laid into the music page */
 .jb-inline {
   margin-top: var(--s-7);
-  background: #fbf7ef;
+  background: var(--night);
+  color: var(--paper);
   border-top: 6px solid var(--magenta);
-  box-shadow: 0 0 0 1px rgba(63, 41, 22, 0.22);
+  box-shadow: 0 24px 60px rgba(23, 16, 31, 0.28);
 }
 .jb-list.is-inline { max-height: 34rem; }
 
@@ -3654,9 +3755,9 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
   align-items: center;
   gap: var(--s-2);
   padding: var(--s-2) var(--s-4) calc(var(--s-2) + env(safe-area-inset-bottom, 0px));
-  background: var(--pine-deep);
+  background: var(--latex);
   color: var(--paper);
-  border-top: 3px solid var(--ink);
+  border-top: 2px solid var(--magenta);
 }
 .jb-dock-meta {
   flex: 1 1 auto;
@@ -3716,7 +3817,7 @@ html.has-dock body { padding-bottom: 4.5rem; }
 
 /* every video, as strips */
 .vl-head { margin-top: var(--s-8); font-size: var(--t-lg); }
-.vl-list { padding: 0; margin-top: var(--s-4); }
+.vl-list { margin-top: var(--s-4); background: var(--night); color: var(--paper); box-shadow: 0 24px 60px rgba(23, 16, 31, 0.28); }
 
 /* release strips now play instead of searching elsewhere */
 .release-links button {
@@ -3742,8 +3843,11 @@ html.has-dock body { padding-bottom: 4.5rem; }
 @media (max-width: 520px) {
   .jb { padding: 0; align-items: flex-end; }
   .jb-panel { max-height: 92vh; width: 100%; transform: translateY(100%); }
-  .jb-row, .vl-row { grid-template-columns: 2.6rem minmax(0, 1fr); }
-  .jb-btns { grid-column: 2; justify-content: flex-start; }
+  .jb-list { padding: var(--s-2) var(--s-1); }
+  .jb-row, .vl-row { grid-template-columns: 2.75rem minmax(0, 1fr) auto; gap: var(--s-3); padding: var(--s-2); }
+  .jb-yr { display: none; }
+  .jb-y { display: inline; }
+  .jb-full { padding: 0 var(--s-2); }
 }
 
 /* Reduced motion keeps the fade — it is what tells you a surface opened or
@@ -3790,8 +3894,6 @@ html.has-dock body { padding-bottom: 4.5rem; }
   align-items: center;
   min-height: 44px;
 }
-.jb-btn { min-height: 44px; }
-.jb-row, .vl-row { padding: var(--s-2) 0; }
 
 /* The footer's page list and badges, the menu button and the skip link are
    standalone controls rather than links inside a sentence, so they take the
@@ -3907,12 +4009,7 @@ html.has-dock body { padding-bottom: 4.5rem; }
    not large text. Everywhere magenta is a ground under white, it is the
    deeper stop, which carries white at 6.8:1. Magenta stays the lit colour
    for type, rules and glows, where it sits on dark and measures fine. */
-.jb-btn.is-full { background: transparent; border-color: var(--magenta-dp); color: var(--magenta-dp); }
-@media (hover: hover) and (pointer: fine) {
 
-  .jb-btn.is-full:hover { background: #8e1856; border-color: #8e1856; color: var(--white); }
-
-}
 
 /* ==========================================================================
    FOOTER — the board on the way out
@@ -4091,7 +4188,7 @@ html.has-dock body { padding-bottom: 4.5rem; }
 
    This block sits last in the file deliberately. Press and hover weigh the
    same, so source order is what lets a press win while a finger is down. */
-.btn, .jb-btn, .jb-ctrl, .jb-close, .jb-dock-meta, .nav-toggle,
+.btn, .jb-full, .jb-ctrl, .jb-close, .jb-dock-meta, .nav-toggle,
 .lightbox-nav, .lightbox-close, .portal__replay, .release-links button,
 .footer-social a, .social-row {
   transition: transform var(--d-fast) var(--ease-snap),
@@ -4100,7 +4197,7 @@ html.has-dock body { padding-bottom: 4.5rem; }
               color var(--d-fast) ease;
   -webkit-tap-highlight-color: transparent;
 }
-.btn:active, .jb-btn:active, .jb-ctrl:active, .jb-close:active,
+.btn:active, .jb-full:active, .jb-play:active, .jb-ctrl:active, .jb-close:active,
 .jb-dock-meta:active, .nav-toggle:active, .lightbox-nav:active,
 .lightbox-close:active, .portal__replay:active, .release-links button:active,
 .footer-social a:active, .social-row:active {
@@ -4123,12 +4220,12 @@ html.has-dock body { padding-bottom: 4.5rem; }
 /* Reduced motion keeps the press — it is feedback, not decoration — but
    takes the travel out of it and answers in colour instead. */
 @media (prefers-reduced-motion: reduce) {
-  .btn:active, .jb-btn:active, .jb-ctrl:active, .jb-close:active,
+  .btn:active, .jb-full:active, .jb-play:active, .jb-ctrl:active, .jb-close:active,
   .jb-dock-meta:active, .nav-toggle:active, .lightbox-nav:active,
   .lightbox-close:active, .portal__replay:active, .release-links button:active,
   .footer-social a:active, .social-row:active, .next-card:active,
   .gallery-item:active img { transform: none; }
-  .btn:active, .jb-btn:active, .lightbox-nav:active { filter: brightness(1.18); }
+  .btn:active, .jb-full:active, .lightbox-nav:active { filter: brightness(1.18); }
 }
 
 /* ==========================================================================
@@ -4140,11 +4237,6 @@ html.has-dock body { padding-bottom: 4.5rem; }
 @media (max-width: 860px) {
   .nav-jukebox { display: block; }
   .nav-jukebox a { color: var(--magenta-lit); }
-}
-
-/* Four strips in a three-column grid left one orphaned on its own row. */
-@media (min-width: 700px) {
-  .release-grid.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* The homepage ends on the action, at the scale it opens with. */
@@ -4301,15 +4393,31 @@ html.has-dock body { padding-bottom: 4.5rem; }
   color: var(--ink-soft);
 }
 
-/* ---- 4. The brush. A sign-painter underlines the word that matters. -------
-   On paper the accent word used to carry a soft glow, which on cream reads as
-   a smudge. It carries one loaded stroke instead. */
-.pavilion .section-title em {
+/* ---- 4. The pour. The word that matters arrives the way KOMME does. -------
+   This was a sign-painter's brush stroke under the accent word: brown, static,
+   and a craft-paper object under the name of someone who performs in latex.
+   The owner called it foreign, and it was. The accent word now does what her
+   own title does in the first scene: it stands in outline until its heading
+   is reached, then fills from the left with a hard edge, once, and is plain
+   type from then on. No line under anything.
+
+   js/wow.js adds .ink-ready only when it can also finish the job, so without
+   it, or with reduced motion, the word is simply solid. currentColor through
+   -webkit-text-fill-color means every ground keeps its own accent colour. */
+.pavilion .section-title em { text-shadow: none; }
+
+.ink-ready .section-title:not(.is-set) em {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.016em currentColor;
   text-shadow: none;
-  padding-bottom: 0.12em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 48 3 122 12 190 6 C 232 3 270 6 298 4 L 299 8 C 250 11 210 9 168 12 C 110 16 58 8 3 13 Z' fill='%238A5A2B'/%3E%3C/svg%3E") no-repeat left 100% / 100% 0.3em;
-  -webkit-box-decoration-break: clone;
-          box-decoration-break: clone;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / 0% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  transition: background-size 620ms var(--ease-out);
+}
+.ink-ready .section-title.is-inked:not(.is-set) em { background-size: 100% 100%; }
+@media (forced-colors: active) {
+  .ink-ready .section-title:not(.is-set) em { -webkit-text-fill-color: currentColor; background: none; }
 }
 
 /* ---- 5. Misregistration. A second plate, a hair off the first. ------------
@@ -4733,3 +4841,170 @@ html.iris-in::before {
 
 /* the lede ran straight into the first set heading on a phone */
 .section-lede + .set-head { margin-top: var(--s-7); }
+
+/* ==========================================================================
+   THE HIT LIST — see js/wow.js
+   ==========================================================================
+   The homepage's four records were cream strips with a year in a box and a
+   coloured band top and bottom: a card catalogue, and the owner called it
+   old-fashioned. She is not a card catalogue. The four titles are now the
+   largest type on the page after her own, drawn in outline on the lacquer,
+   and the one in play fills from the left with a hard edge - the same thing
+   KOMME does one screen up, so the page has one way of saying "this one".
+
+   What "in play" means depends on the hand. A mouse: the row under it, with
+   that record's photograph riding beside the pointer. A phone: the row
+   crossing the middle of the screen. A keyboard: the focused row. Every row
+   is a button that plays the song here.
+
+   One custom property per row carries the state, so the three ways of
+   lighting a row cannot drift apart. */
+.hits {
+  list-style: none;
+  margin: var(--s-8) 0 var(--s-7);
+  padding: 0;
+  border-top: 1px solid rgba(242, 233, 218, 0.18);
+}
+.hit {
+  --on: 0;
+  --edge: rgba(242, 233, 218, 0.82);
+  --go-bg: transparent;
+  --go-ink: var(--paper);
+  position: relative;
+  border-bottom: 1px solid rgba(242, 233, 218, 0.18);
+}
+.hit.is-lit,
+.hit:has(.hit-row:focus-visible),
+.hit:has(.hit-row.is-playing) {
+  --on: 1;
+  --edge: var(--magenta-lit);
+  --go-bg: var(--paper);
+  --go-ink: var(--latex);
+}
+@media (hover: hover) and (pointer: fine) {
+  /* the pointer outranks the scroll: one lit row, never two */
+  .hits:hover .hit.is-lit:not(:hover) {
+    --on: 0;
+    --edge: rgba(242, 233, 218, 0.82);
+    --go-bg: transparent;
+    --go-ink: var(--paper);
+  }
+  .hit:hover {
+    --on: 1;
+    --edge: var(--magenta-lit);
+    --go-bg: var(--paper);
+    --go-ink: var(--latex);
+    z-index: 2;
+  }
+}
+
+.hit-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto 3.25rem;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-5) 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hit-n {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110, 'wght' 800;
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--label-lit);
+}
+.hit-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 116, 'wght' 800;
+  font-size: var(--t-hit);
+  line-height: 0.94;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  color: var(--paper);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.018em, 1.75px) var(--edge);
+  background: linear-gradient(var(--magenta-lit), var(--magenta-lit)) no-repeat 0 0 / calc(var(--on) * 100%) 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  transform: translateX(calc(var(--on) * 0.1em));
+  transition: background-size 480ms var(--ease-out), -webkit-text-stroke-color var(--d-base) ease, transform 360ms var(--ease-out);
+}
+.hit-sub {
+  font-size: var(--t-2xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--night-soft);
+}
+.hit-go {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--go-ink);
+  border-radius: 50%;
+  background: var(--go-bg);
+  color: var(--go-ink);
+  transition: background-color var(--d-base) ease, color var(--d-base) ease, border-color var(--d-base) ease;
+}
+.hit-go svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: currentColor; }
+.hit-go svg:last-of-type, .hit-row.is-playing .hit-go svg:first-of-type { opacity: 0; }
+.hit-row.is-playing .hit-go svg:last-of-type { opacity: 1; }
+.hit-row:active .hit-go { transform: scale(0.94); }
+
+/* the photograph belongs to a pointer; a phone has no "beside the cursor" */
+.hit-pic { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .hit-pic {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: var(--px, 60%);
+    width: clamp(9rem, 15vw, 13.5rem);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    /* It stands on the row rather than in it. Beside the pointer it covered
+       the very title being pointed at; resting on the row's edge it covers a
+       neighbour that is only outline at that moment. The upper rows hang
+       theirs below, the lower rows stand theirs above, so it never leaves
+       the list. */
+    transform: translate(2rem, var(--lift)) rotate(-9deg) scale(0.84);
+    transition: opacity var(--d-fast) ease, transform 380ms var(--ease-out);
+    pointer-events: none;
+  }
+  .hit:nth-child(-n+2) .hit-pic { top: 100%; --lift: -14%; }
+  .hit:nth-child(n+3) .hit-pic { top: 0; --lift: -86%; }
+  .hit:hover .hit-pic { opacity: 1; transform: translate(2rem, var(--lift)) rotate(-4deg) scale(1); }
+  .hit:nth-child(even):hover .hit-pic { transform: translate(2rem, var(--lift)) rotate(4deg) scale(1); }
+}
+
+@media (max-width: 700px) {
+  .hit-row {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 2.75rem;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-4) 0;
+  }
+  .hit-n { align-self: start; padding-top: 0.5em; }
+  .hit-sub { grid-column: 2; grid-row: 2; white-space: normal; }
+  .hit-go { grid-column: 3; grid-row: 1 / span 2; width: 2.75rem; height: 2.75rem; }
+  .hit-go svg { width: 15px; height: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hit-title, .hit-pic, .hit-go { transition: none; }
+  .hit-title { transform: none; }
+}
+@media (forced-colors: active) {
+  .hit-title { -webkit-text-fill-color: currentColor; background: none; }
+}

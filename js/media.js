@@ -120,19 +120,39 @@
   }
 
   /* ----------------------------------------------------- shared rendering */
+  /* One row, used by the songs and by the videos. The round button on the
+     left is the control: it shows the row's number until the row is pointed
+     at or playing. The whole row answers a click as well, so nobody has to
+     aim; the keyboard gets the button. */
+  var EQ = '<span class="jb-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+  function row(o) {
+    var btn = h('button', { type: 'button', class: 'jb-play', 'aria-label': o.label,
+      html: '<span class="jb-idx" aria-hidden="true">' + (o.n < 10 ? '0' : '') + o.n + '</span>' + ICON.play + ICON.pause + EQ });
+    var li = h('li', { class: o.cls }, [
+      btn,
+      h('span', { class: 'jb-name' }, [
+        h('span', { class: 'jb-song', text: o.title }),
+        h('small', { html: '<span class="jb-y">' + (o.year ? o.year + ' · ' : '') + '</span>' }, [document.createTextNode(o.sub)])
+      ]),
+      h('span', { class: 'jb-yr', text: String(o.year || '') })
+    ]);
+    return { li: li, btn: btn };
+  }
+
   function renderList(list) {
     list.innerHTML = '';
     tracks.forEach(function (t, i) {
-      var name = h('span', { class: 'jb-name' }, [
-        h('span', { class: 'jb-song', text: t.t }),
-        h('small', { text: t.a && norm(t.a) !== norm(t.t) ? t.a : (t.u ? 'Single' : '') })
-      ]);
-      var btns = h('span', { class: 'jb-btns' });
-      if (t.u) btns.appendChild(h('button', { type: 'button', class: 'jb-btn', 'data-i': i, 'aria-label': 'Play a 30-second preview of ' + t.t, text: 'Preview' }));
-      if (t.v) btns.appendChild(h('button', { type: 'button', class: 'jb-btn is-full', 'data-play-video': t.v, 'aria-label': 'Play the full song ' + t.t + ' as her official video', text: 'Full song' }));
-      list.appendChild(h('li', { class: 'jb-row', 'data-i': i }, [
-        h('span', { class: 'jb-yr', text: String(t.y || '') }), name, btns
-      ]));
+      var r = row({
+        cls: 'jb-row', n: i + 1, title: t.t, year: t.y,
+        sub: t.a && norm(t.a) !== norm(t.t) ? t.a : 'Single',
+        label: t.u ? 'Play a 30-second preview of ' + t.t : 'Play the full song ' + t.t + ' as her official video'
+      });
+      r.li.setAttribute('data-i', i);
+      if (t.u) r.btn.setAttribute('data-i', i); else r.btn.setAttribute('data-play-video', t.v);
+      /* a second control only where there are two things to play */
+      if (t.u && t.v) r.li.appendChild(h('button', { type: 'button', class: 'jb-full', 'data-play-video': t.v,
+        'aria-label': 'Play the full song ' + t.t + ' as her official video', html: ICON.play + '<span>Full song</span>' }));
+      list.appendChild(r.li);
     });
   }
 
@@ -148,6 +168,10 @@
       var on = +r.getAttribute('data-i') === current;
       r.classList.toggle('is-current', on);
       r.classList.toggle('is-playing', on && playing);
+    });
+    /* anything on a page that starts a named song shows that it is the one on */
+    document.querySelectorAll('[data-play-track]').forEach(function (b) {
+      b.classList.toggle('is-playing', playing && norm(b.getAttribute('data-play-track')) === norm(t.t));
     });
     document.querySelectorAll('[data-jb-song]').forEach(function (s) { s.textContent = t ? t.t : 'Pick a song'; });
     document.querySelectorAll('[data-jb-sub]').forEach(function (s) { s.textContent = t ? (t.y + ' · 30-second preview') : 'Previews, and full songs as her official videos'; });
@@ -331,14 +355,11 @@
     host.appendChild(credit());
   });
   document.querySelectorAll('[data-video-list]').forEach(function (host) {
-    videos.forEach(function (v) {
-      host.appendChild(h('li', { class: 'vl-row' }, [
-        h('span', { class: 'jb-yr', text: String(v.y) }),
-        h('span', { class: 'jb-name' }, [h('span', { class: 'jb-song', text: v.song }), h('small', { text: v.kind })]),
-        h('span', { class: 'jb-btns' }, [
-          h('button', { type: 'button', class: 'jb-btn is-full', 'data-play-video': v.id, 'aria-label': 'Play ' + v.song + ', ' + v.kind, text: 'Play' })
-        ])
-      ]));
+    videos.forEach(function (v, i) {
+      var r = row({ cls: 'vl-row', n: i + 1, title: v.song, year: v.y, sub: v.kind, label: 'Play ' + v.song + ', ' + v.kind });
+      r.btn.setAttribute('data-play-video', v.id);
+      r.li.setAttribute('data-play-video', v.id);
+      host.appendChild(r.li);
     });
   });
   sync();
@@ -347,7 +368,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest(
       '[data-jb-close], [data-vd-close], [data-jb-toggle], [data-jb-prev], [data-jb-next], ' +
-      '.jb-btn[data-i], [data-play-video], [data-play-track], [data-open-jukebox], .disc-cta, [data-embed]');
+      '.jb-play[data-i], .jb-row[data-i], [data-play-video], [data-play-track], [data-open-jukebox], .disc-cta, [data-embed]');
     if (!t) return;
 
     if (t.hasAttribute('data-embed')) { audio.pause(); return; } // an inline video facade takes over
@@ -359,10 +380,14 @@
     else if (t.hasAttribute('data-jb-prev')) playTrack(stepFrom(current, -1));
     else if (t.hasAttribute('data-jb-next')) playTrack(stepFrom(current, 1));
     else if (t.hasAttribute('data-play-video')) openVideo(t.getAttribute('data-play-video'), t);
-    else if (t.hasAttribute('data-i')) playTrack(+t.getAttribute('data-i'));
+    else if (t.hasAttribute('data-i')) {
+      /* the row that is playing is also its own pause button */
+      var at = +t.getAttribute('data-i');
+      if (at === current) toggle(); else playTrack(at);
+    }
     else if (t.hasAttribute('data-play-track')) {
       var want = norm(t.getAttribute('data-play-track'));
-      for (var i = 0; i < tracks.length; i++) if (norm(tracks[i].t) === want) { playTrack(i); break; }
+      for (var i = 0; i < tracks.length; i++) if (norm(tracks[i].t) === want) { if (i === current) toggle(); else playTrack(i); break; }
     } else {
       openJukebox(t);
     }

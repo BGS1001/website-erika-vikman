@@ -134,6 +134,65 @@
     }
   }
 
+  /* ------------------------------------------ the accent word pours in */
+  /* Same device as KOMME, for every section heading: outline until reached,
+     then filled from the left, once. A heading already on screen at load is
+     left solid - content that is there when you arrive does not perform. */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var heads = Array.prototype.filter.call(document.querySelectorAll('.section-title'), function (t) {
+      if (!t.querySelector('em')) return false;
+      if (t.getBoundingClientRect().top < window.innerHeight) { t.classList.add('is-set'); return false; }
+      return true;
+    });
+    var pour = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        pour.unobserve(e.target);
+        e.target.classList.add('is-inked');
+        /* back to plain type once filled: a clipped background cannot carry
+           the heading's glow, and the outline makes the word a hair bolder */
+        setTimeout(function () { e.target.classList.add('is-set'); }, 700);
+      });
+    }, { rootMargin: '0px 0px -22% 0px' });
+    heads.forEach(function (t) { pour.observe(t); });
+    root.classList.add('ink-ready');
+  }
+
+  /* ------------------------------------------------------- the hit list */
+  /* Four titles in outline. On a phone the one crossing the middle of the
+     screen fills; with a mouse the one under it does, and its photograph
+     rides beside the pointer. Without this the list is outline type whose
+     rows still play. */
+  var hits = document.querySelector('[data-hits]');
+  if (hits) {
+    var rows = hits.querySelectorAll('.hit');
+    if (!reduce) {
+      var hTick = false;
+      var lightUp = function () {
+        hTick = false;
+        var vh = window.innerHeight, r = hits.getBoundingClientRect(), best = -1, d = Infinity;
+        if (r.top < vh * 0.6 && r.bottom > vh * 0.4) {
+          Array.prototype.forEach.call(rows, function (row, i) {
+            var b = row.getBoundingClientRect(), dist = Math.abs(b.top + b.height / 2 - vh / 2);
+            if (dist < d) { d = dist; best = i; }
+          });
+        }
+        Array.prototype.forEach.call(rows, function (row, i) { row.classList.toggle('is-lit', i === best); });
+      };
+      window.addEventListener('scroll', function () {
+        if (!hTick) { hTick = true; requestAnimationFrame(lightUp); }
+      }, { passive: true });
+      lightUp();
+    }
+    if (fine) {
+      hits.addEventListener('pointermove', function (e) {
+        var r = hits.getBoundingClientRect(), pic = hits.querySelector('.hit-pic');
+        var room = r.width - (pic ? pic.offsetWidth : 200) - 48;
+        hits.style.setProperty('--px', clamp(e.clientX - r.left, 0, room).toFixed(0) + 'px');
+      }, { passive: true });
+    }
+  }
+
   /* -------------------------------------------------------- the club light */
   var club = document.createElement('div');
   club.className = 'club-light';

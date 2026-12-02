@@ -173,8 +173,9 @@ No illustrated or stock substitutes, ever: on an artist site the photography
 
 - The red curtain hero, black ground, Anton, Inter, gold-as-surface, and the
   red accent as the site's voice.
-- Scattered scroll reveals, and counterfeit gradient covers. Releases are
-  jukebox title strips banded by era — pine tango, magenta pop, cyan Eurovision.
+- Scattered scroll reveals, and counterfeit gradient covers. The homepage's
+  records were cream title strips banded by era; those are retired too — see
+  "The club takes the list" below. The discography on the music page keeps them.
 - The dot-and-glowing-line timeline; the biography is a printed programme.
 
 ## STANDING CHECK
@@ -242,14 +243,15 @@ KOMME. Both are hers from Basel; neither could belong to anybody else.
 ## MADE BY HAND
 
 A tanssilava is run by hand, so the site's handmade layer is the pavilion's own
-objects and nothing borrowed. Six devices, each traceable:
+objects and nothing borrowed. Five devices, each traceable (a sixth, a
+sign-painter's brush stroke under the accent word, was removed at the owner's
+request: brown, static, and craft paper under a name that performs in latex):
 
 | Device | Where | The object it is |
 |---|---|---|
 | Ticket stubs | every tour date | the ticket torn at the door: paper, a stub, a perforation, two punch marks |
 | Ink stamps | "Played", and one gold seal on 2016 | the stamp on the wrist; the seal is the only gold object in the biography |
 | Tape | photographs in the programme, one snapshot on the homepage | pictures pasted in, a little off square, straightening under the cursor |
-| The brush | the accent word of headings on paper | a sign-painter's underline, one loaded stroke |
 | Misregistration | page titles and programme years on paper | a poster run one colour at a time, the plates a hair apart |
 | The rig | above the footer board, with a colophon beneath | a lighting truss: three cans to a run, gelled magenta, warm and cyan, beams crossing in haze. It replaced a string of bulbs that read as a Christmas garland |
 
@@ -303,3 +305,29 @@ opening; it is no longer the only scene (js/scenes.js).
 Each has a plain default the scene is added on top of: without JS or with
 reduced motion the numbers are a printed list, the deck is open, the count is
 absent and links are plain links.
+
+### The club takes the list
+
+Added at the owner's request, after three pieces read as old-fashioned, foreign
+and primitive. All three were paper objects doing a job the club should do, so
+this moves a line of the contract: paper keeps the things that are paper in life
+(tickets, the programme, the numbers sheet); anything you press to hear her
+belongs to the lacquer.
+
+- **The pour** — the accent word of every section heading stands in outline
+  until its heading is reached, fills from the left with a hard edge, once, and
+  is plain type afterwards. It is what KOMME does, so the site has one way of
+  saying "this one". A heading already on screen at load does not perform.
+- **The hit list** — the homepage's four records are the largest type on the
+  page after her own, in outline on the lacquer. The one in play fills: under a
+  pointer (with that record's photograph standing on the row), crossing the
+  middle of a phone screen, or focused from the keyboard. Every row plays here.
+- **The jukebox on lacquer** — rows instead of strips and pills: one round
+  control per row that carries the row's number until pointed at, a meter on the
+  row that is playing (which is also its own pause button), and "Full song" only
+  where there are two things to play. The video list uses the same row. The dock
+  is lacquer with a magenta edge.
+
+Reduced motion: accent words are solid, nothing lights by scroll, the meter
+stands still. Filled magenta is still spent once per screen — the lit title, or
+the main play control.

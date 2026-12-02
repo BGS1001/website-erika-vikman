@@ -24,8 +24,10 @@
   var all = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
 
   /* ------------------------------------------------------- the numbers */
+  /* Runs with reduced motion too: the visitor's own scroll is what steps it,
+     and the stylesheet swaps the slide for a fade. */
   var stats = document.querySelector('[data-stats]');
-  if (stats && !reduce) {
+  if (stats) {
     var items = all('.stat', stats);
     var plates = all('.stats-plates img', stats);
     var ticks = all('.stats-ticks i', stats);
@@ -63,7 +65,8 @@
 
   /* ----------------------------------------------------------- the deck */
   var deck = document.querySelector('[data-deck]');
-  if (deck && !reduce && 'IntersectionObserver' in window) {
+  /* with reduced motion "shut" means hidden in place: see the stylesheet */
+  if (deck && 'IntersectionObserver' in window) {
     deck.classList.add('is-shut');
     new IntersectionObserver(function (entries, io) {
       entries.forEach(function (en) {

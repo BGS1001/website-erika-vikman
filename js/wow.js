@@ -166,7 +166,9 @@
   var hits = document.querySelector('[data-hits]');
   if (hits) {
     var rows = hits.querySelectorAll('.hit');
-    if (!reduce) {
+    /* also with reduced motion: on a phone this is the only way a title ever
+       fills, and the stylesheet makes the fill a change of colour, not a wipe */
+    {
       var hTick = false;
       var lightUp = function () {
         hTick = false;

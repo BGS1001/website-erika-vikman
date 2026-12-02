@@ -2669,18 +2669,33 @@ which is what the pavilion would actually put
 
 /* The inner page headers stack the same way, for the same reason. */
 @media (max-width: 860px) {
+  /* The photograph starts under the bar, not behind it. It used to start at
+     the top of the page, so the bar covered its first 76px - and with the
+     picture framed on her face, that was her face. Seen on the owner's phone
+     on three pages. */
   .page-header.pavilion {
-    padding-top: calc(38svh + var(--nav-h));
+    padding-top: calc(38svh + var(--nav-h) + var(--s-9));
     padding-bottom: var(--s-8);
   }
   .page-header.pavilion .page-header-bg {
-    inset: 0 0 auto 0;
+    inset: var(--nav-h) 0 auto 0;
     width: auto;
     height: 38svh;
     border-bottom: 3px solid var(--pine-deep);
   }
   .page-header.pavilion .page-header-bg img { opacity: 1; }
   .page-header.pavilion .page-header-bg::after { background: none; }
+
+  /* The two club headers (music, tour) had the same fault in another form:
+     the photograph lay faded behind the bar and behind the title, so her face
+     was under one or the other. They stack like the paper ones now - picture,
+     then title - and keep their own ground. */
+  .page-header:not(.pavilion) { padding-top: calc(38svh + var(--nav-h) + var(--s-7)); }
+  .page-header:not(.pavilion) .page-header-bg { inset: var(--nav-h) 0 auto 0; height: 38svh; }
+  .page-header:not(.pavilion) .page-header-bg img { opacity: 1; }
+  .page-header:not(.pavilion) .page-header-bg::after {
+    background: linear-gradient(to bottom, rgba(14, 9, 18, 0) 55%, var(--black) 100%);
+  }
 }
 
 /* Form controls do not inherit type from their parent — they fall back to the
@@ -4640,9 +4655,26 @@ html.iris-in::before {
   .nav-links .nav-jukebox a         { --thumb: url("../assets/img/artwork-ich-komme-480.jpg"); }
 }
 
+/* Reduced motion used to switch the two scenes off altogether, and the owner's
+   own phone - with the setting on - showed a plain list and an already-open
+   fan, which read as "the animation is broken". The setting asks for less
+   travel, not for a different page. So the scenes stay and the travel goes:
+   the sheet is still held while the visitor's own scroll steps through the
+   figures, but they change by a fade instead of a slide; the prints appear one
+   after another in place instead of sweeping out from a closed hand. */
 @media (prefers-reduced-motion: reduce) {
-  .deck-card, .stats-plates img, .stats.is-live .stat { transition: none; }
+  .stats-plates img, .stats.is-live .stat { transition: opacity var(--d-base) ease; }
+  .stats.is-live .stat { translate: 0 -50%; }
+  .deck-card { transition: opacity var(--d-sheet) ease; }
+  .deck-fan.is-shut .deck-card {
+    rotate: calc(var(--i) * 8deg);
+    translate: calc(var(--i) * var(--step)) 0;
+    opacity: 0;
+  }
   .cd-num.is-tick { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .stats.is-live .stat { translate: 0 0; }
 }
 
 /* the lede ran straight into the first set heading on a phone */

@@ -301,10 +301,20 @@ opening; it is no longer the only scene (js/scenes.js).
   out of it, about 0.3s each way. It replaces the cross-document view
   transition; running both would transition twice.
 - **The phone menu** — painted names with a print beside each.
+- **Page headers on a phone** — the photograph starts under the bar and the
+  title sits below it, on all six inner pages. It used to start behind the bar,
+  which covered her face.
 
-Each has a plain default the scene is added on top of: without JS or with
-reduced motion the numbers are a printed list, the deck is open, the count is
-absent and links are plain links.
+Each has a plain default the scene is added on top of: without JS the numbers
+are a printed list, the deck is open, the count is absent and links are plain
+links.
+
+Reduced motion does not switch the scenes off. It did, and the owner's own
+phone, with the setting on, showed the list and an open fan and read it as
+broken. The setting asks for less travel, so the travel goes and the scenes
+stay: the numbers are still held and stepped by the visitor's scroll but change
+by a fade; the prints appear in place one after another; a hit title fills as a
+change of colour. The iris, the fireworks, the tilt and the pour stay off.
 
 ### The club takes the list
 
@@ -332,6 +342,6 @@ belongs to the lacquer.
   where there are two things to play. The video list uses the same row. The dock
   is lacquer with a magenta edge.
 
-Reduced motion: accent words are solid, nothing lights by scroll, the meter
-stands still. Filled magenta is still spent once per screen — the lit title, or
+Reduced motion: accent words are solid, the meter stands still, and a title
+still fills as it crosses a phone screen, without the wipe. Filled magenta is still spent once per screen — the lit title, or
 the main play control.

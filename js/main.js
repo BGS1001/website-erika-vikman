@@ -10,8 +10,49 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = document.documentElement.classList.contains('calm');   /* the visitor's switch, see "motion" below */
   var useGsap = !!(window.gsap && window.ScrollTrigger) && !reduceMotion;
+
+  /* ================= motion ==============================================
+     Animation used to follow the device: a phone with "Reduce Motion" on got
+     the still version of everything. The owner's own phone was one of those,
+     and most of the site's motion never reached it. So the site now moves by
+     default, on every device, and the switch belongs to the visitor: a line
+     in the footer turns the animations off (html.calm, kept in localStorage
+     and applied by the script in each page's head before anything paints).
+     A visitor whose device does ask for less motion is told so once, with
+     the off switch under their thumb. */
+  (function () {
+    var KEY = 'ev-motion', rootEl = document.documentElement, calm = rootEl.classList.contains('calm');
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    var choose = function (v) {
+      try { localStorage.setItem(KEY, v); } catch (e) {
+        /* shortcut: with storage blocked the choice cannot outlive the page,
+           so apply what the stylesheet can and leave the scripts as they are */
+        rootEl.classList.toggle('calm', v === 'off'); return false;
+      }
+      return true;
+    };
+    var foot = document.querySelector('.footer-bottom');
+    if (foot) {
+      var sw = document.createElement('button');
+      sw.type = 'button'; sw.className = 'motion-toggle';
+      sw.setAttribute('aria-pressed', calm ? 'false' : 'true');
+      sw.textContent = calm ? 'Animations are off. Turn them on' : 'Animations are on. Turn them off';
+      sw.addEventListener('click', function () { if (choose(calm ? 'on' : 'off')) location.reload(); });
+      foot.appendChild(sw);
+    }
+    if (stored || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var note = document.createElement('div');
+    note.className = 'motion-note'; note.setAttribute('role', 'region'); note.setAttribute('aria-label', 'Animations');
+    var say = document.createElement('p'); say.textContent = 'Your device asks for less motion, and this site moves.';
+    var mkBtn = function (text, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); return b; };
+    note.appendChild(say);
+    note.appendChild(mkBtn('Turn animations off', function () { if (choose('off')) location.reload(); else note.remove(); }));
+    note.appendChild(mkBtn('Keep them', function () { choose('on'); note.remove(); }));
+    document.body.appendChild(note);
+  })();
 
   /* ---- elements ---- */
   var progressBar = document.querySelector('.scroll-progress');

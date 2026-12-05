@@ -843,9 +843,8 @@ section { position: relative; }
   .lightbox.open { opacity: 0; }
   .lightbox.open img { transform: scale(0.98); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .lightbox img, .lightbox.open img { transform: none; transition: none; }
-}
+html.calm .lightbox img,
+html.calm .lightbox.open img { transform: none; transition: none; }
 
 /* A viewer you can move through — opening one photo and having to close it
    to see the next made an 18-frame archive unusable. */
@@ -1256,10 +1255,8 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee-track { animation: none; }
-}
+html.calm { scroll-behavior: auto; }
+html.calm .marquee-track { animation: none; }
 
 /* ==========================================================================
    TOUR — year grouping & social proof
@@ -1804,9 +1801,7 @@ html:not(.gsap) .rail-prog { display: none; }
 .nav { transition: background var(--d-base) ease, transform var(--d-base) var(--ease-snap); }
 .nav.nav-hidden { transform: translateY(-100%); }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav { transition: none; }
-}
+html.calm .nav { transition: none; }
 
 /* utilities used across pages */
 .pt-0 { padding-top: 0; }
@@ -2065,9 +2060,8 @@ imagery
   box-shadow: 0 0 14px rgba(224, 51, 140, 0.7);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gallery-item::before, .rail-item::before { transition: none; }
-}
+html.calm .gallery-item::before,
+html.calm .rail-item::before { transition: none; }
 
 /* ==========================================================================
    MERCH — the store lives on sinnersclub.fi, so this page's job is to hand
@@ -2174,9 +2168,7 @@ imagery
 .video-on .bg-video { opacity: 1; }
 [data-video] { position: relative; overflow: hidden; }
 
-@media (prefers-reduced-motion: reduce) {
-  .bg-video { display: none; }
-}
+html.calm .bg-video { display: none; }
 
 /* A red circle with a white triangle is the YouTube convention. Putting it
    over a streaming player promises a video that never arrives — so only the
@@ -2376,10 +2368,8 @@ imagery
   transition-duration: 0.08s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .disc-cta:hover::after { animation: none; }
-  .disc-cta { transition: none; }
-}
+html.calm .disc-cta:hover::after { animation: none; }
+html.calm .disc-cta { transition: none; }
 
 @media (max-width: 860px) {
   .disc-cta { --disc: 52px; }
@@ -3202,9 +3192,7 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
 
 /* Reduced motion keeps the dive — it is the page's content, not decoration.
    Only the flicker goes. */
-@media (prefers-reduced-motion: reduce) {
-  .portal__stage.is-holding .portal__glint { animation: none; }
-}
+html.calm .portal__stage.is-holding .portal__glint { animation: none; }
 
 /* the Ich Komme stage no longer pins, so it does not need a full screen */
 .komme-stage { height: auto; padding: clamp(5rem, 14vw, 9rem) 0 clamp(2rem, 6vw, 4rem); }
@@ -3539,10 +3527,8 @@ html.portal-locked, html.portal-locked body { overflow: hidden; overscroll-behav
 .jb-row.is-gone { opacity: 0.45; }
 .jb-row.is-gone .jb-play[data-i] { visibility: hidden; }
 
-@media (prefers-reduced-motion: reduce) {
-  .jb-row.is-playing .jb-eq i { animation: none; }
-  .jb-name { transition: none; }
-}
+html.calm .jb-row.is-playing .jb-eq i { animation: none; }
+html.calm .jb-name { transition: none; }
 
 .jb-credit {
   margin: 0;
@@ -3652,10 +3638,9 @@ html.has-dock body { padding-bottom: 4.5rem; }
 
 /* Reduced motion keeps the fade — it is what tells you a surface opened or
    closed, and opacity is not what makes anybody ill — and drops the travel. */
-@media (prefers-reduced-motion: reduce) {
-  .jb-panel, .vd-panel { transform: none; transition: none; }
-  .jb-dock { transition: none; }
-}
+html.calm .jb-panel,
+html.calm .vd-panel { transform: none; transition: none; }
+html.calm .jb-dock { transition: none; }
 
 /* The mark at rest, as an image. The vector version is what the dive moves,
    but paths are not something a browser counts as content arriving, so the
@@ -3898,9 +3883,7 @@ html.has-dock body { padding-bottom: 4.5rem; }
 }
 .footer-bottom strong { color: var(--paper); }
 
-@media (prefers-reduced-motion: reduce) {
-  .footer-nav a::after { transition: none; }
-}
+html.calm .footer-nav a::after { transition: none; }
 
 /* ==========================================================================
    The site's one glass
@@ -4031,23 +4014,23 @@ html.has-dock body { padding-bottom: 4.5rem; }
 
 /* Reduced motion keeps the press — it is feedback, not decoration — but
    takes the travel out of it and answers in colour instead. */
-@media (prefers-reduced-motion: reduce) {
-  .btn:active,
-  .jb-full:active,
-  .jb-play:active,
-  .jb-ctrl:active,
-  .jb-close:active,
-  .jb-dock-meta:active,
-  .nav-toggle:active,
-  .lightbox-nav:active,
-  .lightbox-close:active,
-  .portal__replay:active,
-  .footer-social a:active,
-  .social-row:active,
-  .next-card:active,
-  .gallery-item:active img { transform: none; }
-  .btn:active, .jb-full:active, .lightbox-nav:active { filter: brightness(1.18); }
-}
+html.calm .btn:active,
+html.calm .jb-full:active,
+html.calm .jb-play:active,
+html.calm .jb-ctrl:active,
+html.calm .jb-close:active,
+html.calm .jb-dock-meta:active,
+html.calm .nav-toggle:active,
+html.calm .lightbox-nav:active,
+html.calm .lightbox-close:active,
+html.calm .portal__replay:active,
+html.calm .footer-social a:active,
+html.calm .social-row:active,
+html.calm .next-card:active,
+html.calm .gallery-item:active img { transform: none; }
+html.calm .btn:active,
+html.calm .jb-full:active,
+html.calm .lightbox-nav:active { filter: brightness(1.18); }
 
 /* ==========================================================================
    IMPECCABLE CRITIQUE PASS — 2026-11
@@ -4284,10 +4267,10 @@ html.has-dock body { padding-bottom: 4.5rem; }
   62% { opacity: 0.45; }
   74% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .site-footer::after { animation: none; }
-  .tour-row, .pg-plate, .snap { transition: none; }
-}
+html.calm .site-footer::after { animation: none; }
+html.calm .tour-row,
+html.calm .pg-plate,
+html.calm .snap { transition: none; }
 .footer-bottom .colophon { flex-basis: 100%; }
 
 /* ==========================================================================
@@ -4366,10 +4349,8 @@ html.is-playing .site-footer::after { animation: eaves 2.4s step-end infinite; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.is-playing .club-light { animation: none; opacity: 0.7; }
-  html.is-playing .disc-cta::after { animation: none; }
-}
+html.calm.is-playing .club-light { animation: none; opacity: 0.7; }
+html.calm.is-playing .disc-cta::after { animation: none; }
 
 /* ==========================================================================
    SCENES — see js/scenes.js
@@ -4701,19 +4682,18 @@ html.iris-in::before {
    the sheet is still held while the visitor's own scroll steps through the
    figures, but they change by a fade instead of a slide; the prints appear one
    after another in place instead of sweeping out from a closed hand. */
-@media (prefers-reduced-motion: reduce) {
-  .stats-plates img, .stats.is-live .stat { transition: opacity var(--d-base) ease; }
-  .stats.is-live .stat { translate: 0 -50%; }
-  .deck-card { transition: opacity var(--d-sheet) ease; }
-  .deck-fan.is-shut .deck-card {
-    rotate: calc(var(--i) * 8deg);
-    translate: calc(var(--i) * var(--step)) 0;
-    opacity: 0;
-  }
-  .cd-num.is-tick { animation: none; }
+html.calm .stats-plates img,
+html.calm .stats.is-live .stat { transition: opacity var(--d-base) ease; }
+html.calm .stats.is-live .stat { translate: 0 -50%; }
+html.calm .deck-card { transition: opacity var(--d-sheet) ease; }
+html.calm .deck-fan.is-shut .deck-card {
+  rotate: calc(var(--i) * 8deg);
+  translate: calc(var(--i) * var(--step)) 0;
+  opacity: 0;
 }
-@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
-  .stats.is-live .stat { translate: 0 0; }
+html.calm .cd-num.is-tick { animation: none; }
+@media (max-width: 900px) {
+  html.calm .stats.is-live .stat { translate: 0 0; }
 }
 
 /* the lede ran straight into the first set heading on a phone */
@@ -4885,10 +4865,10 @@ html.iris-in::before {
   .hit-go { grid-column: 3; grid-row: 1 / span 2; width: 2.75rem; height: 2.75rem; }
   .hit-go svg { width: 15px; height: 15px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hit-title, .hit-pic, .hit-go { transition: none; }
-  .hit-title { transform: none; }
-}
+html.calm .hit-title,
+html.calm .hit-pic,
+html.calm .hit-go { transition: none; }
+html.calm .hit-title { transform: none; }
 @media (forced-colors: active) {
   .hit-title { -webkit-text-fill-color: currentColor; background: none; }
 }
@@ -4924,4 +4904,66 @@ button.hit-go { padding: 0; cursor: pointer; }
   .is-list .hit-n { padding-top: 0; align-self: center; }
   /* under the title the round control leads, as it does in the jukebox */
   .hit-acts { grid-column: 2; grid-row: 3; margin-top: var(--s-2); flex-direction: row-reverse; justify-content: flex-end; }
+}
+
+/* ==========================================================================
+   MOTION IS THE VISITOR'S SWITCH — see js/main.js, "motion"
+   ==========================================================================
+   Every rule that used to sit in a prefers-reduced-motion query is now under
+   html.calm, which a visitor sets from the footer. The site moves by default. */
+.motion-toggle {
+  flex-basis: 100%;
+  justify-self: start;
+  width: -moz-fit-content;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.motion-note {
+  position: fixed;
+  left: var(--s-3); right: var(--s-3);
+  bottom: calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  max-width: 30rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-5);
+  padding: var(--s-3) var(--s-4);
+  background: var(--latex);
+  color: var(--paper);
+  border-top: 2px solid var(--magenta);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  font-size: var(--t-sm);
+}
+html.has-dock .motion-note { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+.motion-note p { flex-basis: 100%; margin: 0; color: var(--paper); }
+.motion-note button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.motion-note button:first-of-type { color: var(--magenta-lit); }
+
+/* on a touch screen the photographs lean with the scroll (js/wow.js) */
+.gallery-item.is-leaning { transition: none; }
+.gallery-item.is-leaning::before {
+  opacity: 1;
+  background: linear-gradient(to bottom, transparent calc(var(--gy, 50%) - 22%), rgba(255, 255, 255, 0.2) var(--gy, 50%), transparent calc(var(--gy, 50%) + 22%));
 }

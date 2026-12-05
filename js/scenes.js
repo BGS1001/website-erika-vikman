@@ -19,7 +19,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.classList.contains('calm');
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var all = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
 

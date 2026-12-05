@@ -755,9 +755,9 @@
   /* ---- entry ------------------------------------------------------------ */
   function create(options) {
     var fine = global.matchMedia('(pointer: fine)').matches;
-    var still = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var still = document.documentElement.classList.contains('calm');
 
-    /* motion-sensitive visitors opted out */
+    /* the visitor switched animations off (js/main.js, "motion") */
     if (still) return null;
 
     /* Touch has no pointer to follow, so the rig rides the scroll instead —
@@ -786,11 +786,6 @@
     } else {
       begin();
     }
-
-    /* honour a change of heart mid-session */
-    var mq = global.matchMedia('(prefers-reduced-motion: reduce)');
-    var onChange = function (e) { if (e.matches) inst.stop(); else inst.start(); };
-    if (mq.addEventListener) mq.addEventListener('change', onChange);
 
     return inst;
   }

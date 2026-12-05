@@ -312,12 +312,29 @@ Each has a plain default the scene is added on top of: without JS the numbers
 are a printed list, the deck is open, the count is absent and links are plain
 links.
 
-Reduced motion does not switch the scenes off. It did, and the owner's own
-phone, with the setting on, showed the list and an open fan and read it as
-broken. The setting asks for less travel, so the travel goes and the scenes
-stay: the numbers are still held and stepped by the visitor's scroll but change
-by a fade; the prints appear in place one after another; a hit title fills as a
-change of colour. The iris, the fireworks, the tilt and the pour stay off.
+### Motion is the visitor's switch
+
+The site moves by default on every device. It used to follow the device's
+"reduce motion" setting, and the owner's own phone had it on: most of the
+site's motion never reached the one person checking it, or any visitor with
+the same setting. So the device's setting no longer switches anything off.
+
+What replaces it is a switch that belongs to the visitor: a line in the footer
+of every page ("Animations are on. Turn them off") sets `html.calm`, kept in
+localStorage and applied by the script in each page's head before anything
+paints. A visitor whose device does ask for less motion is told so once, in a
+small bar with the off switch in it. Every rule that sat in a
+prefers-reduced-motion query is now under `html.calm`, and the scripts read
+the same class.
+
+With animations off: no fireworks, no pour, no iris, no microphone, no tilt;
+the numbers are still held and stepped by the scroll but change by a fade, the
+prints appear in place and change places without travelling, a hit title fills
+as a change of colour, the club light holds steady.
+
+On a touch screen, where nothing can be hovered: the fan is dealt by swipe and
+tap, hit titles fill as they cross the middle of the screen, and gallery
+photographs lean with the scroll in place of tilting under a pointer.
 
 ### The club takes the list
 

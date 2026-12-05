@@ -18,7 +18,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.classList.contains('calm');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
@@ -233,5 +233,37 @@
         tile.style.transform = '';
       });
     });
+  }
+
+  /* A finger cannot hover, so on a touch screen the photographs lean with the
+     scroll instead: tipped back as they come up from the foot of the screen,
+     flat in the middle, tipped forward as they leave, with the gloss sliding
+     down them. Only the tiles on screen are touched. */
+  if (!fine && !reduce && 'IntersectionObserver' in window) {
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.gallery-item')), shown = [], tTick = false;
+    if (tiles.length) {
+      var lean = function () {
+        tTick = false;
+        var vh = window.innerHeight;
+        shown.forEach(function (tile) {
+          var r = tile.getBoundingClientRect();
+          var ny = clamp((r.top + r.height / 2) / vh - 0.5, -0.6, 0.6);
+          tile.style.transform = 'perspective(900px) rotateX(' + (ny * 14).toFixed(2) + 'deg)';
+          tile.style.setProperty('--gy', ((0.5 - ny) * 100).toFixed(1) + '%');
+        });
+      };
+      var leanIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var at = shown.indexOf(e.target);
+          if (e.isIntersecting && at < 0) { shown.push(e.target); e.target.classList.add('is-leaning'); }
+          if (!e.isIntersecting && at > -1) { shown.splice(at, 1); e.target.classList.remove('is-leaning'); e.target.style.transform = ''; }
+        });
+        lean();
+      });
+      tiles.forEach(function (t) { leanIO.observe(t); });
+      window.addEventListener('scroll', function () {
+        if (!tTick) { tTick = true; requestAnimationFrame(lean); }
+      }, { passive: true });
+    }
   }
 })();

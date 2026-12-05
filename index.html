@@ -28,7 +28,7 @@
       imagesrcset="assets/img/erika-wordmark-stage-480.jpg 480w, assets/img/erika-wordmark-stage-800.jpg 800w, assets/img/erika-wordmark-stage.jpg 1024w"
       imagesizes="(max-width: 860px) 100vw, 46vw"
       href="assets/img/erika-wordmark-stage-800.jpg">
-<script>try{if(sessionStorage.getItem('ev-iris')){sessionStorage.removeItem('ev-iris');document.documentElement.classList.add('iris-in')}}catch(e){}</script>
+<script>try{var d=document.documentElement;if(localStorage.getItem('ev-motion')==='off')d.classList.add('calm');if(sessionStorage.getItem('ev-iris')){sessionStorage.removeItem('ev-iris');if(!d.classList.contains('calm'))d.classList.add('iris-in')}}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}

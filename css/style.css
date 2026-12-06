@@ -5122,3 +5122,7 @@ html.has-dock .motion-note { bottom: calc(5rem + env(safe-area-inset-bottom, 0px
 html.has-dock .stats.is-live .stats-stage {
   padding-bottom: calc(var(--s-6) + 4.5rem + env(safe-area-inset-bottom, 0px));
 }
+
+/* a header photograph may come as a <picture> (merch: a phone crop); the
+   picture has to fill the frame or the photograph's 100% height means nothing */
+.page-header-bg picture { display: block; width: 100%; height: 100%; }

@@ -2270,7 +2270,8 @@ html.calm .bg-video { display: none; }
   background: repeating-radial-gradient(circle at 50% 50%,
     rgba(255, 244, 216, 0.14) 0 1px,
     rgba(20, 12, 3, 0.22) 1px 2px);
-  mask-image: radial-gradient(circle at 50% 50%, transparent 40%, #000 45%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 40%, #000 45%);
+          mask-image: radial-gradient(circle at 50% 50%, transparent 40%, #000 45%);
 }
 
 /* the raised hub, glossier than the face and darkened at its lower edge so
@@ -2312,6 +2313,7 @@ html.calm .bg-video { display: none; }
   left: 50%;
   width: calc(var(--disc) * 0.235);
   height: calc(var(--disc) * 0.255);
+  -webkit-clip-path: polygon(8% 3%, 100% 50%, 8% 97%);
   clip-path: polygon(8% 3%, 100% 50%, 8% 97%);
 }
 
@@ -2755,16 +2757,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .komme-body { padding-top: clamp(3rem, 7vw, 5rem); }
 
-/* ScrollTrigger measures by jumping the scroll position during a refresh and
-   putting it back. With scroll-behavior: smooth on the root those jumps become
-   animations, so a refresh that lands mid-scroll — a resize, a phone turning,
-   a font arriving, or the hero button carrying you down to #ich-komme — reads
-   positions that are still in flight and pins the stage at the wrong offset.
-   Measured here: the pin's start collapsed from 2739 to -41, so the moment
-   reported itself already over before anyone reached it. Once GSAP owns the
-   page, the root scrolls instantly; without GSAP the smooth anchor jump
-   remains. */
-html.gsap { scroll-behavior: auto; }
+
 
 /* On a phone the stage headline sat at little more than half the width in a
    field of cream, which is undersized for the one moment the page is built
@@ -4178,6 +4171,7 @@ html.calm .lightbox-nav:active { filter: brightness(1.18); }
   background: rgba(231, 217, 192, 0.8);
   box-shadow: 0 1px 2px rgba(28, 21, 16, 0.22);
   /* torn ends, the way tape comes off the roll */
+  -webkit-clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 0, 100% 0, 96% 20%, 100% 38%, 96% 58%, 100% 78%, 97% 100%, 0 100%, 3% 78%, 0 56%, 3% 34%);
   clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 0, 100% 0, 96% 20%, 100% 38%, 96% 58%, 100% 78%, 97% 100%, 0 100%, 3% 78%, 0 56%, 3% 34%);
 }
 .pg-plate::before { top: -0.55rem; left: -0.9rem; rotate: -34deg; }
@@ -4455,6 +4449,7 @@ html.calm.is-playing .disc-cta::after { animation: none; }
   rotate: -3deg;
   background: rgba(231, 217, 192, 0.8);
   box-shadow: 0 1px 2px rgba(28, 21, 16, 0.22);
+  -webkit-clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 0, 100% 0, 96% 20%, 100% 38%, 96% 58%, 100% 78%, 97% 100%, 0 100%, 3% 78%, 0 56%, 3% 34%);
   clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 0, 100% 0, 96% 20%, 100% 38%, 96% 58%, 100% 78%, 97% 100%, 0 100%, 3% 78%, 0 56%, 3% 34%);
 }
 .stats-plates img {
@@ -4966,4 +4961,164 @@ html.has-dock .motion-note { bottom: calc(5rem + env(safe-area-inset-bottom, 0px
 .gallery-item.is-leaning::before {
   opacity: 1;
   background: linear-gradient(to bottom, transparent calc(var(--gy, 50%) - 22%), rgba(255, 255, 255, 0.2) var(--gy, 50%), transparent calc(var(--gy, 50%) + 22%));
+}
+
+/* the marquee's lean rides a wrapper (js/main.js); a tap holds the text */
+.marquee-lean { display: inline-block; will-change: transform; }
+.marquee { cursor: pointer; }
+.marquee.is-paused .marquee-track { animation-play-state: paused; }
+
+/* touch: what :hover gives a mouse, the item crossing the middle of the screen gets (js/wow.js) */
+@media (hover: none) {
+  .gallery-item.is-touched::after { opacity: 1; }
+  .gallery-item.is-touched .gallery-caption { opacity: 1; transform: translateY(0); }
+  .tour-row.is-touched { background: var(--ticket); rotate: 0deg; translate: 0 -2px; }
+  .pg-plate.is-touched { rotate: 0deg; }
+  .next-card.is-touched .go { transform: translateX(5px); }
+  .social-row.is-touched .arrow { transform: translateX(4px); }
+}
+
+/* ==========================================================================
+   TOUCH — what a mouse gets by hovering, a finger gets another way
+   ==========================================================================
+   Pressing: every control whose colour changes under a pointer changes the
+   same way under a finger (generated from the hover rules, movement left to
+   the press block). iOS only applies :active when the page listens for
+   touches, which js/main.js does - and even then, a finger in Chrome never
+   set :active in testing. So js/main.js also marks the pressed control with
+   .is-pressed from pointer events, and both selectors carry the colour. */
+@media (hover: none) {
+  .btn-solid:active,
+  .btn-solid.is-pressed { background: var(--red-glow); box-shadow: var(--edge), var(--glow-red); }
+  .btn-gold:active,
+  .btn-gold.is-pressed { box-shadow: var(--edge), var(--glow-gold); filter: brightness(1.07); }
+  .btn-outline:active,
+  .btn-outline.is-pressed { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(255, 223, 148, 0.06); box-shadow: 0 0 24px rgba(255, 223, 148, 0.14); }
+  .nav-links a:active,
+  .nav-links a.is-pressed { color: var(--white); }
+  .lightbox-nav:active,
+  .lightbox-nav.is-pressed { background: var(--magenta-dp); border-color: var(--magenta-dp); }
+  .lightbox-close:active,
+  .lightbox-close.is-pressed { border-color: var(--gold-bright); color: var(--gold-bright); }
+  .footer-nav a:active,
+  .footer-nav a.is-pressed { color: var(--gold-bright); }
+  .footer-social a:active,
+  .footer-social a.is-pressed { border-color: var(--gold-bright); color: var(--gold-bright); }
+  .embed-facade:active img,
+  .embed-facade.is-pressed img { opacity: 0.55; }
+  .embed-facade:active .embed-play,
+  .embed-facade.is-pressed .embed-play { background: var(--red-glow); }
+  .contact-card .mail:active,
+  .contact-card .mail.is-pressed { color: var(--white); border-color: var(--white); }
+  .is-audio .embed-facade:active .embed-play,
+  .is-audio .embed-facade.is-pressed .embed-play { background: var(--gold-bright); }
+  .pavilion .btn-solid:active,
+  .pavilion .btn-solid.is-pressed { background: var(--magenta-dp); box-shadow: var(--glow-red); }
+  .pavilion .btn-outline:active,
+  .pavilion .btn-outline.is-pressed { background: var(--pine-deep); color: var(--paper); }
+  .nav-links a:active,
+  .nav-links a.is-pressed { color: var(--crown-lit); opacity: 1; }
+  .btn-gold:active,
+  .btn-gold.is-pressed { background: var(--white); color: var(--ink); box-shadow: 0 0 0 2px var(--magenta-lit), 0 8px 22px rgba(0, 0, 0, 0.32); filter: none; }
+  .pavilion .btn-gold:active,
+  .pavilion .btn-gold.is-pressed { background: var(--ink); color: var(--paper); box-shadow: 0 0 0 2px var(--magenta); }
+  .nav-links a:active,
+  .nav-links a.is-pressed { color: var(--paper); opacity: 1; }
+  .portal__replay:active,
+  .portal__replay.is-pressed { border-color: var(--paper); }
+  .jb-close:active,
+  .jb-close.is-pressed { background: rgba(242, 233, 218, 0.12); }
+  .jb-ctrl.is-main:active,
+  .jb-ctrl.is-main.is-pressed { background: var(--magenta-lit); }
+  .jb-ctrl:not(.is-main):active,
+  .jb-ctrl:not(.is-main).is-pressed { background: rgba(242, 233, 218, 0.12); }
+  .jb-full:active,
+  .jb-full.is-pressed { background: var(--paper); border-color: var(--paper); color: var(--latex); }
+  .vd-head .jb-close:active,
+  .vd-head .jb-close.is-pressed { background: rgba(242, 233, 218, 0.12); }
+  .btn-solid:active,
+  .pavilion .btn-solid:active,
+  .hero .btn-solid:active,
+  .btn-solid.is-pressed,
+  .pavilion .btn-solid.is-pressed,
+  .hero .btn-solid.is-pressed { background: #8e1856; }
+  .footer-nav a:active,
+  .footer-nav a.is-pressed { color: var(--paper); }
+  .footer-social a:active,
+  .footer-social a.is-pressed { color: var(--paper); border-color: transparent; }
+  .footer-social a:active .i,
+  .footer-social a.is-pressed .i { opacity: 1; color: var(--magenta-lit); }
+  .tour-row .btn-outline:active,
+  .tour-row .btn-outline.is-pressed { background: var(--pine-deep); color: var(--paper); border-color: var(--pine-deep); box-shadow: none; }
+  .deck-arrow:active,
+  .deck-arrow.is-pressed { background: var(--paper); border-color: var(--paper); color: var(--latex); }
+}
+
+/* The hit list's photograph followed the pointer. A finger has no pointer, so
+   on a touch screen the lit row's photograph stands beside it and sways by
+   itself while the list is on screen; it never covers a play button and lets
+   every tap through. */
+@media (hover: none) {
+  .hit-pic {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    right: 4.25rem;
+    width: 7.25rem;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    rotate: -4deg;
+    transition: opacity var(--d-base) ease;
+  }
+  .hit:nth-child(-n+2) .hit-pic { top: 72%; }
+  .hit:nth-child(n+3) .hit-pic { bottom: 72%; }
+  .hit:nth-child(even) .hit-pic { rotate: 4deg; }
+  .hits:not(.is-list) .hit.is-lit .hit-pic { opacity: 1; animation: hit-sway 4.6s ease-in-out infinite alternate; }
+  html.calm .hit.is-lit .hit-pic { animation: none; }
+}
+@keyframes hit-sway {
+  from { transform: translate(0, 0) rotate(-2deg); }
+  to   { transform: translate(-1.2rem, -0.7rem) rotate(3deg); }
+}
+@keyframes hit-sway-soft {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-0.5rem, -0.3rem); }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — softened, not switched off
+   ==========================================================================
+   A device that asks for less motion gets the same site, gentler: long
+   loops, things that appear by fading instead of travelling, half the
+   parallax, no flicker. Things the visitor moves by hand (the fan, the
+   jukebox) still move. Off altogether is html.calm, the footer switch. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.calm) .marquee-track { animation-duration: 90s; }
+  html:not(.calm) .stats.is-live .stat { translate: 0 -50%; transition: opacity var(--d-sheet) ease; }
+  html:not(.calm) .deck-card {
+    transition: opacity var(--d-sheet) ease, rotate var(--d-sheet) var(--ease-sheet), translate var(--d-sheet) var(--ease-sheet);
+  }
+  html:not(.calm) .deck-fan.is-shut .deck-card {
+    rotate: calc(var(--i) * 8deg);
+    translate: calc(var(--i) * var(--step)) 0;
+    opacity: 0;
+  }
+  html:not(.calm) .hit-title { transform: none; }
+  html:not(.calm) .cd-num.is-tick { animation-name: cd-tick-soft; }
+  html:not(.calm) .portal__stage.is-holding .portal__glint { animation: none; }
+  html:not(.calm) .hit.is-lit .hit-pic { animation-name: hit-sway-soft; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  html:not(.calm) .stats.is-live .stat { translate: 0 0; }
+}
+@keyframes cd-tick-soft { from { opacity: 0.2; } }
+
+/* The dock sits over the foot of the screen while music plays, and the pinned
+   numbers scene keeps its button at that foot - the dock covered it. */
+html.has-dock .stats.is-live .stats-stage {
+  padding-bottom: calc(var(--s-6) + 4.5rem + env(safe-area-inset-bottom, 0px));
 }

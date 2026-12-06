@@ -20,6 +20,8 @@
   var root = document.documentElement;
   var reduce = document.documentElement.classList.contains('calm');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* a device asking for less motion gets it gentler, not switched off */
+  var gentle = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
   /* ---------------------------------------------------------- fireworks */
@@ -91,7 +93,10 @@
     var wasLanded = hero.classList.contains('is-landed');
     new MutationObserver(function () {
       var landed = hero.classList.contains('is-landed');
-      if (landed && !wasLanded && window.scrollY < window.innerHeight * 0.6) {
+      /* fire while the stage is still on screen: on a desktop the dive is
+         scrubbed by the wheel and lands well past the first screen, so a
+         page-offset test meant it never fired there at all */
+      if (landed && !wasLanded && hero.getBoundingClientRect().bottom > window.innerHeight * 0.5) {
         var w = window.innerWidth, h = window.innerHeight, n = small ? 64 : 130;
         [[0.24, 0.26, 0], [0.72, 0.2, 240], [0.5, 0.34, 520]].forEach(function (s) {
           setTimeout(function () { shell(w * s[0], h * s[1], n, small ? 430 : 680); }, s[2]);
@@ -235,6 +240,38 @@
     });
   }
 
+  /* The latex light followed the pointer. On a touch screen it blooms where
+     the finger is and follows it, then fades when the finger lifts. */
+  if (!fine && !reduce) {
+    var glow = document.createElement('div');
+    glow.className = 'latex-light';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+    var gOff = 0;
+    var at = function (e) {
+      var t = e.touches && e.touches[0]; if (!t) return;
+      clearTimeout(gOff);
+      glow.style.setProperty('--lx', t.clientX + 'px');
+      glow.style.setProperty('--ly', t.clientY + 'px');
+      glow.classList.add('is-on');
+    };
+    window.addEventListener('touchstart', at, { passive: true });
+    window.addEventListener('touchmove', at, { passive: true });
+    var lift = function () { clearTimeout(gOff); gOff = setTimeout(function () { glow.classList.remove('is-on'); }, 450); };
+    window.addEventListener('touchend', lift, { passive: true });
+    window.addEventListener('touchcancel', lift, { passive: true });
+  }
+
+  /* A finger cannot hover, and gallery captions only appeared on hover: on a
+     phone nobody ever saw them. The tile crossing the middle of the screen gets
+     is-touched, and the stylesheet gives it what :hover gives a mouse. */
+  if (!fine && 'IntersectionObserver' in window) {
+    var band = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-touched', e.isIntersecting); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.gallery-item, .tour-row, .pg-plate, .next-card, .social-row'), function (el) { band.observe(el); });
+  }
+
   /* A finger cannot hover, so on a touch screen the photographs lean with the
      scroll instead: tipped back as they come up from the foot of the screen,
      flat in the middle, tipped forward as they leave, with the gloss sliding
@@ -248,7 +285,7 @@
         shown.forEach(function (tile) {
           var r = tile.getBoundingClientRect();
           var ny = clamp((r.top + r.height / 2) / vh - 0.5, -0.6, 0.6);
-          tile.style.transform = 'perspective(900px) rotateX(' + (ny * 14).toFixed(2) + 'deg)';
+          tile.style.transform = 'perspective(900px) rotateX(' + (ny * (gentle ? 7 : 14)).toFixed(2) + 'deg)';
           tile.style.setProperty('--gy', ((0.5 - ny) * 100).toFixed(1) + '%');
         });
       };

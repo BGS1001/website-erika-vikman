@@ -10,8 +10,25 @@
 (function () {
   'use strict';
 
-  var reduceMotion = document.documentElement.classList.contains('calm');   /* the visitor's switch, see "motion" below */
-  var useGsap = !!(window.gsap && window.ScrollTrigger) && !reduceMotion;
+  var reduceMotion = document.documentElement.classList.contains('calm');
+  /* A finger gets the press a mouse gets. iOS applies :active only on pages
+     that listen for touches, and Chrome did not apply it to a finger at all
+     in testing, so the pressed control is also marked by pointer events.
+     A scroll that starts on a control cancels the pointer, and the mark. */
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  var PRESSABLE = 'a[href], button, .embed-facade';
+  var pressed = null;
+  var unpress = function () { if (pressed) { pressed.classList.remove('is-pressed'); pressed = null; } };
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    unpress();
+    pressed = e.target.closest && e.target.closest(PRESSABLE);
+    if (pressed) pressed.classList.add('is-pressed');
+  }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach(function (t) {
+    document.addEventListener(t, function () { setTimeout(unpress, 90); }, { passive: true });   /* long enough to be seen on a quick tap */
+  });
+  window.addEventListener('scroll', unpress, { passive: true });   /* the visitor's switch, see "motion" below */
 
   /* ================= motion ==============================================
      Animation used to follow the device: a phone with "Reduce Motion" on got
@@ -46,7 +63,7 @@
     if (stored || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var note = document.createElement('div');
     note.className = 'motion-note'; note.setAttribute('role', 'region'); note.setAttribute('aria-label', 'Animations');
-    var say = document.createElement('p'); say.textContent = 'Your device asks for less motion, and this site moves.';
+    var say = document.createElement('p'); say.textContent = 'Your device asks for less motion, so the animations here are gentler.';
     var mkBtn = function (text, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); return b; };
     note.appendChild(say);
     note.appendChild(mkBtn('Turn animations off', function () { if (choose('off')) location.reload(); else note.remove(); }));
@@ -342,66 +359,34 @@
      own jukebox and video player, so nothing sends a visitor elsewhere to
      listen or watch. */
 
-  /* ================= GSAP choreography ==================================
-     Everything below lays out pins and forces a full-document ScrollTrigger
-     refresh. Measured on a phone, that work held the first paint at 1.5s —
-     and none of it is visible in the first screen: the rail is thousands of
-     pixels down and the marquee sits under the fold. So it is scheduled after
-     the browser has painted, with a timeout so a busy main thread cannot
-     postpone it indefinitely. */
-  if (!useGsap) return;
-
-  var choreograph = function () {
-
-  document.documentElement.classList.add('gsap');
-  gsap.registerPlugin(ScrollTrigger);
-  /* A phone address bar that slides away mid-scroll resizes the viewport,
-     and ScrollTrigger's default response is to refresh — which yanks any
-     pinned section out from under the finger. Ignoring that one resize is
-     the documented remedy and the reason the rail can hold on touch. */
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  /* Tango is attack and arrest: a phrase crosses fast, stops hard, and then
-     holds. power3 over a full second drifts to its mark, which is the house
-     style of every scroll-reveal on the web. Crossing quicker and stopping
-     harder is the character, and the pauses between phrases carry the rest —
-     the hold is in the timeline, not in the curve. Matches --ease-tango. */
-  gsap.defaults({ ease: 'expo.out', duration: 0.72 });
-
-  /* A narrow column swallows subtlety: the same 44px rise that reads as
-     choreography on a wide screen reads as "the content just appeared" on a
-     phone. Touch gets more travel and a little scale so blocks arrive
-     instead of fading up. */
-  var touch = window.matchMedia('(pointer: coarse)').matches;
-
-  /* The homepage opening lives in js/portal.js: the dive through the O of
-     KOMME. It is the site's one authored moment, so nothing here competes. */
-
-  /* ---- marquee reacts to scroll velocity ---- */
-  var marqueeTrack = document.querySelector('.marquee-track');
-  if (marqueeTrack) {
-    var skewTo = gsap.quickTo(marqueeTrack, 'skewX', { duration: 0.4, ease: 'power2.out' });
-    ScrollTrigger.create({
-      onUpdate: function (self) {
-        var v = gsap.utils.clamp(-8, 8, self.getVelocity() / -280);
-        skewTo(v);
-      }
-    });
-    gsap.ticker.add(function () { skewTo(0); });
+  /* ================= marquee leans with the scroll ======================
+     GSAP and ScrollTrigger were loaded from a CDN on every page for this one
+     effect, and it never showed: the skew was written to the same element the
+     CSS keyframes move, and a running animation outranks an inline transform.
+     The lean now sits on a wrapper of its own, in plain script. */
+  var mTrack = document.querySelector('.marquee-track');
+  if (mTrack && !reduceMotion) {
+    var lean = document.createElement('div');
+    lean.className = 'marquee-lean';
+    mTrack.parentNode.insertBefore(lean, mTrack);
+    lean.appendChild(mTrack);
+    var mLastY = window.scrollY, mLastT = performance.now(), skew = 0, target = 0, mRaf = 0;
+    var mStep = function () {
+      target *= 0.9;                                   /* the push dies away */
+      skew += (target - skew) * 0.18;
+      lean.style.transform = 'skewX(' + skew.toFixed(2) + 'deg)';
+      mRaf = Math.abs(skew) > 0.02 || Math.abs(target) > 0.02 ? requestAnimationFrame(mStep) : 0;
+      if (!mRaf) lean.style.transform = '';
+    };
+    window.addEventListener('scroll', function () {
+      var now = performance.now(), v = (window.scrollY - mLastY) / Math.max(1, now - mLastT) * 1000;
+      mLastY = window.scrollY; mLastT = now;
+      var push = Math.max(-8, Math.min(8, v / -280));
+      if (Math.abs(push) > Math.abs(target)) target = push;            /* the strongest push of the frame wins, then dies away */
+      if (!mRaf) mRaf = requestAnimationFrame(mStep);
+    }, { passive: true });
   }
-
-  /* The Ich Komme stage used to pin and cut from pavilion to club. That was
-     an authored moment of its own, and the site now has one at the door —
-     the portal — so the stage rests in its arrived, club state. */
-
-  /* The pinned archive rail lived here. It is replaced by the deck in
-     js/scenes.js, which needs no pin and holds nothing still. */
-
-  };
-
-  if ('requestIdleCallback' in window) {
-    requestAnimationFrame(function () { requestIdleCallback(choreograph, { timeout: 900 }); });
-  } else {
-    requestAnimationFrame(function () { setTimeout(choreograph, 60); });
-  }
-
+  /* WCAG 2.2.2: moving text can be stopped. A tap or click holds it. */
+  var marquee = document.querySelector('.marquee');
+  if (marquee) marquee.addEventListener('click', function () { marquee.classList.toggle('is-paused'); });
 })();

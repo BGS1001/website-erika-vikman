@@ -336,6 +336,29 @@ On a touch screen, where nothing can be hovered: the fan is dealt by swipe and
 tap, hit titles fill as they cross the middle of the screen, and gallery
 photographs lean with the scroll in place of tilting under a pointer.
 
+A device that asks for less motion is no longer ignored: it gets the site
+softened, not stilled. The marquee loops in 90s instead of 32s and stops at a
+tap (WCAG 2.2.2, for everyone); figures and prints appear by fading instead of
+travelling; the gallery leans half as far; the opening's flicker is off. What
+the visitor moves by hand still moves. The one-time notice says so and keeps
+the off switch.
+
+Every hover has a touch counterpart. Controls that change colour under a
+pointer change the same way under a finger (marked from pointer events, since
+a finger never set :active in Chrome). Surfaces - gallery photographs and
+their captions, tickets, programme prints, cards - take their hover state
+while they cross the middle of the screen. The hit list's photograph sways by
+itself beside the lit row, clear of its play button; the latex light blooms
+under the finger.
+
+GSAP and ScrollTrigger are gone. They were loaded from a CDN on every page for
+the marquee's lean alone, which never showed: it was written to the element
+the keyframes move. The lean is plain script on a wrapper now.
+
+Checked in the six-way matrix the owner asked for: iPhone (WebKit) and Android
+(Chrome), each with and without reduced motion, and desktop Chrome and WebKit,
+measuring the motion itself rather than the classes.
+
 ### The club takes the list
 
 Added at the owner's request, after three pieces read as old-fashioned, foreign

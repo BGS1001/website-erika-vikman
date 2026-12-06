@@ -226,7 +226,9 @@
   var replay = $('[data-replay]', hero);
   if (replay) {
     replay.addEventListener('click', function () {
-      window.scrollTo(0, g.top);
+      /* instant: the root scrolls smoothly for anchor links, and the replay
+         has to start from the top of the stage, not glide towards it */
+      window.scrollTo({ top: g.top, behavior: 'instant' });
       autoStart = performance.now() + 700;
       stage.classList.add('is-holding');
       if (!raf) raf = requestAnimationFrame(tick);

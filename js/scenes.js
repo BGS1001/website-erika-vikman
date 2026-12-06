@@ -115,7 +115,9 @@
     deal();
 
     /* the hand follows the finger, then settles on the next print */
-    var down = null;
+    var down = null, dealtAt = -1e9;
+    /* a print tapped comes to the front; the front print hands over to the next */
+    var deal1 = function (card) { var slot = +card.style.getPropertyValue('--i'); turn(slot === 0 ? 1 : slot); };
     deck.addEventListener('pointerdown', function (e) {
       if (e.button) return;
       down = { x: e.clientX, y: e.clientY, id: e.pointerId, card: e.target.closest && e.target.closest('.deck-card'), moved: false };
@@ -137,14 +139,22 @@
       deck.classList.remove('is-dragging');
       deck.style.setProperty('--drag', '0px');
       if (e.type === 'pointercancel') return;       /* the page took the gesture to scroll */
-      if (d.moved) { if (Math.abs(dx) > 28) turn(dx < 0 ? 1 : -1); return; }
+      if (d.moved) { if (Math.abs(dx) > 28) { turn(dx < 0 ? 1 : -1); dealtAt = performance.now(); } return; }
       if (!d.card) return;
       /* a tap: that print comes to the front; the front print hands over to the next */
-      var slot = +d.card.style.getPropertyValue('--i');
-      turn(slot === 0 ? 1 : slot);
+      dealtAt = performance.now();
+      deal1(d.card);
     };
     deck.addEventListener('pointerup', release);
     deck.addEventListener('pointercancel', release);
+    /* The click that follows a tap is the fallback: a browser whose synthetic
+       or assistive taps skip pointerup still deals, and one that already
+       dealt on pointerup is not dealt twice. */
+    deck.addEventListener('click', function (e) {
+      if (performance.now() - dealtAt < 450) return;
+      var card = e.target.closest && e.target.closest('.deck-card');
+      if (card) deal1(card);
+    });
   }
   /* once, on a touch screen: the hand shifts and comes back, so it is plain that it moves */
   function hint() {

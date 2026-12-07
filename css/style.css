@@ -4476,6 +4476,14 @@ html.calm.is-playing .disc-cta::after { animation: none; }
 }
 .stats.is-live .stat.is-on { opacity: 1; translate: 0 -50%; pointer-events: auto; }
 .stats.is-live .stat-num { font-size: clamp(5.2rem, 17vw, 15rem); margin-bottom: var(--s-5); }
+/* the crown line is an underline, which hangs below the figure's box: without
+   room of its own it lay across the caption */
+.stats.is-live .stat.is-crown .stat-num { margin-bottom: calc(var(--s-5) + 0.2em); }
+/* two columns: at 17vw a four-digit year was wider than its column and ran past
+   the page margin on a 1440 screen */
+@media (min-width: 901px) {
+  .stats.is-live .stat-num { font-size: clamp(5.2rem, 13vw, 11.5rem); }
+}
 .stats.is-live .stats-foot {
   grid-column: 1 / -1;
   display: flex;

@@ -6,7 +6,7 @@
     "build": "node build/build.mjs",
     "check": "node build/check.mjs",
     "shop": "node tools/shop-sync.mjs",
-    "images": "node tools/images.mjs",
+    "images": "python tools/images.py",
     "serve": "node tests/serve.mjs"
   }
 }

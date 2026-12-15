@@ -94,7 +94,7 @@ for (const name of which === 'all' ? Object.keys(V) : which.split(',')) {
   });
   await part('reading', async () => {
     const bad = [], errs = [], over = [];
-    for (const p of ['/', '/tour', '/music', '/music/erika-vikman', '/video', '/story', '/people', '/shop', '/shop/ich-plus-komme-t-shirt-white', '/bag', '/table', '/contact', '/press', '/faq', '/nothing-here']) {
+    for (const p of quiet || slow > 1 && name !== 'iphone' ? ['/', '/story', '/people', '/shop', '/music/erika-vikman', '/table'] : ['/', '/tour', '/music', '/music/erika-vikman', '/video', '/story', '/people', '/shop', '/shop/ich-plus-komme-t-shirt-white', '/bag', '/table', '/contact', '/press', '/faq', '/nothing-here']) {
       const t = await open(p, errs); await wait(250); const [H, h] = await t.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
       for (let y = 0; y < H; y += h / 2) { await t.evaluate(v => scrollTo({ top: v, behavior: 'instant' }), y); await new Promise(r => setTimeout(r, 480)); }          // a reader stays about half a second
       await wait(900);

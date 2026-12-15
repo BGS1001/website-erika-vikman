@@ -89,17 +89,17 @@ export function tour(S) {
   const homeGround = ahead.filter(n => !n.tour), eu = ahead.filter(n => n.tour);
   const rows = (l, first) => `<ol class="nights" data-nights>${l.map((n, i) => night(S, n, { next: first && !i })).join('')}</ol>`;
   return {
-    path: '/tour', title: S.t('tour_title'), desc: S.t('tour_desc'), og: '/og/tour.jpg', cls: 'is-tour',
+    path: '/tour', title: S.t('tour_title'), desc: S.t('tour_desc'), og: '/og/tour.jpg', cls: 'is-tour', preload: preload('live-arm', '100vw'),
     schema: ahead.map(n => eventOf(S, n)),
     body: `
+<section class="saint saint--tour">${pic('live-arm', { alt: S.t('alt_arm'), sizes: '100vw', cls: 'saint__pic', eager: true })}<div class="saint__say wrap"><h1 class="huge">${S.t('nav_tour')}</h1><p class="lead">${S.t('tour_lead')}</p></div></section>
 <section class="coming coming--page band-fire">
-<div class="wrap"><h1 class="huge">${S.t('nav_tour')}</h1>
-<p class="lead">${S.t('tour_lead')}</p>
+<div class="wrap">
 ${homeGround.length ? `<h2 class="nights__head">${S.t('tour_home')}</h2>${rows(homeGround, true)}` : ''}
-${eu.length ? `<h2 class="nights__head">${shows.tour.name} <span>${esc(S.pick(shows.tour.season))}</span></h2>${rows(eu, !homeGround.length)}` : ''}
+${eu.length ? `<div class="euro">${pic('poster', { cls: 'euro__pic', alt: S.t('alt_poster'), sizes: '(min-width:992px) 26vw, 92vw' })}<div><h2 class="nights__head">${shows.tour.name} <span>${esc(S.pick(shows.tour.season))}</span></h2>${rows(eu, !homeGround.length)}</div></div>` : ''}
 ${ahead.length ? '' : `<p class="lead">${S.t('tour_none')}</p>`}</div>
 </section>
-<section class="bring band-ink"><div class="wrap bring__in"><div><h2>${S.t('tour_book')}</h2><p class="lead">${S.t('tour_book_text')}</p><p class="more"><a class="cream-btn" href="${S.to('/contact')}">${S.t('tour_book_go')}</a></p></div>${pic('poster', { alt: S.t('alt_poster'), sizes: '(min-width:900px) 34vw, 80vw' })}</div></section>
+<section class="bring band-ink"><div class="wrap bring__in"><div><h2>${S.t('tour_book')}</h2><p class="lead">${S.t('tour_book_text')}</p><p class="more"><a class="cream-btn" href="${S.to('/contact')}">${S.t('tour_book_go')}</a></p></div>${pic('live-sit', { alt: S.t('alt_sit'), sizes: '(min-width:992px) 40vw, 92vw' })}</div></section>
 <section class="been band-flame" aria-labelledby="h-been"><div class="wrap"><h2 id="h-been">${S.t('tour_been')}</h2><ol class="been__list">${behind.map(n => `<li><time datetime="${n.date}">${S.date(n.date)}</time> <b>${esc(S.pick(n.city))}</b> <span>${esc(S.pick(n.venue))}${n.note ? `. ${esc(S.pick(n.note))}` : ''}</span></li>`).join('')}</ol></div></section>` };
 }
 
@@ -258,12 +258,13 @@ ${site.newsletter.action ? `<form class="letter" action="${esc(site.newsletter.a
 export function contact(S) {
   const all = contacts.groups.flatMap(g => g.people).filter(p => p.email);
   return {
-    path: '/contact', title: S.t('contact_title'), desc: S.t('contact_desc'), og: '/og/contact.jpg', cls: 'is-contact',
+    path: '/contact', title: S.t('contact_title'), desc: S.t('contact_desc'), og: '/og/contact.jpg', cls: 'is-contact', preload: preload('elevator', '100vw'),
     schema: [{ '@type': 'ContactPage', url: abs(S, '/contact'), mainEntity: { '@type': 'Organization', name: 'Manage Me', contactPoint: all.map(p => ({ '@type': 'ContactPoint', contactType: S.pick(p.what), name: p.name, email: p.email, ...(p.phone ? { telephone: p.phone } : {}), areaServed: S.pick(p.where) })) } }],
     body: `
-<section class="reach band-flame"><div class="wrap"><h1 class="huge">${S.t('nav_contact')}</h1><p class="lead">${S.t('contact_lead')}</p>
+<section class="saint saint--contact">${pic('elevator', { alt: S.t('alt_lift'), sizes: '100vw', cls: 'saint__pic', eager: true })}<div class="saint__say wrap"><h1 class="huge">${S.t('nav_contact')}</h1><p class="lead">${S.t('contact_lead')}</p></div></section>
+<section class="reach band-flame"><div class="wrap">
 ${contacts.groups.map(g => `<section aria-labelledby="k-${g.id}"><h2 id="k-${g.id}">${esc(S.pick(g.title))}</h2><ul class="reach__list">${g.people.map(p => `<li><h3>${goth(S.pick(p.what))}</h3><p>${esc(S.pick(p.where))}</p><p><b>${esc(p.name)}</b>${p.company ? `, ${esc(p.company)}` : ''}</p>${p.email ? `<a class="reach__mail" href="mailto:${p.email}">${p.email.replace('@', '@<wbr>')}</a>` : ''}${p.phone ? `<a href="tel:${p.phone.replace(/\s/g, '')}">${p.phone}</a>` : ''}${p.url ? `<a href="${p.url}">${p.url.replace(/https?:\/\/(www\.)?|\/$/g, '')}</a>` : ''}</li>`).join('')}</ul></section>`).join('')}</div></section>
-<section class="write band-ink" aria-labelledby="h-write"><div class="wrap write__in"><div><h2 id="h-write" class="big">${S.t('write')}</h2><p class="lead">${S.t('write_text')}</p></div>
+<section class="write band-ink" aria-labelledby="h-write"><div class="wrap write__in"><div><h2 id="h-write" class="big">${S.t('write')}</h2><p class="lead">${S.t('write_text')}</p>${pic('tiger', { cls: 'write__pic', alt: S.t('alt_tiger'), sizes: '(min-width:992px) 36vw, 92vw' })}</div>
 <form class="form" data-write action="mailto:${all[0].email}" method="get"><label><span>${S.t('f_topic')}</span><select name="topic">${all.map(p => `<option value="${p.email}" data-who="${esc(p.name)}">${esc(S.pick(p.what))}</option>`).join('')}</select></label><label><span>${S.t('f_name')}</span><input name="name" autocomplete="name"></label><label><span>${S.t('f_phone')}</span><input name="phone" type="tel" autocomplete="tel"></label><label class="form__wide"><span>${S.t('f_text')}</span><textarea name="body" rows="5" required></textarea></label><p class="form__to" data-to role="status"></p><div class="form__act">${flame(S.t('f_send'), 'type="submit"')}<button type="button" class="cream-btn" data-copy-mail>${S.t('f_copy')}</button></div></form></div></section>` };
 }
 
@@ -277,7 +278,7 @@ export function pressPage(S) {
 <section class="proof band-cream"><div class="wrap"><h1 class="huge">${S.t('nav_press')}</h1><p class="lead">${S.t('press_lead')}</p>
 <h2>${S.t('press_photos')}</h2><ul class="shots">${press.photos.map(f => `<li>${pic(f.id, { alt: S.pick(f.alt), sizes: '(min-width:900px) 30vw, 92vw' })}<p><b>${esc(f.title)}</b> ${S.t('photo_by')} ${esc(f.credit)}</p><a class="ink-btn" href="/files/${f.file}" download>${S.t('download')} <small>${f.px || ''}</small></a></li>`).join('')}<li class="shots__logo"><img src="/files/${press.logo.file}" alt="${esc(S.t('alt_logo'))}" width="1600" height="489" loading="lazy"><p><b>${S.t('logo')}</b> PNG</p><a class="ink-btn" href="/files/${press.logo.file}" download>${S.t('download')} <small>1600×489</small></a></li></ul></div></section>
 <section class="proof band-ink"><div class="wrap"><h2>${S.t('press_bio')}</h2><div class="bios"><div><h3>${S.t('bio_short')}</h3><p id="bio-s">${esc(S.pick(press.bio.short))}</p>${copy('bio-s').replace('ink-btn', 'cream-btn')}</div><div><h3>${S.t('bio_long')}</h3><p id="bio-l">${esc(S.pick(press.bio.long))}</p>${copy('bio-l').replace('ink-btn', 'cream-btn')}</div></div></div></section>
-<section class="proof band-flame"><div class="wrap"><h2>${S.t('press_facts')}</h2><dl class="facts">${press.facts.map(f => `<div><dt>${esc(f.n)}</dt><dd>${esc(S.pick(f.t))} <small>${esc(f.src)}</small></dd></div>`).join('')}</dl></div></section>
+<section class="proof band-flame"><div class="wrap">${pic('umk-win', { cls: 'proof__pic', alt: S.t('alt_win'), sizes: '(min-width:992px) 30vw, 92vw' })}<h2>${S.t('press_facts')}</h2><dl class="facts">${press.facts.map(f => `<div><dt>${esc(f.n)}</dt><dd>${esc(S.pick(f.t))} <small>${esc(f.src)}</small></dd></div>`).join('')}</dl></div></section>
 <section class="proof band-sky"><div class="wrap"><h2>${S.t('press_more')}</h2><p class="lead">${S.t('press_more_text')}</p><p class="more"><a class="ink-btn" href="${S.to('/contact')}">${S.t('nav_contact')}</a> <a class="ink-btn" href="${S.to('/video')}">${S.t('nav_video')}</a> <a class="ink-btn" href="${S.to('/story')}">${S.t('nav_story')}</a></p></div></section>` };
 }
 
@@ -288,7 +289,7 @@ export function plain(S, key) {
   return {
     path: '/' + key, title: S.pick(p.title), desc: S.pick(p.lead) + ' ' + S.t('plain_' + key), og: key === 'delivery' || key === 'faq' ? '/og/shop.jpg' : '/og/home.jpg', cls: 'is-plain',
     schema: key === 'faq' ? [{ '@type': 'FAQPage', mainEntity: p.parts.map(x => ({ '@type': 'Question', name: S.pick(x.h), acceptedAnswer: { '@type': 'Answer', text: fill(S.pick(x.p)) } })) }] : [{ '@type': 'WebPage', name: S.pick(p.title), url: abs(S, '/' + key) }],
-    body: `<section class="plain band-cream"><div class="wrap"><h1 class="huge">${esc(S.pick(p.title))}</h1><p class="lead">${esc(S.pick(p.lead))}</p><div class="plain__parts">${p.parts.map(x => `<section><h2>${esc(S.pick(x.h))}</h2><p>${text(x.p)}</p></section>`).join('')}</div>${key === 'delivery' || key === 'faq' ? `<p class="more"><a class="ink-btn" href="${S.to('/shop')}">${S.t('back_to_shop')}</a></p>` : ''}</div></section>` };
+    body: `<section class="plain band-cream"><div class="wrap"><img class="plain__mark" src="/img/ink-butterfly.svg" alt="${esc(S.t('mark_butterfly'))}" width="1065" height="760"><h1 class="huge">${esc(S.pick(p.title))}</h1><p class="lead">${esc(S.pick(p.lead))}</p><div class="plain__parts">${p.parts.map(x => `<section><h2>${esc(S.pick(x.h))}</h2><p>${text(x.p)}</p></section>`).join('')}</div>${key === 'delivery' || key === 'faq' ? `<p class="more"><a class="ink-btn" href="${S.to('/shop')}">${S.t('back_to_shop')}</a></p>` : ''}</div></section>` };
 }
 
 export function lost(S, F) {

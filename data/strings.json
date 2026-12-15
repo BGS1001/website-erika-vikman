@@ -17,7 +17,7 @@
  },
  "nav_people": {
   "en": "Accomplices",
-  "fi": "Rikoskumppanit"
+  "fi": "Rikos­kumppanit"
  },
  "nav_shop": {
   "en": "Sinners Club",
@@ -439,6 +439,26 @@
   "en": "She already came",
   "fi": "Tuli jo"
  },
+ "alt_arm": {
+  "en": "Erika with one arm in the air and her head thrown back, the crowd red behind her",
+  "fi": "Erika käsi ilmassa ja pää takakenossa, yleisö punaisena takana"
+ },
+ "alt_sit": {
+  "en": "Erika sits and sings into a microphone in pink light",
+  "fi": "Erika istuu ja laulaa mikrofoniin pinkissä valossa"
+ },
+ "alt_lift": {
+  "en": "Erika in a steel lift, holding a microphone stand with both hands",
+  "fi": "Erika teräshississä, mikrofoniteline molemmissa käsissä"
+ },
+ "alt_tiger": {
+  "en": "Erika in a tiger coat and sunglasses, one hand on a blue wall",
+  "fi": "Erika tiikeritakissa ja aurinkolaseissa, käsi sinisellä seinällä"
+ },
+ "alt_win": {
+  "en": "Erika on her knees in confetti, holding up the UMK trophy",
+  "fi": "Erika polvillaan konfetissa, UMK-pokaali ilmassa"
+ },
  "alt_poster": {
   "en": "ICH KOMME EUROPE tour poster: Erika with her hands in her hair, name in orange blackletter, eight dates in yellow",
   "fi": "ICH KOMME EUROPE -juliste: Erika kädet hiuksissa, nimi oranssilla fraktuuralla, kahdeksan päivää keltaisella"
@@ -666,6 +686,10 @@
  "mark_god": {
   "en": "Erika’s tattoo in blackletter: God is a woman",
   "fi": "Erikan tatuointi fraktuuralla: God is a woman"
+ },
+ "mark_butterfly": {
+  "en": "The butterfly tattooed on Erika’s arm",
+  "fi": "Perhonen, joka on tatuoitu Erikan käsivarteen"
  },
  "mark_flames": {
   "en": "Flames tattooed on the back of Erika’s hand",

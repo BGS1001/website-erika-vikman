@@ -1,0 +1,1104 @@
+{
+ "nav_tour": {
+  "en": "Erika is coming",
+  "fi": "Erika tulee"
+ },
+ "nav_music": {
+  "en": "The sins",
+  "fi": "Synnit"
+ },
+ "nav_video": {
+  "en": "Witness",
+  "fi": "Todista"
+ },
+ "nav_story": {
+  "en": "Saint Erika",
+  "fi": "Pyhä Erika"
+ },
+ "nav_people": {
+  "en": "Accomplices",
+  "fi": "Rikoskumppanit"
+ },
+ "nav_shop": {
+  "en": "Sinners Club",
+  "fi": "Sinners Club"
+ },
+ "nav_table": {
+  "en": "The sinners’ table",
+  "fi": "Syntisten pöytä"
+ },
+ "nav_contact": {
+  "en": "Her people",
+  "fi": "Erikan väki"
+ },
+ "nav_press": {
+  "en": "Evidence",
+  "fi": "Todisteet"
+ },
+ "nav_delivery": {
+  "en": "Delivery and returns",
+  "fi": "Toimitus ja palautus"
+ },
+ "nav_faq": {
+  "en": "Questions",
+  "fi": "Kysymyksiä"
+ },
+ "nav_credits": {
+  "en": "Who made what",
+  "fi": "Kuka teki mitä"
+ },
+ "nav_privacy": {
+  "en": "Privacy",
+  "fi": "Tietosuoja"
+ },
+ "say_tour": {
+  "en": "Tour dates and tickets",
+  "fi": "Keikat ja liput"
+ },
+ "say_music": {
+  "en": "Every release",
+  "fi": "Kaikki julkaisut"
+ },
+ "say_video": {
+  "en": "Videos and live",
+  "fi": "Videot ja live"
+ },
+ "say_story": {
+  "en": "Her story",
+  "fi": "Hänen tarinansa"
+ },
+ "say_people": {
+  "en": "The people around her",
+  "fi": "Ihmiset ympärillä"
+ },
+ "say_shop": {
+  "en": "Shop",
+  "fi": "Kauppa"
+ },
+ "say_table": {
+  "en": "Join and follow",
+  "fi": "Liity ja seuraa"
+ },
+ "say_contact": {
+  "en": "Booking and contact",
+  "fi": "Keikkamyynti ja yhteystiedot"
+ },
+ "say_press": {
+  "en": "Press kit",
+  "fi": "Mediapaketti"
+ },
+ "short_tour": {
+  "en": "Tour",
+  "fi": "Keikat"
+ },
+ "short_music": {
+  "en": "Music",
+  "fi": "Musiikki"
+ },
+ "short_shop": {
+  "en": "Shop",
+  "fi": "Kauppa"
+ },
+ "skip": {
+  "en": "Skip to content",
+  "fi": "Siirry sisältöön"
+ },
+ "main_nav": {
+  "en": "Main",
+  "fi": "Päävalikko"
+ },
+ "all_pages": {
+  "en": "All pages",
+  "fi": "Kaikki sivut"
+ },
+ "menu": {
+  "en": "Menu",
+  "fi": "Valikko"
+ },
+ "close": {
+  "en": "Close",
+  "fi": "Sulje"
+ },
+ "bag": {
+  "en": "Your bag",
+  "fi": "Kassi"
+ },
+ "side_label": {
+  "en": "Switch between saint and sinner",
+  "fi": "Vaihda pyhän ja syntisen välillä"
+ },
+ "saint": {
+  "en": "Saint",
+  "fi": "Pyhä"
+ },
+ "sinner": {
+  "en": "Sinner",
+  "fi": "Syntinen"
+ },
+ "hell_word": {
+  "en": "Never confess.",
+  "fi": "Älä koskaan tunnusta."
+ },
+ "follow": {
+  "en": "Follow Erika",
+  "fi": "Seuraa Erikaa"
+ },
+ "motion_on": {
+  "en": "Motion: on",
+  "fi": "Liike: päällä"
+ },
+ "motion_off": {
+  "en": "Motion: calm",
+  "fi": "Liike: rauhallinen"
+ },
+ "proposal": {
+  "en": "This is a proposal, not yet her official site.",
+  "fi": "Tämä on ehdotus, ei vielä hänen virallinen sivustonsa."
+ },
+ "back_up": {
+  "en": "Back up to heaven",
+  "fi": "Takaisin taivaaseen"
+ },
+ "new_tab": {
+  "en": "opens in a new tab",
+  "fi": "avautuu uuteen välilehteen"
+ },
+ "play_x": {
+  "en": "Play {x}",
+  "fi": "Toista {x}"
+ },
+ "pause_x": {
+  "en": "Pause {x}",
+  "fi": "Keskeytä {x}"
+ },
+ "preview": {
+  "en": "30-second preview",
+  "fi": "30 sekunnin näyte"
+ },
+ "full_song": {
+  "en": "Full song",
+  "fi": "Koko kappale"
+ },
+ "watch_x": {
+  "en": "Watch {x}",
+  "fi": "Katso {x}"
+ },
+ "loop_x": {
+  "en": "Stop or play. {x}",
+  "fi": "Pysäytä tai toista. {x}"
+ },
+ "flip_x": {
+  "en": "Show the back of {x}",
+  "fi": "Näytä selkäpuoli: {x}"
+ },
+ "pick_size": {
+  "en": "{x}: pick a size",
+  "fi": "{x}: valitse koko"
+ },
+ "add_size": {
+  "en": "Add size {size} to the bag",
+  "fi": "Lisää koko {size} kassiin"
+ },
+ "size_gone": {
+  "en": "{size}, sold out",
+  "fi": "{size}, loppu"
+ },
+ "one_size": {
+  "en": "One size",
+  "fi": "Yksi koko"
+ },
+ "size": {
+  "en": "Size",
+  "fi": "Koko"
+ },
+ "sold_out": {
+  "en": "Sold out",
+  "fi": "Loppu"
+ },
+ "best_seller": {
+  "en": "Best seller",
+  "fi": "Myydyin"
+ },
+ "last_size": {
+  "en": "Only {size} left",
+  "fi": "Jäljellä enää {size}"
+ },
+ "film_by": {
+  "en": "Video",
+  "fi": "Video"
+ },
+ "doors": {
+  "en": "Doors {t}",
+  "fi": "Ovet {t}"
+ },
+ "age": {
+  "en": "{n}+",
+  "fi": "K{n}"
+ },
+ "tickets": {
+  "en": "Tickets",
+  "fi": "Liput"
+ },
+ "to_calendar": {
+  "en": "Add to calendar",
+  "fi": "Lisää kalenteriin"
+ },
+ "days_0": {
+  "en": "Tonight",
+  "fi": "Tänään"
+ },
+ "days_1": {
+  "en": "Tomorrow",
+  "fi": "Huomenna"
+ },
+ "days_n": {
+  "en": "In {n} days",
+  "fi": "{n} päivän päästä"
+ },
+ "job": {
+  "en": "Singer",
+  "fi": "Laulaja"
+ },
+ "home_title": {
+  "en": "Erika Vikman: tour 2027, music, shop",
+  "fi": "Erika Vikman: keikat, musiikki, kauppa"
+ },
+ "home_desc": {
+  "en": "Tango Queen of Finland in 2016, sinner since. Tickets for ICH KOMME EUROPE, every song, the videos, the story and the Sinners Club shop.",
+  "fi": "Tangokuningatar 2016, syntinen siitä asti. Liput keikoille, kaikki kappaleet, videot, tarina ja Sinners Club -kauppa."
+ },
+ "hero_1": {
+  "en": "Tango Queen of Finland, 2016.",
+  "fi": "Tangokuningatar 2016."
+ },
+ "hero_2": {
+  "en": "Sinner since.",
+  "fi": "Syntinen siitä asti."
+ },
+ "get_tickets": {
+  "en": "Get tickets",
+  "fi": "Osta liput"
+ },
+ "next_show": {
+  "en": "Next: {d}, {x}",
+  "fi": "Seuraavaksi: {d} {x}"
+ },
+ "home_tour_lead": {
+  "en": "First at sea, then New Year’s Eve at home, then eight cities in twelve days: her first tour of Europe.",
+  "fi": "Ensin merellä, sitten uudenvuodenaatto kotona, sitten kahdeksan kaupunkia kahdessatoista päivässä: ensimmäinen Euroopan-kiertue."
+ },
+ "all_nights": {
+  "en": "All {n} nights",
+  "fi": "Kaikki {n} iltaa"
+ },
+ "home_three": {
+  "en": "Start with these three",
+  "fi": "Aloita näistä kolmesta"
+ },
+ "three_1": {
+  "en": "The one Europe knows. German for “I’m coming”, and she means it.",
+  "fi": "Se, jonka Eurooppa tuntee. Saksaa: ”minä tulen”, ja hän tarkoittaa sitä."
+ },
+ "three_2": {
+  "en": "Her first in English. As a child she was scared of hell. This is the answer.",
+  "fi": "Ensimmäinen englanniksi. Lapsena hän pelkäsi helvettiä. Tämä on vastaus."
+ },
+ "three_3": {
+  "en": "The newest. Eden, with a different couple.",
+  "fi": "Uusin. Eeden, eri pariskunta."
+ },
+ "all_sins": {
+  "en": "All {n} sins",
+  "fi": "Kaikki {n} syntiä"
+ },
+ "confess_title": {
+  "en": "She will never confess. Will you?",
+  "fi": "Hän ei tunnusta koskaan. Entä sinä?"
+ },
+ "confess_sin": {
+  "en": "Your sin",
+  "fi": "Syntisi"
+ },
+ "confess_hint": {
+  "en": "I sang ICH KOMME on the night bus",
+  "fi": "Lauloin ICH KOMMEa yöbussissa"
+ },
+ "confess_name": {
+  "en": "Your name, if you dare",
+  "fi": "Nimesi, jos uskallat"
+ },
+ "confess_go": {
+  "en": "Burn it",
+  "fi": "Polta se"
+ },
+ "confess_safe": {
+  "en": "It burns on your own phone. Nothing is sent, nothing is saved.",
+  "fi": "Se palaa omassa puhelimessasi. Mitään ei lähetetä eikä tallenneta."
+ },
+ "confess_again": {
+  "en": "I have another one",
+  "fi": "Minulla on toinenkin"
+ },
+ "card_share": {
+  "en": "Share the card",
+  "fi": "Jaa kortti"
+ },
+ "card_save": {
+  "en": "Save the card",
+  "fi": "Tallenna kortti"
+ },
+ "card_alt": {
+  "en": "Your card: your name, your sin blacked out, and the words I will never confess",
+  "fi": "Korttisi: nimesi, syntisi mustattuna ja sanat I will never confess"
+ },
+ "card_done": {
+  "en": "The card is in your downloads.",
+  "fi": "Kortti on latauksissasi."
+ },
+ "card_shared": {
+  "en": "Shared.",
+  "fi": "Jaettu."
+ },
+ "home_live": {
+  "en": "This is what it looks like from the front row",
+  "fi": "Tältä se näyttää eturivistä"
+ },
+ "first_film": {
+  "en": "If you only watch one, watch this one",
+  "fi": "Jos katsot vain yhden, katso tämä"
+ },
+ "all_films": {
+  "en": "All {n} videos",
+  "fi": "Kaikki {n} videota"
+ },
+ "home_story": {
+  "en": "One word in a parish book",
+  "fi": "Yksi sana rippikirjassa"
+ },
+ "home_story_text": {
+  "en": "In the 1800s a priest wrote it next to the name of Erika’s foremother: lain with. A child and no husband. Erika sang The Sinners’ Table in 2020. She first saw the page in 2024.",
+  "fi": "1800-luvulla pappi kirjoitti sen Erikan esiäidin nimen kohdalle: maattu. Lapsi, mutta ei miestä. Erika lauloi Syntisten pöydän vuonna 2020. Sivun hän näki vasta 2024."
+ },
+ "home_story_go": {
+  "en": "Read the life of Saint Erika",
+  "fi": "Lue Pyhän Erikan elämä"
+ },
+ "home_people": {
+  "en": "Nobody sins alone. These are the hands, the voices and the eyes.",
+  "fi": "Kukaan ei tee syntiä yksin. Tässä ovat kädet, äänet ja silmät."
+ },
+ "all_people": {
+  "en": "Meet all of them",
+  "fi": "Tapaa kaikki"
+ },
+ "home_club": {
+  "en": "{n} things to sin in. Most of them printed in Finland.",
+  "fi": "{n} asiaa, joissa voi tehdä syntiä. Useimmat painettu Suomessa."
+ },
+ "all_wares": {
+  "en": "All {n} things",
+  "fi": "Kaikki {n} tavaraa"
+ },
+ "alt_cross": {
+  "en": "Erika Vikman in a sky blue leather corset full of eyelets, a microphone stand across her shoulders like the arms of a cross",
+  "fi": "Erika Vikman taivaansinisessä nahkakorsetissa, mikrofoniteline harteilla kuin ristin poikkipuu"
+ },
+ "tour_title": {
+  "en": "Tour dates and tickets 2026–2027",
+  "fi": "Keikat ja liput 2026–2027"
+ },
+ "tour_desc": {
+  "en": "ICH KOMME EUROPE, spring 2027: Warsaw, Hamburg, Berlin, Utrecht, Cologne, London, Glasgow, Manchester. Plus New Year’s Eve at Tavastia, Helsinki.",
+  "fi": "Erika Vikmanin keikat: Tavastia uudenvuodenaattona ja ICH KOMME EUROPE keväällä 2027, kahdeksan kaupunkia Varsovasta Manchesteriin."
+ },
+ "tour_lead": {
+  "en": "“My dream is finally coming true!” she wrote when the dates came out. Your move.",
+  "fi": "”My dream is finally coming true!”, hän kirjoitti, kun päivät julkaistiin. Sinun vuorosi."
+ },
+ "tour_home": {
+  "en": "Before Europe",
+  "fi": "Ennen Eurooppaa"
+ },
+ "tour_none": {
+  "en": "No nights on sale right now. She will come again.",
+  "fi": "Juuri nyt ei ole keikkoja myynnissä. Hän tulee kyllä takaisin."
+ },
+ "tour_book": {
+  "en": "Your city is missing?",
+  "fi": "Puuttuuko kaupunkisi?"
+ },
+ "tour_book_text": {
+  "en": "Tell a promoter. If you are the promoter, the right address is one tap away.",
+  "fi": "Kerro keikkajärjestäjälle. Jos olet itse järjestäjä, oikea osoite on yhden napautuksen päässä."
+ },
+ "tour_book_go": {
+  "en": "Book her",
+  "fi": "Tilaa keikalle"
+ },
+ "tour_been": {
+  "en": "She already came",
+  "fi": "Tuli jo"
+ },
+ "alt_poster": {
+  "en": "ICH KOMME EUROPE tour poster: Erika with her hands in her hair, name in orange blackletter, eight dates in yellow",
+  "fi": "ICH KOMME EUROPE -juliste: Erika kädet hiuksissa, nimi oranssilla fraktuuralla, kahdeksan päivää keltaisella"
+ },
+ "event_desc": {
+  "en": "Erika Vikman live at {v}, {c}.",
+  "fi": "Erika Vikman livenä: {v}, {c}."
+ },
+ "music_title": {
+  "en": "Music: all releases",
+  "fi": "Musiikki: kaikki julkaisut"
+ },
+ "music_desc": {
+  "en": "All {n} releases by Erika Vikman, from the first single in 2015 to FATHER and Adam & Steve. Play a piece of each, then find the full song.",
+  "fi": "Erika Vikmanin kaikki {n} julkaisua ensimmäisestä singlestä 2015 FATHERiin ja Adam & Steveen. Kuuntele näyte, löydä koko kappale."
+ },
+ "music_lead": {
+  "en": "{n} releases in eleven years. Shame, envy, the whip, the table. Press play on any of them.",
+  "fi": "{n} julkaisua yhdessätoista vuodessa. Häpeä, kateus, ruoska, pöytä. Kuuntele niistä mikä tahansa."
+ },
+ "filter": {
+  "en": "Filter the releases",
+  "fi": "Rajaa julkaisuja"
+ },
+ "all": {
+  "en": "All",
+  "fi": "Kaikki"
+ },
+ "g_own": {
+  "en": "Her own",
+  "fi": "Omat"
+ },
+ "g_with": {
+  "en": "With others",
+  "fi": "Muiden kanssa"
+ },
+ "g_tv": {
+  "en": "From the TV series Vain elämää",
+  "fi": "Vain elämää"
+ },
+ "g_before": {
+  "en": "Before the sin",
+  "fi": "Ennen syntiä"
+ },
+ "alt_cover": {
+  "en": "Sleeve of {x}",
+  "fi": "Kansi: {x}"
+ },
+ "out": {
+  "en": "Out",
+  "fi": "Julkaistu"
+ },
+ "kind": {
+  "en": "Kind",
+  "fi": "Tyyppi"
+ },
+ "kind_single": {
+  "en": "Single",
+  "fi": "Single"
+ },
+ "kind_album": {
+  "en": "Album",
+  "fi": "Albumi"
+ },
+ "kind_ep": {
+  "en": "EP, CD and vinyl",
+  "fi": "EP, CD ja vinyyli"
+ },
+ "peak": {
+  "en": "Best place, Finland",
+  "fi": "Paras sijoitus, Suomi"
+ },
+ "label": {
+  "en": "Label",
+  "fi": "Levy-yhtiö"
+ },
+ "nth": {
+  "en": "No. {n}",
+  "fi": "{n}."
+ },
+ "full_song_on": {
+  "en": "The full song",
+  "fi": "Koko kappale"
+ },
+ "physical_only": {
+  "en": "Only on CD and vinyl. The songs play below, one by one.",
+  "fi": "Vain CD:nä ja vinyylinä. Kappaleet soivat alla yksitellen."
+ },
+ "tracks": {
+  "en": "Songs",
+  "fi": "Kappaleet"
+ },
+ "films": {
+  "en": "Watch",
+  "fi": "Katso"
+ },
+ "who": {
+  "en": "Who did it",
+  "fi": "Kuka sen teki"
+ },
+ "c_write": {
+  "en": "Wrote it",
+  "fi": "Tekijät"
+ },
+ "c_produce": {
+  "en": "Produced it",
+  "fi": "Tuotanto"
+ },
+ "c_mix": {
+  "en": "Mixed it",
+  "fi": "Miksaus"
+ },
+ "c_master": {
+  "en": "Mastered it",
+  "fi": "Masterointi"
+ },
+ "c_video": {
+  "en": "Directed the video",
+  "fi": "Videon ohjaus"
+ },
+ "c_choreo": {
+  "en": "Choreography",
+  "fi": "Koreografia"
+ },
+ "c_costume": {
+  "en": "Costumes",
+  "fi": "Puvut"
+ },
+ "c_makeup": {
+  "en": "Make-up",
+  "fi": "Maskeeraus"
+ },
+ "c_photo": {
+  "en": "Photographs",
+  "fi": "Valokuvat"
+ },
+ "and_others": {
+  "en": "and others",
+  "fi": "ja muita"
+ },
+ "meet_people": {
+  "en": "Meet the accomplices",
+  "fi": "Tapaa rikoskumppanit"
+ },
+ "lyrics": {
+  "en": "The words",
+  "fi": "Sanat"
+ },
+ "lyrics_empty": {
+  "en": "This space is Erika’s. She will put the words here herself.",
+  "fi": "Tämä paikka on Erikan. Sanat hän laittaa tähän itse."
+ },
+ "wear_it": {
+  "en": "Wear it",
+  "fi": "Pue se päälle"
+ },
+ "pager": {
+  "en": "Other releases",
+  "fi": "Muut julkaisut"
+ },
+ "older": {
+  "en": "Earlier sin",
+  "fi": "Aiempi synti"
+ },
+ "newer": {
+  "en": "Later sin",
+  "fi": "Myöhempi synti"
+ },
+ "back_to": {
+  "en": "Back to",
+  "fi": "Takaisin"
+ },
+ "video_title": {
+  "en": "Videos and live",
+  "fi": "Videot ja live"
+ },
+ "video_desc": {
+  "en": "Watch Erika Vikman: the Eurovision final in Basel, UMK with JJ and Käärijä, all the music videos, and the front row at Ruisrock and Ziggo Dome.",
+  "fi": "Katso Erika Vikman: Baselin euroviisufinaali, UMK JJ:n ja Käärijän kanssa, kaikki musiikkivideot ja eturivi Ruisrockista Ziggo Domeen."
+ },
+ "video_lead": {
+  "en": "Start in Basel. Three and a half minutes, one golden microphone, fire.",
+  "fi": "Aloita Baselista. Kolme ja puoli minuuttia, yksi kultainen mikrofoni ja tulta."
+ },
+ "video_front": {
+  "en": "From the front row, sound off",
+  "fi": "Eturivistä, ilman ääntä"
+ },
+ "v_live": {
+  "en": "On stage",
+  "fi": "Lavalla"
+ },
+ "v_video": {
+  "en": "Music videos",
+  "fi": "Musiikkivideot"
+ },
+ "v_audio": {
+  "en": "Just the song",
+  "fi": "Pelkkä kappale"
+ },
+ "story_title": {
+  "en": "Saint Erika: the story",
+  "fi": "Pyhä Erika: tarina"
+ },
+ "story_desc": {
+  "en": "From a word in an 1800s parish book to the Eurovision stage in Basel: the life of Erika Vikman, Tango Queen and sinner, in nine chapters.",
+  "fi": "Rippikirjan sanasta 1800-luvulta Baselin euroviisulavalle: Erika Vikmanin, tangokuningattaren ja syntisen, elämä yhdeksässä luvussa."
+ },
+ "story_lead": {
+  "en": "A life in nine chapters. No confession.",
+  "fi": "Elämä yhdeksässä luvussa. Ilman rippiä."
+ },
+ "story_end": {
+  "en": "To be continued, on stage",
+  "fi": "Jatkuu lavalla"
+ },
+ "alt_back": {
+  "en": "Erika from behind on stage, arm in the air, facing a full hall",
+  "fi": "Erika takaapäin lavalla, käsi ilmassa, edessä täysi sali"
+ },
+ "mark_stocking": {
+  "en": "Erika’s tattoo: a stockinged leg with a ribbon that says ICH KOMME",
+  "fi": "Erikan tatuointi: sukkaan puettu jalka ja nauha, jossa lukee ICH KOMME"
+ },
+ "mark_god": {
+  "en": "Erika’s tattoo in blackletter: God is a woman",
+  "fi": "Erikan tatuointi fraktuuralla: God is a woman"
+ },
+ "mark_flames": {
+  "en": "Flames tattooed on the back of Erika’s hand",
+  "fi": "Liekit, jotka on tatuoitu Erikan kämmenselkään"
+ },
+ "people_title": {
+  "en": "Accomplices: the people around Erika",
+  "fi": "Rikoskumppanit: ihmiset Erikan ympärillä"
+ },
+ "people_desc": {
+  "en": "Who writes, sings, sews, paints and sets fire with Erika Vikman: Janne Rintala, ROOS+BERG, Käärijä, Kaija Koo, Anna Sarasoja and the rest.",
+  "fi": "Ketkä kirjoittavat, laulavat, ompelevat, maskeeraavat ja sytyttävät Erika Vikmanin kanssa: Janne Rintala, ROOS+BERG, Käärijä, Kaija Koo ja muut."
+ },
+ "people_lead": {
+  "en": "Nobody sins alone. Everyone here is shown with what they made.",
+  "fi": "Kukaan ei tee syntiä yksin. Jokainen on täällä sen kanssa, minkä teki."
+ },
+ "shop_title": {
+  "en": "Sinners Club: the shop",
+  "fi": "Sinners Club: kauppa"
+ },
+ "shop_desc": {
+  "en": "Official Erika Vikman merch: {n} things, from the Father tee to Ich Komme socks. Free delivery in the EU over €100, 14 days to change your mind.",
+  "fi": "Erika Vikmanin fanituotteet: {n} tavaraa Father-paidasta Ich Komme -sukkiin. Yli 100 euron tilaukset EU:ssa ilman postikuluja, palautusaika 14 päivää."
+ },
+ "shop_lead": {
+  "en": "Membership is a T-shirt. There is no other exam.",
+  "fi": "Jäsenyyteen riittää T-paita. Muuta koetta ei ole."
+ },
+ "ticker_stop": {
+  "en": "Stop or start the moving text",
+  "fi": "Pysäytä tai käynnistä liikkuva teksti"
+ },
+ "tick_1": {
+  "en": "Free delivery in the EU over €100",
+  "fi": "Yli 100 € EU:ssa ilman postikuluja"
+ },
+ "tick_2": {
+  "en": "3 to 5 working days by post",
+  "fi": "Postissa 3–5 arkipäivää"
+ },
+ "tick_3": {
+  "en": "14 days to change your mind",
+  "fi": "14 päivää aikaa katua"
+ },
+ "tick_4": {
+  "en": "Ships worldwide",
+  "fi": "Toimitus kaikkialle"
+ },
+ "find": {
+  "en": "Search: hoodie, father, socks",
+  "fi": "Hae: huppari, father, sukat"
+ },
+ "by_type": {
+  "en": "By kind",
+  "fi": "Tyypin mukaan"
+ },
+ "by_release": {
+  "en": "By song",
+  "fi": "Kappaleen mukaan"
+ },
+ "any_sin": {
+  "en": "Any song",
+  "fi": "Mikä tahansa"
+ },
+ "wares_n": {
+  "en": "{n} things",
+  "fi": "{n} tavaraa"
+ },
+ "no_wares": {
+  "en": "Nothing like that here. Even sinners have limits.",
+  "fi": "Sellaista ei ole. Syntisilläkin on rajansa."
+ },
+ "shop_note": {
+  "en": "Prices and stock taken {d}. The checkout has the last word.",
+  "fi": "Hinnat ja varasto {d}. Viimeinen sana on kassalla."
+ },
+ "print_DTG": {
+  "en": "Printed straight into the cotton (DTG)",
+  "fi": "Painettu suoraan puuvillaan (DTG)"
+ },
+ "print_DTF": {
+  "en": "Film print (DTF)",
+  "fi": "Siirtopainatus (DTF)"
+ },
+ "printed_fi": {
+  "en": "Printed in Finland",
+  "fi": "Painettu Suomessa"
+ },
+ "alt_front_of": {
+  "en": "{x}, front",
+  "fi": "{x}, edestä"
+ },
+ "alt_back_of": {
+  "en": "{x}, back",
+  "fi": "{x}, takaa"
+ },
+ "alt_worn": {
+  "en": "{x}, worn",
+  "fi": "{x}, päällä"
+ },
+ "add": {
+  "en": "Add to bag",
+  "fi": "Lisää kassiin"
+ },
+ "add_x": {
+  "en": "Add to bag: {x}",
+  "fi": "Lisää kassiin: {x}"
+ },
+ "pick_first": {
+  "en": "Pick a size first",
+  "fi": "Valitse ensin koko"
+ },
+ "gone_text": {
+  "en": "Sold out in every size. Somebody out there is very happy.",
+  "fi": "Loppu kaikissa kooissa. Joku jossain on hyvin onnellinen."
+ },
+ "post_short": {
+  "en": "From €4.90, free in the EU over €100, 3 to 5 working days.",
+  "fi": "Alkaen 4,90 €, yli 100 € EU:ssa ilmaiseksi, 3–5 arkipäivää."
+ },
+ "goes_with": {
+  "en": "Goes with",
+  "fi": "Sopii yhteen:"
+ },
+ "near": {
+  "en": "Sinners also took",
+  "fi": "Syntiset ottivat myös"
+ },
+ "bag_desc": {
+  "en": "What you picked from the Sinners Club shop, ready for the checkout.",
+  "fi": "Sinners Club -kaupasta valitsemasi tavarat, valmiina kassalle."
+ },
+ "bag_empty": {
+  "en": "Innocent so far. The bag is empty.",
+  "fi": "Toistaiseksi viaton. Kassi on tyhjä."
+ },
+ "bag_go": {
+  "en": "Go and sin",
+  "fi": "Mene tekemään syntiä"
+ },
+ "checkout": {
+  "en": "Go to the checkout",
+  "fi": "Siirry kassalle"
+ },
+ "checkout_note": {
+  "en": "Opens the shop’s own checkout in a new tab. Postage is added there.",
+  "fi": "Avaa kaupan oman kassan uuteen välilehteen. Postikulut lisätään siellä."
+ },
+ "subtotal": {
+  "en": "Together",
+  "fi": "Yhteensä"
+ },
+ "remove_x": {
+  "en": "Remove {x}",
+  "fi": "Poista {x}"
+ },
+ "more_x": {
+  "en": "One more {x}",
+  "fi": "Yksi lisää: {x}"
+ },
+ "less_x": {
+  "en": "One less {x}",
+  "fi": "Yksi vähemmän: {x}"
+ },
+ "added_x": {
+  "en": "In the bag: {x}",
+  "fi": "Kassissa: {x}"
+ },
+ "free_left": {
+  "en": "{x} more and the post is free in the EU",
+  "fi": "Vielä {x}, niin postikulut EU:ssa jäävät pois"
+ },
+ "free_done": {
+  "en": "Free delivery in the EU",
+  "fi": "Ei postikuluja EU:ssa"
+ },
+ "changed_price": {
+  "en": "The price has changed since you picked it.",
+  "fi": "Hinta on muuttunut valinnan jälkeen."
+ },
+ "changed_gone": {
+  "en": "Sold out while you were thinking.",
+  "fi": "Ehti loppua, kun mietit."
+ },
+ "table_title": {
+  "en": "The sinners’ table: join and follow",
+  "fi": "Syntisten pöytä: liity ja seuraa"
+ },
+ "table_desc": {
+  "en": "Where Erika Vikman’s people sit: Instagram, TikTok, YouTube, Spotify, Apple Music and Facebook, and a membership card you make yourself.",
+  "fi": "Täällä Erika Vikmanin väki istuu: Instagram, TikTok, YouTube, Spotify, Apple Music ja Facebook, sekä jäsenkortti, jonka teet itse."
+ },
+ "table_lead": {
+  "en": "A song for everyone who was ever left outside. Sit down.",
+  "fi": "Laulu kaikille, jotka on joskus jätetty ulkopuolelle. Istu pöytään."
+ },
+ "table_seats": {
+  "en": "Pick a seat",
+  "fi": "Valitse paikkasi"
+ },
+ "seat_instagram": {
+  "en": "New dates first, in capital letters",
+  "fi": "Uudet keikat ensin, isoilla kirjaimilla"
+ },
+ "seat_tiktok": {
+  "en": "The louder end of the table",
+  "fi": "Pöydän äänekkäämpi pää"
+ },
+ "seat_youtube": {
+  "en": "Every video, from the first one",
+  "fi": "Kaikki videot ensimmäisestä alkaen"
+ },
+ "seat_spotify": {
+  "en": "Follow, and the next sin finds you",
+  "fi": "Seuraa, niin seuraava synti löytää sinut"
+ },
+ "seat_apple": {
+  "en": "The whole catalogue, loud",
+  "fi": "Koko tuotanto, lujaa"
+ },
+ "seat_facebook": {
+  "en": "For those who were here early",
+  "fi": "Niille, jotka olivat täällä ajoissa"
+ },
+ "letter": {
+  "en": "Your email",
+  "fi": "Sähköpostisi"
+ },
+ "letter_go": {
+  "en": "Save me a seat",
+  "fi": "Varaa minulle paikka"
+ },
+ "table_card": {
+  "en": "Make your own card",
+  "fi": "Tee oma kortti"
+ },
+ "table_card_text": {
+  "en": "Write a sin, burn it, get a card with your name on it. The card shows everything except the sin.",
+  "fi": "Kirjoita synti, polta se ja saat kortin, jossa on nimesi. Kortissa näkyy kaikki paitsi synti."
+ },
+ "table_card_go": {
+  "en": "Go to confession",
+  "fi": "Mene ripittäytymään"
+ },
+ "alt_table": {
+  "en": "Erika crawls along a red table in the Syntisten pöytä video",
+  "fi": "Erika konttaa punaisella pöydällä Syntisten pöytä -videolla"
+ },
+ "alt_fans": {
+  "en": "Erika squeezed into a selfie with a group of laughing fans",
+  "fi": "Erika nauravien fanien yhteisselfiessä"
+ },
+ "table_quote": {
+  "en": "They are my people and it’s where I belong. I’m home here.",
+  "fi": "He ovat minun väkeäni, ja sinne minä kuulun. Täällä olen kotona."
+ },
+ "table_quote_who": {
+  "en": "Erika about the Eurovision crowd, The Independent, 17.5.2025",
+  "fi": "Erika euroviisuväestä, The Independent, 17.5.2025"
+ },
+ "contact_title": {
+  "en": "Contact: booking, press, management",
+  "fi": "Yhteystiedot: keikat, media, management"
+ },
+ "contact_desc": {
+  "en": "Who to write to about Erika Vikman: concerts, private events, production, interviews, releases, brand partnerships, management and shop orders.",
+  "fi": "Kenelle kirjoittaa, kun asia koskee Erika Vikmania: keikat, yritystilaisuudet, tuotanto, haastattelut, julkaisut, yhteistyöt ja tilaukset."
+ },
+ "contact_lead": {
+  "en": "Straight to the person who can say yes.",
+  "fi": "Suoraan sille, joka voi sanoa kyllä."
+ },
+ "write": {
+  "en": "Write to them",
+  "fi": "Kirjoita heille"
+ },
+ "write_text": {
+  "en": "Pick a subject and the letter finds the right person. It opens in your own email app; nothing is sent from here.",
+  "fi": "Valitse aihe, niin kirje löytää oikean ihmisen. Se aukeaa omaan sähköpostiisi, täältä ei lähetetä mitään."
+ },
+ "f_topic": {
+  "en": "What about",
+  "fi": "Mitä asia koskee"
+ },
+ "f_name": {
+  "en": "Your name",
+  "fi": "Nimesi"
+ },
+ "f_phone": {
+  "en": "Phone, if you like",
+  "fi": "Puhelin, jos haluat"
+ },
+ "f_text": {
+  "en": "Your message",
+  "fi": "Viestisi"
+ },
+ "f_send": {
+  "en": "Open my email",
+  "fi": "Avaa sähköpostini"
+ },
+ "f_copy": {
+  "en": "Copy the letter",
+  "fi": "Kopioi kirje"
+ },
+ "mail_copied": {
+  "en": "Copied. Paste it into an email to {x}.",
+  "fi": "Kopioitu. Liitä se sähköpostiin, vastaanottaja {x}."
+ },
+ "press_title": {
+  "en": "Press kit: biography, photos, facts",
+  "fi": "Mediapaketti: biografia, kuvat, faktat"
+ },
+ "press_desc": {
+  "en": "Biography in two lengths, photographs to download with credits, the logo, numbers with sources and the right people to call about Erika Vikman.",
+  "fi": "Biografia kahdessa pituudessa, ladattavat kuvat tekijätietoineen, logo, luvut lähteineen ja oikeat ihmiset, kun kirjoitat Erika Vikmanista."
+ },
+ "press_lead": {
+  "en": "Everything you need to write about her, and nothing she would deny.",
+  "fi": "Kaikki, mitä tarvitset juttuun, eikä mitään, minkä hän kiistäisi."
+ },
+ "press_photos": {
+  "en": "Photographs",
+  "fi": "Valokuvat"
+ },
+ "press_bio": {
+  "en": "Biography",
+  "fi": "Biografia"
+ },
+ "press_facts": {
+  "en": "Numbers",
+  "fi": "Luvut"
+ },
+ "press_more": {
+  "en": "Interviews",
+  "fi": "Haastattelut"
+ },
+ "press_more_text": {
+  "en": "Essi Varila at Warner Music Live and Noora Kärki at Warner Music Finland arrange them.",
+  "fi": "Haastattelut järjestävät Essi Varila, Warner Music Live, ja Noora Kärki, Warner Music Finland."
+ },
+ "photo_by": {
+  "en": "Photo",
+  "fi": "Kuva"
+ },
+ "download": {
+  "en": "Download",
+  "fi": "Lataa"
+ },
+ "logo": {
+  "en": "Logo",
+  "fi": "Logo"
+ },
+ "alt_logo": {
+  "en": "Erika Vikman logo in orange blackletter made of dots",
+  "fi": "Erika Vikmanin logo, oranssi fraktuura pisteistä"
+ },
+ "bio_short": {
+  "en": "Short",
+  "fi": "Lyhyt"
+ },
+ "bio_long": {
+  "en": "Long",
+  "fi": "Pitkä"
+ },
+ "copy": {
+  "en": "Copy the text",
+  "fi": "Kopioi teksti"
+ },
+ "copied": {
+  "en": "Copied",
+  "fi": "Kopioitu"
+ },
+ "plain_delivery": {
+  "en": "Postage, delivery times, returns and refunds for Sinners Club.",
+  "fi": "Postikulut, toimitusajat, palautukset ja hyvitykset."
+ },
+ "plain_faq": {
+  "en": "Delivery, sizes, addresses, paying, previews and confessions.",
+  "fi": "Toimitus, koot, osoitteet, maksaminen, näytteet ja tunnustukset."
+ },
+ "plain_credits": {
+  "en": "Photographers, film makers, labels, shop and type.",
+  "fi": "Kuvaajat, levy-yhtiöt, kauppa ja kirjaimet."
+ },
+ "plain_privacy": {
+  "en": "No cookies, no tracking, and what happens when you press play.",
+  "fi": "Ei evästeitä, ei seurantaa, ja mitä tapahtuu, kun painat toistoa."
+ },
+ "back_to_shop": {
+  "en": "Back to the shop",
+  "fi": "Takaisin kauppaan"
+ },
+ "lost_title": {
+  "en": "Lost sheep",
+  "fi": "Eksynyt lammas"
+ },
+ "lost_desc": {
+  "en": "This page does not exist, or it has been forgiven and deleted.",
+  "fi": "Tätä sivua ei ole, tai se on saanut anteeksi ja poistettu."
+ },
+ "lost_text": {
+  "en": "There is no such page. Nobody here is judging.",
+  "fi": "Sellaista sivua ei ole. Täällä ei tuomita."
+ },
+ "lost_go": {
+  "en": "Back to Erika",
+  "fi": "Takaisin Erikan luo"
+ },
+ "to_fi": {
+  "en": "Sama suomeksi?",
+  "fi": "Sama suomeksi?"
+ },
+ "to_fi_yes": {
+  "en": "Suomeksi",
+  "fi": "Suomeksi"
+ },
+ "to_fi_no": {
+  "en": "No thanks",
+  "fi": "Ei kiitos"
+ },
+ "answers": {
+  "en": [
+   "Gone. She isn’t sorry either.",
+   "Burned. Heaven is full of duller people.",
+   "Nobody heard that. Do it again.",
+   "Forgiven? No. Admired."
+  ],
+  "fi": [
+   "Poissa. Ei häntäkään kaduta.",
+   "Paloi. Taivas on täynnä tylsempiä.",
+   "Kukaan ei kuullut. Tee se uudestaan.",
+   "Anteeksi annettu? Ei. Ihailtu."
+  ]
+ }
+}

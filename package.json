@@ -1,0 +1,12 @@
+{
+  "name": "erika-vikman",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/check.mjs",
+    "shop": "node tools/shop-sync.mjs",
+    "images": "node tools/images.mjs",
+    "serve": "node tests/serve.mjs"
+  }
+}

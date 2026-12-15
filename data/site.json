@@ -1,0 +1,17 @@
+{
+  "name": "Erika Vikman",
+  "url": "https://website-erika-vikman.vercel.app",
+  "accepted": false,
+  "checkout": "https://sinnersclub.fi",
+  "freeShippingFrom": 100,
+  "newsletter": { "action": "", "field": "email" },
+  "socials": [
+    { "id": "instagram", "name": "Instagram", "handle": "@erikavikman", "url": "https://www.instagram.com/erikavikman/" },
+    { "id": "tiktok", "name": "TikTok", "handle": "@erikavikmanofficial", "url": "https://www.tiktok.com/@erikavikmanofficial" },
+    { "id": "youtube", "name": "YouTube", "handle": "@erikavikmanofficial", "url": "https://www.youtube.com/@erikavikmanofficial" },
+    { "id": "spotify", "name": "Spotify", "handle": "Erika Vikman", "url": "https://open.spotify.com/artist/6JVB6uiYxpF2K1PGsPRpWR" },
+    { "id": "apple", "name": "Apple Music", "handle": "Erika Vikman", "url": "https://music.apple.com/fi/artist/erika-vikman/765942620" },
+    { "id": "facebook", "name": "Facebook", "handle": "erikavikman", "url": "https://www.facebook.com/erikavikman" }
+  ],
+  "sources": { "snapshot": "2026-12-15" }
+}

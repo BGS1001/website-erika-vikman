@@ -1,0 +1,26 @@
+{
+  "tour": { "name": "ICH KOMME EUROPE", "season": { "en": "Spring 2027", "fi": "Kevät 2027" } },
+  "upcoming": [
+    { "date": "2026-12-19", "city": { "en": "At sea", "fi": "Merellä" }, "country": "FI", "place": { "en": "Turku to Stockholm", "fi": "Turku–Tukholma" }, "venue": "Baltic Princess", "tickets": "https://www.tallink.com/travelling/cruises/turku-stockholm", "cta": { "en": "Book the cruise", "fi": "Varaa risteily" }, "note": { "en": "On board the ship. The concert comes with the cruise.", "fi": "Laivalla. Keikka kuuluu risteilyyn." }, "source": "instagram.com/p/DgXdINwDrxt" },
+    { "date": "2026-12-31", "city": { "en": "Helsinki", "fi": "Helsinki" }, "country": "FI", "venue": "Tavastia", "address": "Urho Kekkosen katu 4–6", "postal": "00100", "age": 18, "price": "42–45 €", "tickets": "https://www.tiketti.fi/erika-vikman-tavastia-klubi-helsinki-lippuja/120581", "note": { "en": "New Year’s Eve. Sin now, resolutions later.", "fi": "Uudenvuodenaatto. Synnit ensin, lupaukset sitten." }, "source": "tavastiaklubi.fi" },
+    { "date": "2027-03-05", "tour": true, "city": { "en": "Warsaw", "fi": "Varsova" }, "country": "PL", "venue": "Proxima", "address": "Żwirki i Wigury 99A", "doors": "18:30", "start": "19:30", "price": "119–150 zł", "tickets": "https://knockoutmusicstore.pl/wydarzenia/erika-vikman", "source": "knockoutmusicstore.pl" },
+    { "date": "2027-03-07", "tour": true, "city": { "en": "Hamburg", "fi": "Hampuri" }, "country": "DE", "venue": "KENT Club", "address": "Stresemannstraße 163", "postal": "22769", "tickets": "https://short.contrapromotion.com/2p9xbkzk", "source": "warnermusiclive.fi" },
+    { "date": "2027-03-08", "tour": true, "city": { "en": "Berlin", "fi": "Berliini" }, "country": "DE", "venue": "Peter Edel", "address": "Berliner Allee 125", "postal": "13088", "tickets": "https://short.contrapromotion.com/2r4s9vps", "source": "berlin.de" },
+    { "date": "2027-03-10", "tour": true, "city": { "en": "Utrecht", "fi": "Utrecht" }, "country": "NL", "venue": "TivoliVredenburg", "address": "Vredenburgkade 11", "postal": "3511 WC", "tickets": "https://www.tivolivredenburg.nl/agenda/95824192/erika-vikman-10-03-2027", "source": "warnermusiclive.fi" },
+    { "date": "2027-03-11", "tour": true, "city": { "en": "Cologne", "fi": "Köln" }, "country": "DE", "venue": "Club Volta", "tickets": "https://short.contrapromotion.com/4hv5fbnb", "source": "warnermusiclive.fi" },
+    { "date": "2027-03-13", "tour": true, "city": { "en": "London", "fi": "Lontoo" }, "country": "GB", "venue": "Heaven", "address": "Under the Arches, Villiers Street", "postal": "WC2N 6NG", "doors": "18:30", "age": 14, "tickets": "https://www.alttickets.com/erika-vikman-tickets/london-heaven/2027-03-13-18-30", "note": { "en": "With special guests. Done by 21:15, so you can sin elsewhere after.", "fi": "Mukana erikoisvieraita. Ohi klo 21.15, joten ehdit syntiä muuallakin." }, "source": "g-a-yandheaven.co.uk" },
+    { "date": "2027-03-15", "tour": true, "city": { "en": "Glasgow", "fi": "Glasgow" }, "country": "GB", "venue": "St Luke’s", "address": "17 Bain Street", "postal": "G40 2JZ", "doors": "19:00", "age": 14, "tickets": "https://www.alttickets.com/erika-vikman-tickets/glasgow-st-luke-s/2027-03-15-19-00", "note": { "en": "A former church. Of course it is.", "fi": "Entinen kirkko. Tietenkin." }, "source": "alttickets.com" },
+    { "date": "2027-03-16", "tour": true, "city": { "en": "Manchester", "fi": "Manchester" }, "country": "GB", "venue": "Gorilla", "address": "54–56 Whitworth Street West", "postal": "M1 5WW", "doors": "19:30", "tickets": "https://www.alttickets.com/erika-vikman-tickets/manchester-gorilla/2027-03-16-19-30", "note": { "en": "Last night of the tour.", "fi": "Kiertueen viimeinen ilta." }, "source": "alttickets.com" }
+  ],
+  "past": [
+    { "date": "2026-12-12", "city": { "en": "Tampere", "fi": "Tampere" }, "venue": "Pakkahuone", "note": { "en": "Home town. Nine in the evening.", "fi": "Kotikaupunki. Kello 21." } },
+    { "date": "2026-12-05", "city": { "en": "Oulu", "fi": "Oulu" }, "venue": "Tarkastamo" },
+    { "date": "2026-11-13", "city": { "en": "Amsterdam", "fi": "Amsterdam" }, "venue": "Ziggo Dome", "note": { "en": "Het Grote Songfestivalfeest. She closed the night.", "fi": "Het Grote Songfestivalfeest. Erika päätti illan." } },
+    { "date": "2026-10-23", "city": { "en": "Tampere", "fi": "Tampere" }, "venue": "Nokia Arena", "note": { "en": "Guest of Kaija Koo. Her mum was in the audience.", "fi": "Kaija Koon vieraana. Äiti istui yleisössä." } },
+    { "date": "2026-07-18", "city": { "en": "Joensuu", "fi": "Joensuu" }, "venue": "Ilosaarirock" },
+    { "date": "2026-07-17", "city": { "en": "Tampere", "fi": "Tampere" }, "venue": "Tammerfest" },
+    { "date": "2026-07-04", "city": { "en": "Turku", "fi": "Turku" }, "venue": "Ruisrock" },
+    { "date": "2026-05-16", "city": { "en": "Vienna", "fi": "Wien" }, "venue": { "en": "Eurovision Grand Final", "fi": "Euroviisufinaali" }, "note": { "en": "Opened the interval act of the 70th contest, then Lordi joined her.", "fi": "Avasi 70-vuotisjuhlien väliaikanumeron, sitten mukaan tuli Lordi." } },
+    { "date": "2026-02-28", "city": { "en": "Tampere", "fi": "Tampere" }, "venue": "UMK26", "note": { "en": "Opened the final with JJ, the Eurovision winner.", "fi": "Avasi finaalin euroviisuvoittaja JJ:n kanssa." } }
+  ]
+}

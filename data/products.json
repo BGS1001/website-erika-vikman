@@ -1,0 +1,1029 @@
+{
+ "taken": "2026-12-15",
+ "currency": "EUR",
+ "items": [
+  {
+   "handle": "ich-komme-womens-t-shirt-black",
+   "title": "Ich Komme Women's T-Shirt - Black",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581589836117,
+     "name": "XS",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581589868885,
+     "name": "S",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581589901653,
+     "name": "M",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581589934421,
+     "name": "L",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581589967189,
+     "name": "XL",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581589999957,
+     "name": "XXL",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581590032725,
+     "name": "3XL",
+     "price": 29.9,
+     "stock": false
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "vision-kids-t-shirt-white",
+   "title": "ErikaVision Kids T-Shirt - White",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581516140885,
+     "name": "4-6",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581516173653,
+     "name": "8-10",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581516206421,
+     "name": "12-14",
+     "price": 29.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "they-are-real-t-shirt-white",
+   "title": "They Are Real T-Shirt - White",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581515944277,
+     "name": "XS",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581515977045,
+     "name": "S",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581516009813,
+     "name": "M",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581516042581,
+     "name": "L",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581516075349,
+     "name": "XL",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581516108117,
+     "name": "XXL",
+     "price": 34.9,
+     "stock": false
+    }
+   ],
+   "images": 2
+  },
+  {
+   "handle": "mother-hoodie-black",
+   "title": "Mother Hoodie - Black",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581514535253,
+     "name": "XS",
+     "price": 59.9,
+     "stock": false
+    },
+    {
+     "id": 54581514568021,
+     "name": "S",
+     "price": 59.9,
+     "stock": true
+    },
+    {
+     "id": 54581514600789,
+     "name": "M",
+     "price": 59.9,
+     "stock": false
+    },
+    {
+     "id": 54581514633557,
+     "name": "L",
+     "price": 59.9,
+     "stock": true
+    },
+    {
+     "id": 54581514666325,
+     "name": "XL",
+     "price": 59.9,
+     "stock": false
+    },
+    {
+     "id": 54581514699093,
+     "name": "XXL",
+     "price": 59.9,
+     "stock": false
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "icon-t-shirt-black",
+   "title": "Icon T-Shirt - Black",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581514142037,
+     "name": "XS",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581514174805,
+     "name": "S",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581514207573,
+     "name": "M",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581514240341,
+     "name": "L",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581514273109,
+     "name": "XL",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581514305877,
+     "name": "XXL",
+     "price": 34.9,
+     "stock": false
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "made-me-gay-t-shirt-black",
+   "title": "Made Me Gay T-Shirt - Black",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581513912661,
+     "name": "XS",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581513945429,
+     "name": "S",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581513978197,
+     "name": "M",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581514010965,
+     "name": "L",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581514043733,
+     "name": "XL",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581514076501,
+     "name": "XXL",
+     "price": 34.9,
+     "stock": false
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "made-me-gay-mug",
+   "title": "Made Me Gay Mug",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581513879893,
+     "name": "One size",
+     "price": 12.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "made-me-gay-hoodie-black",
+   "title": "Made Me Gay Hoodie - Black",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581513650517,
+     "name": "XS",
+     "price": 59.9,
+     "stock": false
+    },
+    {
+     "id": 54581513683285,
+     "name": "S",
+     "price": 59.9,
+     "stock": true
+    },
+    {
+     "id": 54581513716053,
+     "name": "M",
+     "price": 59.9,
+     "stock": true
+    },
+    {
+     "id": 54581513748821,
+     "name": "L",
+     "price": 59.9,
+     "stock": true
+    },
+    {
+     "id": 54581513781589,
+     "name": "XL",
+     "price": 59.9,
+     "stock": true
+    },
+    {
+     "id": 54581513814357,
+     "name": "XXL",
+     "price": 59.9,
+     "stock": true
+    },
+    {
+     "id": 54581616312661,
+     "name": "3XL",
+     "price": 59.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "ich-komme-tank-top-white",
+   "title": "Ich Komme Tank Top - White",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581513453909,
+     "name": "XS",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513486677,
+     "name": "S",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513519445,
+     "name": "M",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513552213,
+     "name": "L",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513584981,
+     "name": "XL",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513617749,
+     "name": "XXL",
+     "price": 29.9,
+     "stock": false
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "ich-komme-socks-white",
+   "title": "Ich Komme Socks - White",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581513355605,
+     "name": "36-38",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54581513388373,
+     "name": "39-41",
+     "price": 14.9,
+     "stock": true
+    },
+    {
+     "id": 54581513421141,
+     "name": "42-45",
+     "price": 14.9,
+     "stock": false
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "ich-komme-womens-t-shirt-white",
+   "title": "Ich Komme Women's T-Shirt - White",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581513158997,
+     "name": "XS",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513191765,
+     "name": "S",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513224533,
+     "name": "M",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54581513257301,
+     "name": "L",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581513290069,
+     "name": "XL",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581513322837,
+     "name": "XXL",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54581585412437,
+     "name": "3XL",
+     "price": 29.9,
+     "stock": true
+    }
+   ],
+   "images": 3
+  },
+  {
+   "handle": "erika-vision-t-shirt-black",
+   "title": "Erika Vision T-Shirt - Black",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581512962389,
+     "name": "XS",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581512995157,
+     "name": "S",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581513027925,
+     "name": "M",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581513060693,
+     "name": "L",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581513093461,
+     "name": "XL",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581513126229,
+     "name": "XXL",
+     "price": 34.9,
+     "stock": true
+    }
+   ],
+   "images": 2
+  },
+  {
+   "handle": "ich-plus-komme-t-shirt-white",
+   "title": "Ich + Komme T-Shirt - White",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581512765781,
+     "name": "XS",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581512798549,
+     "name": "S",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581512831317,
+     "name": "M",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581512864085,
+     "name": "L",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581512896853,
+     "name": "XL",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581512929621,
+     "name": "XXL",
+     "price": 34.9,
+     "stock": true
+    },
+    {
+     "id": 54581642395989,
+     "name": "3XL",
+     "price": 34.9,
+     "stock": true
+    }
+   ],
+   "images": 2
+  },
+  {
+   "handle": "ich-komme-t-shirt-white",
+   "title": "Ich Komme T-Shirt - White",
+   "added": "2026-08-10",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54581512405333,
+     "name": "XS",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581512438101,
+     "name": "S",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581512470869,
+     "name": "M",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581512503637,
+     "name": "L",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581512536405,
+     "name": "XL",
+     "price": 34.9,
+     "stock": false
+    },
+    {
+     "id": 54581512569173,
+     "name": "XXL",
+     "price": 34.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "sinners-club-thong-black",
+   "title": "SINNERS CLUB Thong - Musta",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270940250453,
+     "name": "XS",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270940283221,
+     "name": "S",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270940315989,
+     "name": "M",
+     "price": 14.9,
+     "stock": true
+    },
+    {
+     "id": 54270940348757,
+     "name": "L",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270940381525,
+     "name": "XL",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270940414293,
+     "name": "XXL",
+     "price": 14.9,
+     "stock": false
+    }
+   ],
+   "images": 2
+  },
+  {
+   "handle": "paradise-thong-black",
+   "title": "PARADISE Thong - Musta",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270937104725,
+     "name": "XS",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270937137493,
+     "name": "S",
+     "price": 14.9,
+     "stock": true
+    },
+    {
+     "id": 54270937170261,
+     "name": "M",
+     "price": 14.9,
+     "stock": true
+    },
+    {
+     "id": 54270937203029,
+     "name": "L",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270937235797,
+     "name": "XL",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270937268565,
+     "name": "XXL",
+     "price": 14.9,
+     "stock": false
+    }
+   ],
+   "images": 2
+  },
+  {
+   "handle": "ich-komme-thong-black",
+   "title": "ICH KOMME Thong – Musta",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270934810965,
+     "name": "XS",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270934843733,
+     "name": "S",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270934876501,
+     "name": "M",
+     "price": 14.9,
+     "stock": true
+    },
+    {
+     "id": 54270934909269,
+     "name": "L",
+     "price": 14.9,
+     "stock": true
+    },
+    {
+     "id": 54270934942037,
+     "name": "XL",
+     "price": 14.9,
+     "stock": false
+    },
+    {
+     "id": 54270934974805,
+     "name": "XXL",
+     "price": 14.9,
+     "stock": false
+    }
+   ],
+   "images": 2
+  },
+  {
+   "handle": "gay-tote-bag-white",
+   "title": "Made Me Gay Tote Bag - Valkoinen",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270931534165,
+     "name": "One Size",
+     "price": 24.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "gay-tote-bag-black",
+   "title": "Made Me Gay Tote Bag - Musta",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270930911573,
+     "name": "One Size",
+     "price": 24.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "gay-t-shirt-white",
+   "title": "Made Me Gay T-paita - Valkoinen",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270928978261,
+     "name": "XS",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270929011029,
+     "name": "S",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270929043797,
+     "name": "M",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270929076565,
+     "name": "L",
+     "price": 41.9,
+     "stock": false
+    },
+    {
+     "id": 54270929109333,
+     "name": "XL",
+     "price": 41.9,
+     "stock": false
+    },
+    {
+     "id": 54270929142101,
+     "name": "XXL",
+     "price": 41.9,
+     "stock": false
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "father-color-top-black",
+   "title": "Father Color Top – Musta",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270926389589,
+     "name": "XS",
+     "price": 29.9,
+     "stock": false
+    },
+    {
+     "id": 54270926422357,
+     "name": "S",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54270926455125,
+     "name": "M",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54270926487893,
+     "name": "L",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54270926520661,
+     "name": "XL",
+     "price": 29.9,
+     "stock": true
+    },
+    {
+     "id": 54270926586197,
+     "name": "XXL",
+     "price": 29.9,
+     "stock": true
+    }
+   ],
+   "images": 2
+  },
+  {
+   "handle": "father-color-t-shirt-black",
+   "title": "Father Color T-paita - Musta",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270917247317,
+     "name": "XS",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270917280085,
+     "name": "S",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270917312853,
+     "name": "M",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270917345621,
+     "name": "L",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270917378389,
+     "name": "XL",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270917411157,
+     "name": "XXL",
+     "price": 41.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "father-b-w-t-shirt-white",
+   "title": "Father B&W T-paita - Valkoinen",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270914330965,
+     "name": "XS",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270914363733,
+     "name": "S",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270914396501,
+     "name": "M",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270914429269,
+     "name": "L",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270914462037,
+     "name": "XL",
+     "price": 41.9,
+     "stock": false
+    },
+    {
+     "id": 54270914298197,
+     "name": "XXL",
+     "price": 41.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "90-s-t-shirt-washed-grey",
+   "title": "90's T-paita – Washed Harmaa",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270845747541,
+     "name": "XS",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270845813077,
+     "name": "S",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270845845845,
+     "name": "M",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270845878613,
+     "name": "L",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270845911381,
+     "name": "XL",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270845780309,
+     "name": "XXL",
+     "price": 41.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  },
+  {
+   "handle": "90-s-t-shirt-black",
+   "title": "90's T-paita - Musta",
+   "added": "2026-07-02",
+   "option": "size",
+   "variants": [
+    {
+     "id": 54270838505813,
+     "name": "XS",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270838571349,
+     "name": "S",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270838604117,
+     "name": "M",
+     "price": 41.9,
+     "stock": true
+    },
+    {
+     "id": 54270838636885,
+     "name": "L",
+     "price": 41.9,
+     "stock": false
+    },
+    {
+     "id": 54270838669653,
+     "name": "XL",
+     "price": 41.9,
+     "stock": false
+    },
+    {
+     "id": 54270838538581,
+     "name": "XXL",
+     "price": 41.9,
+     "stock": true
+    }
+   ],
+   "images": 1
+  }
+ ]
+}

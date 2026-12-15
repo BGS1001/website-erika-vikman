@@ -1,0 +1,95 @@
+{
+  "chapters": [
+    {
+      "id": "table", "year": "1800s", "yearFi": "1800-luku", "shape": "word", "word": "lägrad",
+      "title": { "en": "The table was set", "fi": "Pöytä oli katettu" },
+      "text": {
+        "en": ["Erika’s foremother Eufrosyne had a son, August. No father was named. So the priest wrote one word next to her name in the parish book: lägrad, lain with. That was how you marked a sinner.", "Erika saw the page in 2024, on the family history series Sukuni salat. She had the foremother’s story tattooed on her skin."],
+        "fi": ["Erikan esiäiti Eufrosyne sai pojan, Augustin. Isää ei mainittu. Niinpä pappi kirjoitti rippikirjaan hänen nimensä kohdalle yhden sanan: lägrad, maattu. Niin merkittiin syntinen.", "Erika näki sivun vuonna 2024 Sukuni salat -sarjassa. Hän tatuoi esiäidin tarinan innoittaman kuvan iholleen."]
+      },
+      "quote": { "en": "The sinners’ table was already set back then.", "fi": "Siellä se syntisten pöytä oli katettuna jo silloin.", "who": "Erika, MTV Uutiset, 14.9.2024" }
+    },
+    {
+      "id": "mum", "year": "1993", "shape": "photo-right", "image": "kaija",
+      "alt": { "en": "Erika and Kaija Koo sing together on the giant screen at Nokia Arena, with the two of them tiny on the stage below", "fi": "Erika ja Kaija Koo laulavat yhdessä Nokia-areenan jättinäytöllä, ja alhaalla lavalla he näkyvät pieninä" },
+      "caption": { "en": "With Kaija Koo, Nokia Arena, Tampere, 23 October 2026", "fi": "Kaija Koon kanssa, Nokia-areena, Tampere, 23.10.2026" },
+      "title": { "en": "Mum sings", "fi": "Äiti laulaa" },
+      "text": {
+        "en": ["Born in Tampere on 20 February 1993, raised in Lempäälä and Pori. Her mother sang tango and got as far as the semi-finals of Tangomarkkinat. Her little sister Jennika sings too.", "At home Mum always sang one song by Kaija Koo, Minun tuulessani soi. In October 2026 Erika sang it with Kaija Koo herself, in her home town, in front of a full arena. Mum was in the audience."],
+        "fi": ["Syntynyt Tampereella 20.2.1993, kasvanut Lempäälässä ja Porissa. Äiti lauloi tangoa ja pääsi Tangomarkkinoiden semifinaaliin. Pikkusisko Jennika laulaa hänkin.", "Kotona äiti lauloi aina yhtä Kaija Koon kappaletta, Minun tuulessani soi. Lokakuussa 2026 Erika lauloi sen Kaija Koon itsensä kanssa, kotikaupungissaan, täyden areenan edessä. Äiti istui yleisössä."]
+      }
+    },
+    {
+      "id": "crown", "year": "2016", "shape": "wide", "image": "tango",
+      "alt": { "en": "Erika sings tango in an ivory satin gown with the orchestra behind her", "fi": "Erika laulaa tangoa norsunluunvärisessä satiinipuvussa, takana orkesteri" },
+      "caption": { "en": "Ten years a queen: Tangomarkkinat, July 2026", "fi": "Kymmenen vuotta kuningattarena: Tangomarkkinat, heinäkuu 2026" },
+      "title": { "en": "The crown", "fi": "Kruunu" },
+      "text": {
+        "en": ["Winner of the junior tango contest at fifteen. Seventh on Idols at twenty. Second at Tangomarkkinat in 2015. The next summer she went back to Seinäjoki and Finland crowned her Tango Queen.", "She still has the crown: it is tattooed on her ring finger."],
+        "fi": ["Tangojuniori-kilpailun voitto viisitoistavuotiaana. Idolsin seitsemäs kaksikymppisenä. Tangomarkkinoiden toinen vuonna 2015. Seuraavana kesänä hän palasi Seinäjoelle, ja hänet kruunattiin tangokuningattareksi.", "Kruunu on yhä tallessa: se on tatuoituna nimettömään sormeen."]
+      }
+    },
+    {
+      "id": "unruly", "year": "2020", "shape": "photo-left", "image": "c-2020-01-27_1494715878", "release": "cicciolina",
+      "alt": { "en": "Sleeve of Cicciolina: Erika on pink steps in fringed boots and a golden headdress", "fi": "Cicciolinan kansi: Erika vaaleanpunaisilla portailla hapsusaappaissa ja kultaisessa päähineessä" },
+      "title": { "en": "An unruly woman", "fi": "Kuriton nainen" },
+      "text": {
+        "en": ["In 2018 she told the songwriter Janne Rintala what she wanted to be: an unruly woman and the queen of trashy disco. Two years later she was at UMK in a pink leather catsuit, with a red throne and two dancing bears.", "The public gave Cicciolina more votes than any other song. The juries did not. She came second, and the song went to number five."],
+        "fi": ["Vuonna 2018 hän kertoi lauluntekijä Janne Rintalalle, mikä halusi olla: kuriton nainen ja junttidiskon kuningatar. Kaksi vuotta myöhemmin hän seisoi UMK:ssa pinkissä nahkahaalarissa, mukana punainen valtaistuin ja kaksi tanssivaa karhua.", "Yleisö äänesti Cicciolinan ykköseksi. Raadit eivät. Sijoitus oli toinen, ja kappale nousi listalla viidenneksi."]
+      }
+    },
+    {
+      "id": "sinners", "year": "2021", "shape": "photo-right", "image": "v-6aLb6vJ_TkI", "release": "syntisten-poyta",
+      "alt": { "en": "Erika crawls along a red table in a still from the Syntisten pöytä video", "fi": "Erika konttaa punaisella pöydällä Syntisten pöytä -videon kuvassa" },
+      "title": { "en": "The sinners’ table", "fi": "Syntisten pöytä" },
+      "text": {
+        "en": ["Syntisten pöytä, The Sinners’ Table, was written for everyone who has been left outside. It became the most played song on Finnish radio. Theologians debated it. Then the first album, named after herself, went straight to number one.", "She had sat down at the table four years before she learned who set it."],
+        "fi": ["Syntisten pöytä tehtiin kaikille, jotka on jätetty ulkopuolelle. Siitä tuli Suomen radioiden soitetuin kappale. Teologit väittelivät siitä. Sitten hänen nimeään kantava esikoisalbumi nousi suoraan listaykköseksi.", "Hän istui pöytään neljä vuotta ennen kuin sai tietää, kuka sen oli kattanut."]
+      },
+      "quote": { "en": "I’m rebelling against shame. I want to help people out of it with my music and my example.", "fi": "Kapinoin häpeää vastaan. Haluan auttaa ihmisiä siitä pois musiikillani ja esimerkilläni.", "who": "Erika, MTV Uutiset, 6.9.2020" }
+    },
+    {
+      "id": "whip", "year": "2024", "shape": "photo-left", "image": "whip", "release": "ruoska",
+      "alt": { "en": "Erika in green light with a whip raised over her head, the Ruisrock crowd behind her", "fi": "Erika vihreässä valossa ruoska pään yllä, takana Ruisrockin yleisö" },
+      "caption": { "en": "Ruisrock, Turku, 4 July 2026. Video: Inari Isohanni", "fi": "Ruisrock, Turku, 4.7.2026. Video: Inari Isohanni" },
+      "title": { "en": "The whip", "fi": "Ruoska" },
+      "text": {
+        "en": ["Ruoska is a whip, a duet with Käärijä and her first number one single. They played it at the interval of UMK24. She has been cracking a real one on stage ever since."],
+        "fi": ["Ruoska on duetto Käärijän kanssa ja hänen ensimmäinen listaykkössinglensä. He esittivät sen UMK24-finaalin väliajalla. Lavalla heiluu siitä asti oikea ruoska."]
+      },
+      "quote": { "en": "Thank you Jere for being my friend.", "fi": "Thank you Jere for being my friend.", "who": "Erika, Instagram, 16.11.2026" }
+    },
+    {
+      "id": "komme", "year": "2025", "shape": "full", "image": "mic-name", "mark": "stocking", "release": "ich-komme",
+      "alt": { "en": "Erika rides a giant golden microphone that sprays sparks, her name behind her in red letters as tall as a house", "fi": "Erika ratsastaa kipinöitä syöksevällä jättimäisellä kultaisella mikrofonilla, takana hänen nimensä talonkorkuisin punaisin kirjaimin" },
+      "caption": { "en": "Basel, May 2025", "fi": "Basel, toukokuu 2025" },
+      "title": { "en": "Ich komme", "fi": "Ich komme" },
+      "text": {
+        "en": ["430 points at UMK, 127 more than second place. Then Basel: the last song of the semi-final, a golden microphone big enough to ride, and fire. Eleventh in the final with 196 points.", "The song is tattooed on her arm, on a ribbon around a stockinged leg."],
+        "fi": ["UMK:ssa 430 pistettä, 127 enemmän kuin kakkosella. Sitten Basel: semifinaalin viimeinen kappale, ratsastettava kultainen mikrofoni ja tulta. Finaalissa yhdestoista sija ja 196 pistettä.", "Kappaleen nimi on tatuoituna hänen käsivarteensa, nauhassa sukkaan puetun jalan ympärillä."]
+      },
+      "quote": { "en": "They think the problem with my show is that it’s ‘too much’, but my whole thing is to be too much.", "fi": "Heidän mielestään showni ongelma on, että se on ”liikaa”. Mutta minun juttuni on olla liikaa.", "who": "Erika, Expressen / Aussievision, 13.3.2025" }
+    },
+    {
+      "id": "father", "year": "2026", "shape": "photo-right", "image": "father-press", "mark": "god", "release": "father",
+      "alt": { "en": "Erika against a blue wall with pink feathers for eyelashes", "fi": "Erika sinistä seinää vasten, ripsinä pinkkejä höyheniä" },
+      "caption": { "en": "Photo: Felix Bardy, Aaron Sirainen", "fi": "Kuva: Felix Bardy, Aaron Sirainen" },
+      "title": { "en": "I will never confess", "fi": "En tunnusta koskaan" },
+      "text": {
+        "en": ["On her 33rd birthday she released her first song in English. FATHER is addressed to the one she was taught to fear. In May she opened the interval act of the 70th Eurovision in Vienna, and Lordi walked on to join her. The BBC called them a new Finnish super duo.", "In December a politician used a slur about her. Four days later she was wearing it on a T-shirt."],
+        "fi": ["33-vuotispäivänään hän julkaisi ensimmäisen englanninkielisen kappaleensa. FATHER on osoitettu sille, jota hänet opetettiin pelkäämään. Toukokuussa hän avasi Wienissä 70. Euroviisujen väliaikanumeron, ja Lordi asteli mukaan. BBC kutsui heitä uudeksi suomalaiseksi superduoksi.", "Joulukuussa poliitikko haukkui häntä. Neljä päivää myöhemmin sana oli hänen T-paidassaan."]
+      },
+      "quote": { "en": "I can no longer apologize for who I am and the mistakes I have made.", "fi": "En voi enää pyydellä anteeksi sitä, kuka olen, enkä virheitä, joita olen tehnyt.", "who": "Erika, Culture Fix, 20.2.2026" }
+    },
+    {
+      "id": "europe", "year": "2027", "shape": "poster", "image": "poster",
+      "alt": { "en": "Tour poster: Erika with her hands in her hair, her name in orange blackletter behind her head, eight dates in yellow", "fi": "Kiertuejuliste: Erika kädet hiuksissa, takana nimi oranssilla fraktuuralla, kahdeksan päivämäärää keltaisella" },
+      "title": { "en": "Europe, spring", "fi": "Eurooppa, kevät" },
+      "text": {
+        "en": ["Eight cities in twelve days, the first proper tour of her own outside Finland. One of the venues used to be a church."],
+        "fi": ["Kahdeksan kaupunkia kahdessatoista päivässä, ensimmäinen kunnon oma kiertue Suomen ulkopuolella. Yksi keikkapaikoista on entinen kirkko."]
+      },
+      "quote": { "en": "My dream is finally coming true!", "fi": "My dream is finally coming true!", "who": "Erika, Instagram, 15.5.2026" }
+    }
+  ]
+}

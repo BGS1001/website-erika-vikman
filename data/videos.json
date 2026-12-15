@@ -1,0 +1,306 @@
+{
+ "first": "V3vbVd1ynnk",
+ "list": [
+  {
+   "id": "V3vbVd1ynnk",
+   "title": "ICH KOMME",
+   "where": {
+    "en": "Eurovision Grand Final, Basel, 17 May 2025",
+    "fi": "Euroviisufinaali, Basel, 17.5.2025"
+   },
+   "kind": "live",
+   "release": "ich-komme",
+   "date": "2025-05-17",
+   "sec": 210,
+   "views": 5397378
+  },
+  {
+   "id": "S0sYlqQPpuA",
+   "title": "FATHER, ICH KOMME, Wasted Love",
+   "where": {
+    "en": "With JJ, opening UMK26, 28 February 2026",
+    "fi": "JJ:n kanssa, UMK26-finaalin avaus, 28.2.2026"
+   },
+   "kind": "live",
+   "release": "father",
+   "date": "2026-02-28",
+   "sec": 415,
+   "views": 556404
+  },
+  {
+   "id": "4Fx0owlelKU",
+   "title": "Ruoska",
+   "where": {
+    "en": "With Käärijä, UMK24, 10 February 2024",
+    "fi": "Käärijän kanssa, UMK24, 10.2.2024"
+   },
+   "kind": "live",
+   "release": "ruoska",
+   "date": "2024-02-10",
+   "sec": 195,
+   "views": 3804794
+  },
+  {
+   "id": "PFWtYcKb7C8",
+   "title": "ICH KOMME",
+   "where": {
+    "en": "Music video. Director Heikki Slåen",
+    "fi": "Musiikkivideo. Ohjaus Heikki Slåen"
+   },
+   "kind": "video",
+   "release": "ich-komme",
+   "date": "2025-01-16",
+   "sec": 191,
+   "views": 2709855
+  },
+  {
+   "id": "tHw0Vk75sgc",
+   "title": "APPETITE",
+   "where": {
+    "en": "With Go-Jo",
+    "fi": "Go-Jon kanssa"
+   },
+   "kind": "video",
+   "release": "appetite",
+   "date": "2025-10-28",
+   "sec": 169,
+   "views": 273481
+  },
+  {
+   "id": "tYIO3Z2Dyhs",
+   "title": "Ruoska",
+   "where": {
+    "en": "With Käärijä. Director Viivi Huuska",
+    "fi": "Käärijän kanssa. Ohjaus Viivi Huuska"
+   },
+   "kind": "video",
+   "release": "ruoska",
+   "date": "2024-02-11",
+   "sec": 262,
+   "views": 2067631
+  },
+  {
+   "id": "I2yTw3ZAyFQ",
+   "title": "Myynnissä",
+   "where": {
+    "en": "Music video. Director Juuso Martikainen",
+    "fi": "Musiikkivideo. Ohjaus Juuso Martikainen"
+   },
+   "kind": "video",
+   "release": "myynnissa",
+   "date": "2024-09-26",
+   "sec": 198,
+   "views": 1246732
+  },
+  {
+   "id": "8eo8xm7N5xE",
+   "title": "Kateus",
+   "where": {
+    "en": "Music video",
+    "fi": "Musiikkivideo"
+   },
+   "kind": "video",
+   "release": "kateus",
+   "date": "2022-09-08",
+   "sec": 187,
+   "views": 798011
+  },
+  {
+   "id": "6aLb6vJ_TkI",
+   "title": "Syntisten pöytä",
+   "where": {
+    "en": "Music video. Director Jirina Alanko",
+    "fi": "Musiikkivideo. Ohjaus Jirina Alanko"
+   },
+   "kind": "video",
+   "release": "syntisten-poyta",
+   "date": "2020-08-21",
+   "sec": 226,
+   "views": 10571629
+  },
+  {
+   "id": "SPDpUaa3qmw",
+   "title": "Häpeä",
+   "where": {
+    "en": "Music video. Director Viivi Huuska",
+    "fi": "Musiikkivideo. Ohjaus Viivi Huuska"
+   },
+   "kind": "video",
+   "release": "hapea",
+   "date": "2021-04-09",
+   "sec": 224,
+   "views": 664597
+  },
+  {
+   "id": "iWNFZ0p25_k",
+   "title": "Tääl on niin kuuma",
+   "where": {
+    "en": "With Arttu Wiskari. Director Juuli Aschan",
+    "fi": "Arttu Wiskarin kanssa. Ohjaus Juuli Aschan"
+   },
+   "kind": "video",
+   "release": "taal-on-niin-kuuma",
+   "date": "2021-06-04",
+   "sec": 236,
+   "views": 2083974
+  },
+  {
+   "id": "Kg3QoTpnqyw",
+   "title": "ICH KOMME",
+   "where": {
+    "en": "The Eurovision channel’s version",
+    "fi": "Euroviisukanavan versio"
+   },
+   "kind": "video",
+   "release": "ich-komme",
+   "date": "2025-02-08",
+   "sec": 194,
+   "views": 5932101
+  },
+  {
+   "id": "2Lndjru6SEw",
+   "title": "Elizabeth Taylor",
+   "where": {
+    "en": "Lyric video",
+    "fi": "Lyriikkavideo"
+   },
+   "kind": "audio",
+   "release": "elizabeth-taylor",
+   "date": "2023-11-02",
+   "sec": 187,
+   "views": 889173
+  },
+  {
+   "id": "Wlk4ulVs-2M",
+   "title": "Cicciolina",
+   "where": {
+    "en": "Lyric video, UMK20",
+    "fi": "Lyriikkavideo, UMK20"
+   },
+   "kind": "audio",
+   "release": "cicciolina",
+   "date": "2020-01-26",
+   "sec": 188,
+   "views": 4422016
+  },
+  {
+   "id": "7-FAMd4HPWY",
+   "title": "Adam & Steve",
+   "where": {
+    "en": "Audio",
+    "fi": "Audio"
+   },
+   "kind": "audio",
+   "release": "adam-and-steve",
+   "date": "2026-05-08",
+   "sec": 170,
+   "views": 62867
+  },
+  {
+   "id": "xnQRjqXzubo",
+   "title": "FATHER (I Will Never Confess)",
+   "where": {
+    "en": "Audio",
+    "fi": "Audio"
+   },
+   "kind": "audio",
+   "release": "father",
+   "date": "2026-02-20",
+   "sec": 198,
+   "views": 152694
+  },
+  {
+   "id": "gl8EflChGLI",
+   "title": "Pyhä Erika",
+   "where": {
+    "en": "Audio, from the first album",
+    "fi": "Audio, ensimmäiseltä albumilta"
+   },
+   "kind": "audio",
+   "release": "erika-vikman",
+   "date": "2021-08-19",
+   "sec": 207,
+   "views": 94995
+  },
+  {
+   "id": "gd2o96JjCF0",
+   "title": "Aikuisten rannekkeet",
+   "where": {
+    "en": "Audio, from the first album",
+    "fi": "Audio, ensimmäiseltä albumilta"
+   },
+   "kind": "audio",
+   "release": "erika-vikman",
+   "date": "2021-08-19",
+   "sec": 195,
+   "views": 383063
+  },
+  {
+   "id": "jErRTdgtvtI",
+   "title": "Amorin siivet",
+   "where": {
+    "en": "Audio, from the first album",
+    "fi": "Audio, ensimmäiseltä albumilta"
+   },
+   "kind": "audio",
+   "release": "erika-vikman",
+   "date": "2021-08-19",
+   "sec": 221,
+   "views": 52248
+  },
+  {
+   "id": "h7SzNikW_Lk",
+   "title": "Pizza",
+   "where": {
+    "en": "Audio, from the first album",
+    "fi": "Audio, ensimmäiseltä albumilta"
+   },
+   "kind": "audio",
+   "release": "erika-vikman",
+   "date": "2021-08-19",
+   "sec": 190,
+   "views": 31045
+  }
+ ],
+ "loops": [
+  {
+   "id": "ilosaarirock",
+   "place": "Ilosaarirock",
+   "where": {
+    "en": "Joensuu, 18 July 2026",
+    "fi": "Joensuu, 18.7.2026"
+   },
+   "by": "Mikko Kuoppasalmi / Warner Music Live",
+   "alt": {
+    "en": "Erika sings into a microphone on a stand in a pink corset full of eyelets",
+    "fi": "Erika laulaa mikrofonitelineeseen pinkissä korsetissa, joka on täynnä metallirenkaita"
+   }
+  },
+  {
+   "id": "ruisrock",
+   "place": "Ruisrock",
+   "where": {
+    "en": "Turku, 4 July 2026",
+    "fi": "Turku, 4.7.2026"
+   },
+   "by": "Inari Isohanni",
+   "alt": {
+    "en": "Erika cracks a whip over her head in front of the festival crowd",
+    "fi": "Erika heiluttaa ruoskaa päänsä yllä festivaaliyleisön edessä"
+   }
+  },
+  {
+   "id": "ziggo",
+   "place": "Ziggo Dome",
+   "where": {
+    "en": "Amsterdam, 13 November 2026",
+    "fi": "Amsterdam, 13.11.2026"
+   },
+   "by": "instagram.com/erikavikman",
+   "alt": {
+    "en": "Fountains of sparks along the catwalk while the whole arena stands",
+    "fi": "Kipinäsuihkut catwalkin varrella, koko areena seisoo"
+   }
+  }
+ ]
+}

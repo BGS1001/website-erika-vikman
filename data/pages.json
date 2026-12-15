@@ -1,0 +1,51 @@
+{
+  "delivery": {
+    "title": { "en": "Delivery and returns", "fi": "Toimitus ja palautus" },
+    "lead": { "en": "The shop is run from Espoo, Finland, by TOBO Oy. Sins travel by post.", "fi": "Kauppaa pyörittää Espoossa TOBO Oy. Synnit kulkevat postissa." },
+    "parts": [
+      { "h": { "en": "How fast", "fi": "Kuinka nopeasti" }, "p": { "en": "Your order goes to the Finnish post, Posti, within one or two working days. The whole trip usually takes three to five working days.", "fi": "Tilaus lähtee Postiin yhden tai kahden arkipäivän kuluessa. Koko matka kestää yleensä 3–5 arkipäivää." } },
+      { "h": { "en": "How much", "fi": "Kuinka paljon" }, "p": { "en": "Postage starts at €4.90. Orders over €100 travel free inside the EU. The shop ships worldwide. Prices include Finnish VAT; for other countries the checkout works out the final sum.", "fi": "Postikulut alkavat 4,90 eurosta. Yli 100 euron tilaus kulkee EU:n sisällä ilmaiseksi. Kauppa toimittaa kaikkialle maailmaan. Hinnat sisältävät Suomen arvonlisäveron; muihin maihin kassa laskee lopullisen summan." } },
+      { "h": { "en": "Changed your mind", "fi": "Tulit katumapäälle" }, "p": { "en": "You have 14 days. The thing has to be unused and in its original packaging. Write to orders@tobo.fi first, with your order number in the subject line. You pay the return postage, from €4.90 inside Finland.", "fi": "Aikaa on 14 päivää. Tavaran pitää olla käyttämätön ja alkuperäisessä pakkauksessaan. Kirjoita ensin osoitteeseen orders@tobo.fi ja laita tilausnumero otsikkoon. Palautuksen postikulut maksat itse, Suomessa alkaen 4,90 €." } },
+      { "h": { "en": "Where to send it", "fi": "Mihin lähetät" }, "p": { "en": "TOBO Oy / Roope Poikonen, Sinikalliontie 3B, 02630 Espoo, Finland. Phone +358 50 356 6683.", "fi": "TOBO Oy / Roope Poikonen, Sinikalliontie 3B, 02630 Espoo. Puhelin +358 50 356 6683." } },
+      { "h": { "en": "Your money", "fi": "Rahat takaisin" }, "p": { "en": "Refunds go back the way you paid, within ten working days. An order nobody picks up costs €10.", "fi": "Hyvitys tulee samaa reittiä kuin maksoit, kymmenen arkipäivän kuluessa. Noutamatta jätetystä tilauksesta veloitetaan 10 €." } }
+    ]
+  },
+  "faq": {
+    "title": { "en": "Questions", "fi": "Kysymyksiä" },
+    "lead": { "en": "Asked often. Answered once.", "fi": "Kysytty usein. Vastattu kerran." },
+    "parts": [
+      { "h": { "en": "How long does delivery take?", "fi": "Kuinka kauan toimitus kestää?" }, "p": { "en": "One or two working days to pack, then usually three to five in all. Posti decides the rest.", "fi": "Pakkaamiseen menee päivä tai kaksi, perillä paketti on yleensä 3–5 arkipäivässä. Lopusta päättää Posti." } },
+      { "h": { "en": "Wrong size. What now?", "fi": "Väärä koko. Mitä nyt?" }, "p": { "en": "Return it within 14 days and order the right one. That is the quickest way. The size you wanted might not wait.", "fi": "Palauta 14 päivän sisällä ja tilaa oikea koko. Se on nopein tapa. Toivomasi koko ei välttämättä odota." } },
+      { "h": { "en": "I typed the wrong address", "fi": "Kirjoitin väärän osoitteen" }, "p": { "en": "Write to orders@tobo.fi at once. If the parcel has not left yet, the address can still be changed.", "fi": "Kirjoita heti osoitteeseen orders@tobo.fi. Jos paketti ei ole vielä lähtenyt, osoitteen voi vaihtaa." } },
+      { "h": { "en": "Can I change the billing address?", "fi": "Voiko laskutusosoitteen vaihtaa?" }, "p": { "en": "No. It has to match what your bank was told. It does not affect where the parcel goes.", "fi": "Ei. Sen pitää vastata pankille annettuja tietoja. Paketin kulkuun se ei vaikuta." } },
+      { "h": { "en": "Where do I pay?", "fi": "Missä maksan?" }, "p": { "en": "At the shop’s own checkout, which opens in a new tab with your bag already in it. This site never sees your card.", "fi": "Kaupan omalla kassalla, joka aukeaa uuteen välilehteen kassisi valmiina. Tämä sivusto ei näe korttiasi." } },
+      { "h": { "en": "Why do the songs stop after 30 seconds?", "fi": "Miksi kappaleet loppuvat 30 sekunnin jälkeen?" }, "p": { "en": "They are previews from Apple Music. Every release page has links to the full song.", "fi": "Ne ovat Apple Musicin näytteitä. Jokaisella julkaisusivulla on linkit koko kappaleeseen." } },
+      { "h": { "en": "Will Erika read my confession?", "fi": "Lukeeko Erika tunnustukseni?" }, "p": { "en": "No. It burns on your own phone and nobody receives it. That is the point.", "fi": "Ei. Se palaa omassa puhelimessasi, eikä sitä saa kukaan. Siitä siinä on kyse." } }
+    ]
+  },
+  "credits": {
+    "title": { "en": "Who made what", "fi": "Kuka teki mitä" },
+    "lead": { "en": "Nobody sins alone.", "fi": "Kukaan ei tee syntiä yksin." },
+    "parts": [
+      { "h": { "en": "Photographs", "fi": "Valokuvat" }, "p": { "en": "@nealeksandraphoto (the cross, the corset, Käärijä and Erika, Ziggo Dome), Tauno Vatanen (Eden), Felix Bardy and Aaron Sirainen (FATHER), and the photographers behind Erika’s own Instagram. The figure on the front page is cut out of its background and nothing else about it is changed.", "fi": "@nealeksandraphoto (risti, korsetti, Käärijä ja Erika, Ziggo Dome), Tauno Vatanen (Eeden), Felix Bardy ja Aaron Sirainen (FATHER) sekä Erikan oman Instagramin kuvaajat. Etusivun hahmo on irrotettu taustastaan, muuta siinä ei ole muutettu." } },
+      { "h": { "en": "Moving pictures", "fi": "Liikkuva kuva" }, "p": { "en": "Mikko Kuoppasalmi and Warner Music Live (Ilosaarirock), Inari Isohanni (Ruisrock), Erika’s Instagram (Ziggo Dome, Nokia Arena), Yle (Tangomarkkinat 2026). Videos play from YouTube.", "fi": "Mikko Kuoppasalmi ja Warner Music Live (Ilosaarirock), Inari Isohanni (Ruisrock), Erikan Instagram (Ziggo Dome, Nokia-areena), Yle (Tangomarkkinat 2026). Videot toistetaan YouTubesta." } },
+      { "h": { "en": "Music", "fi": "Musiikki" }, "p": { "en": "Warner Music Finland and Mökkitie Records. Earlier recordings: Sony Music Finland, Magnum Music, Tuohi Records, Universal Music, Vallila Music House, Chugg Music and Rix Records. Previews come from Apple Music. The makers of each song are on its own page.", "fi": "Warner Music Finland ja Mökkitie Records. Muut tallenteet: Sony Music Finland, Magnum Music, Tuohi Records, Universal Music, Vallila Music House, Chugg Music ja Rix Records. Näytteet tulevat Apple Musicista. Kappaleiden tekijät ovat niiden omilla sivuilla." } },
+      { "h": { "en": "Shop", "fi": "Kauppa" }, "p": { "en": "Sinners Club is run by TOBO Oy, Sinikalliontie 3B, 02630 Espoo, Finland. Prices and stock on this site were taken on {stock}; the checkout always has the last word.", "fi": "Sinners Clubia pyörittää TOBO Oy, Sinikalliontie 3B, 02630 Espoo. Tämän sivuston hinnat ja varastotilanne on otettu {stock}; viimeinen sana on aina kassalla." } },
+      { "h": { "en": "Drawings", "fi": "Piirrokset" }, "p": { "en": "The flames, the butterfly and the stocking are Erika’s own tattoos, traced from photographs. The flaming oval is the Sinners Club emblem.", "fi": "Liekit, perhonen ja sukka ovat Erikan omia tatuointeja, jäljennetty valokuvista. Liekehtivä ovaali on Sinners Clubin tunnus." } },
+      { "h": { "en": "Type", "fi": "Kirjaimet" }, "p": { "en": "Manufacturing Consent by Fredrick R. Brennan and Archivo by Omnibus-Type, both under the SIL Open Font Licence.", "fi": "Manufacturing Consent, Fredrick R. Brennan, ja Archivo, Omnibus-Type. Molemmat SIL Open Font -lisenssillä." } }
+    ]
+  },
+  "privacy": {
+    "title": { "en": "Privacy", "fi": "Tietosuoja" },
+    "lead": { "en": "Your sins are safe here. So is your data, because we do not take any.", "fi": "Syntisi ovat täällä turvassa. Samoin tietosi, koska emme ota niitä." },
+    "parts": [
+      { "h": { "en": "No cookies, no tracking", "fi": "Ei evästeitä, ei seurantaa" }, "p": { "en": "This site sets no cookies and runs no analytics or advertising code. That is why there is no banner asking you anything.", "fi": "Sivusto ei aseta evästeitä eikä käytä kävijäseurantaa tai mainoskoodia. Siksi mikään banneri ei kysy sinulta mitään." } },
+      { "h": { "en": "What stays in your browser", "fi": "Mitä selaimeesi jää" }, "p": { "en": "Your bag, whether you are a saint or a sinner, and whether you want the motion off. Clear the site data and it is gone.", "fi": "Ostoskassisi, se oletko pyhä vai syntinen, ja haluatko liikkeen pois. Tyhjennä sivuston tiedot, niin ne katoavat." } },
+      { "h": { "en": "Confessions", "fi": "Tunnustukset" }, "p": { "en": "What you write in the confessional never leaves your device. The card is drawn on your phone and goes only where you send it.", "fi": "Tunnustustuoliin kirjoittamasi ei lähde laitteestasi. Kortti piirretään puhelimessasi ja menee vain sinne, minne itse sen lähetät." } },
+      { "h": { "en": "When you press play", "fi": "Kun painat toistoa" }, "p": { "en": "Song previews are fetched from Apple, videos from YouTube’s no-cookie address. Both see your IP address, and only after you press play.", "fi": "Näytteet haetaan Applelta ja videot YouTuben evästeettömästä osoitteesta. Molemmat näkevät IP-osoitteesi, mutta vasta kun painat toistoa." } },
+      { "h": { "en": "When you write to somebody", "fi": "Kun kirjoitat jollekulle" }, "p": { "en": "The form on the contact page opens your own email app with the message ready. Nothing is sent through this site.", "fi": "Yhteyssivun lomake avaa oman sähköpostisi, jossa viesti on valmiina. Tämän sivuston kautta ei lähetetä mitään." } },
+      { "h": { "en": "When you buy something", "fi": "Kun ostat jotain" }, "p": { "en": "The checkout belongs to the shop, TOBO Oy, and runs on Shopify. Your name, address and payment are handled there, under the shop’s own privacy policy, which you will find at the checkout. Questions: orders@tobo.fi.", "fi": "Kassa kuuluu kaupalle, TOBO Oy:lle, ja toimii Shopifyssa. Nimesi, osoitteesi ja maksusi käsitellään siellä kaupan oman tietosuojaselosteen mukaan; seloste löytyy kassalta. Kysymykset: orders@tobo.fi." } },
+      { "h": { "en": "The server", "fi": "Palvelin" }, "p": { "en": "The site is hosted by Vercel, which keeps short-lived technical logs of requests, as every web server does.", "fi": "Sivustoa ylläpitää Vercel, joka pitää pyynnöistä lyhytaikaista teknistä lokia, kuten kaikki verkkopalvelimet." } }
+    ]
+  }
+}

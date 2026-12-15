@@ -1,0 +1,20 @@
+{
+  "groups": [
+    { "id": "live", "title": { "en": "Book her", "fi": "Tilaa keikalle" }, "people": [
+      { "topic": "live", "what": { "en": "Concerts", "fi": "Keikat" }, "where": { "en": "Finland and abroad", "fi": "Suomi ja ulkomaat" }, "name": "Mikko Varjamo", "company": "Warner Music Live", "email": "mikko.varjamo@warnermusic.com" },
+      { "topic": "private", "what": { "en": "Company and private events", "fi": "Yritys- ja yksityistilaisuudet" }, "where": { "en": "Finland", "fi": "Suomi" }, "name": "Annu Winter", "company": "Superstar Agency", "email": "annu.winter@superstar.fi" },
+      { "topic": "production", "what": { "en": "Production, rider, stage", "fi": "Tuotanto, raideri, lava" }, "where": { "en": "All shows", "fi": "Kaikki keikat" }, "name": "Santeri Koppelo", "company": "Warner Music Live", "email": "santeri.koppelo@warnermusic.com" },
+      { "topic": "tour", "what": { "en": "ICH KOMME EUROPE, promoter", "fi": "ICH KOMME EUROPE, järjestäjä" }, "where": { "en": "European tour, March 2027", "fi": "Euroopan-kiertue, maaliskuu 2027" }, "name": "Contra Promotion", "company": "Germany", "url": "https://www.contrapromotion.com/" }
+    ] },
+    { "id": "press", "title": { "en": "Write about her", "fi": "Kirjoita hänestä" }, "people": [
+      { "topic": "interview", "what": { "en": "Interviews and accreditation", "fi": "Haastattelut ja akkreditoinnit" }, "where": { "en": "Concerts", "fi": "Keikat" }, "name": "Essi Varila", "company": "Warner Music Live", "email": "essi.varila@warnermusic.com" },
+      { "topic": "press", "what": { "en": "Releases and press", "fi": "Julkaisut ja media" }, "where": { "en": "Record label", "fi": "Levy-yhtiö" }, "name": "Noora Kärki", "company": "Warner Music Finland", "email": "noora.karki@warnermusic.com" }
+    ] },
+    { "id": "boss", "title": { "en": "Everything else", "fi": "Kaikki muu" }, "people": [
+      { "topic": "management", "what": { "en": "Management", "fi": "Management" }, "where": { "en": "Worldwide", "fi": "Koko maailma" }, "name": "Tina Jukarainen", "company": "Manage Me", "email": "tina@manageme.fi", "phone": "+358 44 072 3283" },
+      { "topic": "brand", "what": { "en": "Brand partnerships", "fi": "Brändiyhteistyöt" }, "where": { "en": "Finland", "fi": "Suomi" }, "name": "Warner Music Finland", "company": "", "email": "brandpartnerships.finland@warnermusic.com" },
+      { "topic": "order", "what": { "en": "Orders and returns", "fi": "Tilaukset ja palautukset" }, "where": { "en": "Sinners Club shop", "fi": "Sinners Club -kauppa" }, "name": "TOBO Oy", "company": "Roope Poikonen", "email": "orders@tobo.fi", "phone": "+358 50 356 6683" }
+    ] }
+  ],
+  "source": "manageme.fi, warnermusiclive.fi, superstar.fi, sinnersclub.fi, 2026-12-15"
+}

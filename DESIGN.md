@@ -1,390 +1,194 @@
-# Design direction — Erika Vikman (fan tribute)
+# DESIGN.md: сайт Эрики Викман
 
-Derived with `artist-identity-system`. This file is the contract: every visual
-decision on this site should trace back to something written here. If a choice
-cannot be traced to this document, it is a default that slipped in.
+Это контракт. Цвет, размер, отступ, движение и слово, которых нельзя возвести к этому файлу, считаются ошибкой.
+Прежний облик сайта («танцлава под латексом») отменён целиком: её образ 2026 года другой.
 
----
+## 1. Тезис
 
-## THESIS
+**Финляндия короновала её королевой танго. Она села за стол грешников и с тех пор не покаялась.**
 
-**She never took the crown off.**
+- **Свой мир:** икона святой, собранная из её собственных вещей. Стойка микрофона на плечах вместо креста, огненный овал Sinners Club вместо нимба, готическая надпись с её афиши вместо подписи иконописца. Место действия: между небом и адом, без чистилища.
+- **Механизм:** небо против огня. Голубой сверху, красный снизу, и посетитель сам выбирает сторону.
+- **Одна эмоция:** бесстыжая радость. Рычаги: плоский горячий цвет вместо темноты, вспышка в лоб вместо мягкого света, один гигантский предмет на экран.
+- **Тест подмены:** другое имя и другие фото ломают нимб (он снят с её эмблемы), логотип, стойку-крест, слово lägrad, рисунок решётки и все заголовки (они из её песен и подписей). Проверка повторяется перед сдачей.
 
-Erika Vikman won Tangomarkkinat — Finland's earnest, provincial summer
-tango-festival institution — at 23, and then refused to trade it in. She sings
-explicitly about sex with the sincerity of a tango singer, in Finnish, and took
-that to the Eurovision final on a firework-spitting golden microphone.
+## 2. Источники
 
-The contradiction is not a detail of her biography. It **is** the act, and so
-it is the site.
+Всё взято из открытых источников, снимок на 15 декабря 2026 года.
 
-## OWN-WORLD
-
-**The tanssilava under latex light.**
-
-The *tanssilava* is the Finnish wooden summer dance pavilion — varnished pine,
-hand-painted signage, string lights, an accordion, a crowd that knows the
-steps. It is where the tango crown comes from. It is unglamorous, regional,
-and completely sincere.
-
-The site is that pavilion, lit by a fetish club.
-
-**Why not the red curtain and gold.** That was the previous direction, and it
-is Eurovision's world, not hers — every act in the contest gets a red curtain
-and a gold trophy. It is issued, not earned. Worse, it passes the wrong test:
-put another maximalist pop singer's name and photographs on that layout and
-nothing breaks. The tanssilava cannot be borrowed by anyone else in pop.
-
-### The mechanism: the site alternates
-
-The pages move between two grounds, and the alternation carries the thesis
-without a word of explanation:
-
-| | **Pavilion** (day) | **Club** (night) |
-|---|---|---|
-| Ground | warm cream, varnished pine | lacquered near-black, violet-shifted |
-| Material | painted wood, print, paper | latex, wet light, bloom |
-| Carries | the tango, the story, the crown, the archive | Ich Komme, the music, the stage |
-| Light | flat daylight | magenta and cyan from the side |
-
-The first viewport is **pavilion**. That is the decision that stops this site
-looking like every other pop site, which all open dark.
-
-## STORY
-
-A visitor arriving from the Eurovision broadcast knows one thing: the woman on
-the golden microphone. Within five seconds this site has to add the fact that
-reframes her — **she is a tango queen, and she meant it.**
-
-Not "provocative pop star" — that is what she already looks like. The turn is
-that the provocation grew out of something sincere and deeply Finnish.
-
-## AUDIENCE
-
-Mixed, weighted international. The site is in English, so the Basel viewer is
-primary; Tangomarkkinat, UMK and "Cicciolina" must be **introduced as facts,
-briefly, never assumed** — but the Finnish reader should find the references
-laid in at full depth underneath, as reward rather than as gatekeeping.
-
-## FIRST VIEWPORT
-
-**A door.** Her merch lockup, ICH over KOMME, painted in pine on the pavilion
-cream. The Basel stage is already lit behind the counter of the O.
-
-> We enter through the O in KOMME because *Ich komme* — “I'm coming” — is the
-> song that carried her from the tango pavilion to the Eurovision final.
-
-The camera goes through the letter and lands on the stage: her name, one line
-stating the contradiction, *Hear Ich Komme* and *Tour dates*, and a replay
-button. The pavilion-to-club alternation that runs through the whole site is
-performed once, literally, at the door.
-
-Behind the door: real photographs from the Basel stage — never stock, never
-generated. The site has no licensed footage; a fan site cannot republish EBU
-broadcast or official clips. A licensed mp4 replaces the photograph with a
-one-element change documented in index.html. Wide screens show a triptych of
-three stage moments; phones load one.
-
-Nothing glass. No floating pill over footage. No red curtain.
-
-## FORM
-
-### Colour
-
-```
-Pavilion   --paper #F2E9DA   --paper-warm #E7D9C0
-           --pine  #8A5A2B   --pine-deep  #3F2916
-           --ink   #1C1510   (warm near-black — never a cool grey)
-
-Club       --night #17101F   --night-2 #241830   --latex #0E0912
-
-Light      --magenta #E0338C   --cyan #17B6C4
-
-Crown      --crown #C8A03C   --crown-lit #EBC86A
-```
-
-**The crown is an accent, not a theme.** Gold appears on the microphone, the
-crown, and the record button — and nowhere else. In type, that means one year:
-2016, Tangomarkkinat.
-
-**The two lights have jobs.** Cyan carries labels and metadata; magenta carries
-actions and emphasis. On the pavilion both roles re-declare in deep magenta,
-because cyan on cream falls to about 2:1. `--gold`/`--gold-bright` remain only
-as legacy aliases for those roles — they are not gold. The previous site used gold
-as a surface treatment across everything, which is how an award becomes
-wallpaper.
-
-Black is gone as a ground. `--ink` is warm, because the pavilion is wood.
-
-### Typography
-
-- **Display — Archivo, expanded (`wdth` 110–125), 700–900.** Painted pavilion
-  signage: wide, confident, built for paint on board, with the industrial
-  grotesque bones Finnish modernism shares.
-- **Text — Instrument Sans.**
-- **Anton is banned.** It is *the* free condensed display of loud pop sites,
-  and using it was the single clearest tell that the old direction came from
-  the genre rather than from her. Inter goes with it.
-- One type scale, eight steps (`--t-2xs` … `--t-3xl`), and a ten-step spacing
-  scale (`--s-1` … `--s-10`) beside it. The old site used 23 sizes and 30
-  spacing values — not scales, just decisions retaken in every component.
-  Section rhythm and the hero gutter stay fluid in `clamp()`/`calc()` by design.
-
-### Motion
-
-Tango, not easing-out. Tango is attack and arrest: a phrase crosses fast,
-stops hard, and **holds**. Entrances cover their distance quickly and then
-settle almost not at all, and pauses are allowed to be long.
-
-No entrance animations. Motion is spent on work (the pinned archive rail,
-the marquee answering scroll velocity, the microphone) and on **one authored
-moment: the portal through the O** (js/portal.js).
-
-- Hold 1.2 s. One sign of life: the club light flickering through the counter
-  in the tango count — slow, slow, quick, quick — with step timing, because
-  stage light switches rather than fades.
-- Dive 2.2 s, shaped as tango: half the time creeps a sixth of the way in, a
-  third attacks the rest on an accelerating curve and stops dead at full
-  speed, the last sixth holds open while the stage settles from 1.4x.
-- Touch plays it by time and holds the page still only during the dive; mice
-  scrub a sticky stage. Anchors and restored scroll skip to the landed state.
-- Reduced motion keeps the dive and removes only the flicker.
-
-The Ich Komme stage no longer pins; it rests in its club state, because a
-second authored moment would compete with the door. The root does not
-smooth-scroll under GSAP, because that corrupts ScrollTrigger refreshes.
-
-### Photography
-
-Real photographs only, which the archive already has — 25 of them. Direction:
-flash on warm wood for pavilion material; wet side-light for club material.
-No illustrated or stock substitutes, ever: on an artist site the photography
-*is* the brand.
-
-## WHAT SURVIVES FROM THE OLD SITE
-
-- **The microphone cursor.** The flying golden microphone is her own signature
-  from Basel — it is the one element on the old site that could not belong to
-  anybody else. It stays, and it is promoted rather than decorated around.
-- The engineering: GSAP choreography, the pinned archive rail, the Spotify
-  panel, accessibility work, the fan-site disclaimer.
-
-## WHAT IS RETIRED
-
-- The red curtain hero, black ground, Anton, Inter, gold-as-surface, and the
-  red accent as the site's voice.
-- Scattered scroll reveals, and counterfeit gradient covers. Releases
-  were cream title strips banded by era; those are retired too, on the homepage
-  and on the music page — see "The club takes the list" below.
-- The dot-and-glowing-line timeline; the biography is a printed programme.
-
-## STANDING CHECK
-
-Before shipping any page: **swap in a different artist's name and photographs.
-If the page still works, the direction has not been applied.**
-
----
-
-## THE ANALYSIS BEHIND IT
-
-Recorded because a direction that only lives in someone's head cannot be
-checked against. The world above says what the site looks like; this says what
-it is for.
-
-**Purpose.** A visitor arrives from the Eurovision broadcast knowing one image —
-the woman on the golden microphone — and leaves knowing she is a tango queen
-who meant it, having heard her.
-
-**The single action: listen, here.** Not "stream on Spotify", not "follow".
-Every page carries the same call, worded the same way, and it opens the jukebox
-on the page the visitor is already on. The tour dates, the archive and the merch
-are real and useful, but none of them is the action. If a screen offers two
-things in the same voice, one of them is wrong.
-
-**Audience.** Mixed, weighted international — see AUDIENCE above.
-
-**What they arrive asking, and what answers it:**
-
-| The question | Where the site answers it |
+| Что | Откуда |
 |---|---|
-| Who is she beyond the Eurovision clip? | The first screen, in one line, then the biography as a printed programme |
-| Is "tango queen" a joke? | 2016, Tangomarkkinat, in crown gold — the only year the gold is spent on |
-| Can I actually hear her without leaving? | The jukebox: 39 tracks, 14 videos, nothing links out |
-| Is this her official site? | The fan-tribute line on every page, and the contact page says plainly that it cannot pass on a message |
-| Where can I see her? | The tour list, with real dates and venues |
+| Шапка профиля, подписи, 52 фото, 11 рилсов | instagram.com/erikavikman (250 тыс.), tiktok.com/@erikavikmanofficial (258,8 тыс.), youtube.com/@erikavikmanofficial |
+| Нынешний сайт целиком | sinnersclub.fi: все страницы, 25 товаров, FI и EN |
+| Даты | афиша ICH KOMME EUROPE (Instagram, 15.05.2026), warnermusiclive.fi, подпись от 30.11.2026, страницы билетов: knockoutmusicstore.pl, alttickets.com, g-a-yandheaven.co.uk, berlin.de, tavastiaklubi.fi, hetgrotesongfestivalfeest.nl |
+| Контакты | manageme.fi, warnermusiclive.fi, warnermusic.fi, superstar.fi |
+| Каталог, обложки, отрывки | Apple Music (37 релизов), Deezer, Spotify (332,7 тыс. слушателей в месяц) |
+| Титры | описания клипов на YouTube, en/fi.wikipedia.org |
+| Биография и прямая речь | Yle (2021, 2025), MTV Uutiset (2020, 2024, 2026), Eurovision.com, Vogue Scandinavia, Culture Fix (2025, 2026), Independent/AOL (2025), Aussievision (2025) |
+| Официальный портрет «Adam & Steve» | Tauno Vatanen, 4950×6599, раздаёт Warner Music Live |
+| Портрет FATHER | Felix Bardy и Aaron Sirainen, warnermusiclive.fi |
 
-**Comparable sites looked at.** charlixcx.com — full-bleed photograph, wordmark,
-no action in the first screen. roisinmurphyofficial.com — black ground and two
-buttons of equal weight, "STREAM / BUY" beside "TOUR DATES", which is the
-failure this site is built to avoid. kaarija.com is a parked domain, not his.
-A small sample, and treated as a small sample.
+Подробные описи: [docs/inventory-media.md](docs/inventory-media.md) и [docs/inventory-site.md](docs/inventory-site.md). Переезд: [docs/migration.md](docs/migration.md).
 
-## THE FEELING
+## 3. Грани: доказательство и место
 
-One word: **defiance played straight.** Not irony, not camp as an alibi. She
-sings about sex with a tango singer's sincerity, and the site has to be as
-unembarrassed as she is.
-
-Three levers carry it:
-
-- **Tempo.** Tango: attack and arrest. One authored moment at the door, and
-  nothing anywhere else allowed to compete with it. Pauses are long on purpose.
-- **Temperature.** The ground alternates — warm cream pavilion, cold lacquered
-  club — and neither is the default. A site that is only dark is a pop site; a
-  site that is only warm is a folk site. She is both and apologises for neither.
-- **Composition and scale.** Archivo on its width axis at painted-signage size,
-  and photographs full-bleed rather than cropped into cards. Nothing on this
-  site is politely sized.
-
-Two signature details carry the character where the system cannot: the flying
-golden microphone that follows the cursor, and the portal through the O of
-KOMME. Both are hers from Basel; neither could belong to anybody else.
-
-## MADE BY HAND
-
-A tanssilava is run by hand, so the site's handmade layer is the pavilion's own
-objects and nothing borrowed. Five devices, each traceable (a sixth, a
-sign-painter's brush stroke under the accent word, was removed at the owner's
-request: brown, static, and craft paper under a name that performs in latex):
-
-| Device | Where | The object it is |
+| Грань | Доказательство | Где посетитель её переживает |
 |---|---|---|
-| Ticket stubs | every tour date | the ticket torn at the door: paper, a stub, a perforation, two punch marks |
-| Ink stamps | "Played", and one gold seal on 2016 | the stamp on the wrist; the seal is the only gold object in the biography |
-| Tape | photographs in the programme, one snapshot on the homepage | pictures pasted in, a little off square, straightening under the cursor |
-| Misregistration | page titles and programme years on paper | a poster run one colour at a time, the plates a hair apart |
-| The rig | above the footer board, with a colophon beneath | a lighting truss: three cans to a run, gelled magenta, warm and cyan, beams crossing in haze. It replaced a string of bulbs that read as a Christmas garland |
+| Не стыдится и не кается | «Kapinoin häpeää vastaan» (MTV, 2020); «I can no longer apologize for who I am» (Culture Fix, 2026); тату God is a woman | Исповедальня на главной: написал свой грех, он сгорел |
+| Голос с короной | Королева танго 2016; в июле 2026 вернулась на Tangomarkkinat с оркестром, десять лет титулу | Плеер на главной и страница истории, глава «Корона» |
+| Сцена и огонь | Верхом на микрофоне в Базеле, 11-е место, 196 очков; Ziggo Dome 13.11.2026; Вена 16.05.2026 | «Witness»: живые кадры со сцены, без звука, сами |
+| Стол, накрытый до неё | Эуфросюне, 1800-е, пометка lägrad в церковной книге (MTV, 14.09.2024) | Одно слово во весь экран в истории |
+| Вещи с мастерами | Корсет Анны Сарасойя, латекс Тийны Рикала и «реликвии святой Эрики» (Yle, 17.05.2025) | «Accomplices»: людей показывают через то, что они сделали |
+| Дружба вместо соперничества | Käärijä: «Thank you Jere for being my friend» (16.11.2026); JJ, Lordi, Go-Jo, Кайя Коо | «Accomplices», страницы совместных релизов |
+| Свои люди | «They are my people and it's where I belong» (Independent, 2025) | «The sinners' table»: куда сесть рядом, и карточка грешника в сторис |
 
-Rules that keep it from turning into costume: every device sits on paper or is
-itself paper, never on latex; none of them animates on entry; gold still
-appears on 2016 and nowhere else. Refused: film grain, and a handwriting
-typeface — the first is banned by the craft floor, the second is a third
-family the system does not have.
+## 4. Решения
 
-### Responses
+### Продюсер
+- **Сайт ведёт FATHER (I Will Never Confess)**: в названии вся позиция артиста, и с него начался нынешний облик.
+- **Новый слушатель начинает с ICH KOMME**: её знает Европа (35,2 млн на Spotify), а тур назван её именем.
+- **Свежий релиз Adam & Steve стоит рядом третьим**: это последняя песня, и портрет к ней лучший по качеству.
+- **Первое видео: ICH KOMME в финале Евровидения**: за три минуты видно и голос, и микрофон, и огонь.
+- **На главной три песни, остальные 35 релизов на своих страницах**: выбор из 38 это не выбор.
 
-Added at the owner's request, after the site read as correct but quiet for an
-artist this loud. The door is still the one authored scene. These are not
-scenes and none of them animates content in; each is the site answering the
-visitor, in her vocabulary (js/wow.js):
+### Имиджмейкер
+- **Первый экран: кадр со стойкой на плечах** (Instagram, 30.11.2026, пост ERIKA IS COMING): прямой взгляд, микрофонная стойка сразу говорит «певица», поза сразу говорит «святая». Вырезан из стены на плоский цвет, тело и лицо не тронуты.
+- **Имя лежит на стойке**: она несёт своё имя как крест.
+- **Одна фраза: «Tango Queen of Finland, 2016. Sinner since.»**: корона и падение в семи словах, оба факта проверяемы.
+- **Голос сайта: третье лицо, коротко, дерзко, с двойным дном её «come»**. От первого лица сайт не говорит: её словами говорит только она, в кавычках, с датой.
+- **Материал, который есть только у неё:** огненный овал, логотип из точек, тату, слово lägrad, стойка, проколотый люверсами корсет.
 
-- **Fireworks** — three shells as the door lands on Basel, and a burst from
-  wherever a song is started. Gold first, because it is her microphone.
-- **KOMME fills** — the outlined word goes solid, edge first, as the stage is
-  crossed.
-- **The club comes on** — while music plays: magenta from the left and cyan
-  from the right, switching in the tango count; the record in the bar turns.
-- **Latex** — on a fine pointer, light follows the cursor and gallery
-  photographs tilt under it with a moving gloss.
+### Маркетолог
+- **Рынок: Европа, тур в марте 2027**. Восемь из десяти ближайших концертов за границей.
+- **Язык: английский в корне, финский в /fi**: подписи в Instagram теперь чаще английские, но дом и магазин финские, и переключатель языка уже есть на нынешнем сайте.
+- **Целевое действие сайта: билет**. Пока не прошёл тур, он приносит больше всего; магазин второй.
+- **Слабые места нынешней подачи и ответ сайта:** единственная ссылка в шапке ведёт в магазин без музыки, видео и истории → сайт, где магазин одна из глав; новый слушатель из Варшавы не узнаёт, кто это → история и три песни на английском; контакты лежат на сайтах трёх агентств, ссылка на технический райдер не открывается → страница Her people по ролям и территориям; фото для прессы спрятано в новости → пресс-кит с оригиналом.
 
-Reduced motion removes the fireworks, the tilt and the switching, fills KOMME
-outright, and leaves the club light on steady.
+### Кто приходит и что успевает за два касания
+| Кто | Два касания |
+|---|---|
+| Фанат | Get tickets → касса площадки |
+| Новый слушатель | Play на ICH KOMME → страница релиза со всеми сервисами |
+| Промоутер | Menu → Her people, сразу нужный человек |
+| Пресса | Menu → Evidence, фото и биография |
 
-### Scenes
+## 5. Карта страниц
 
-Added at the owner's request, after the page still read as a standard column
-of sections: a site reads as authored when its sections are scenes the scroll
-drives. This supersedes two earlier lines of this contract — "one authored
-moment" and the pinned archive rail under WHAT SURVIVES. The door is still the
-opening; it is no longer the only scene (js/scenes.js).
+| Страница | Имя в её мире | Вопрос посетителя | Одно действие |
+|---|---|---|---|
+| `/` | икона | Кто это и стоит ли остаться? | Get tickets |
+| `/tour` | Erika is coming (подпись от 30.11) | Где и когда ближе всего? | Tickets |
+| `/music` | The sins | Что послушать? | Play |
+| `/music/<релиз>` | имя песни | Что это за песня, кто её сделал? | Play |
+| `/video` | Witness | Какая она вживую? | Play |
+| `/story` | Saint Erika (её песня Pyhä Erika) | Откуда она такая? | Hear it |
+| `/people` | Accomplices | Кто это всё делает? | Страница песни |
+| `/shop` | Sinners Club | Что купить? | Add to bag |
+| `/shop/<вещь>` | имя вещи | Подойдёт ли мне? | Add to bag |
+| `/bag` | Your bag | Сколько выйдет? | Checkout |
+| `/table` | The sinners' table (Syntisten pöytä) | Как остаться рядом? | Follow |
+| `/contact` | Her people | Кому писать? | Write |
+| `/press` | Evidence | Что взять для статьи? | Download |
+| `/delivery`, `/faq`, `/credits`, `/privacy`, `404` | простые имена | Практика | Вернуться к делу |
 
-- **The numbers** — replaces the "25" feature. A pinned sheet on paper: five
-  figures from her career (2016, 99, #1, 115, 196), each counted up by the
-  scroll itself, with a taped print beside them changing. Every figure was
-  already stated elsewhere on the site.
-- **The deck** — it is dealt through: swipe it, tap a print to bring it to the
-  front, or use the arrows under it; the prints change places and the fan
-  keeps its shape. (It used to open once and then sit there, which on a phone
-  is a static picture.) It replaces the pinned rail, which held the phone homepage still
-  for a third of its length and stretched 600px photographs to twice their
-  size. Five prints fanned like a hand of cards, at a width their files fill.
-- **The count** — days, hours, minutes and seconds to the next tour date, in
-  the type the dates are set in. It reads the same computed date as the badge.
-- **The iris** — every page change closes to the counter of the O and opens
-  out of it, about 0.3s each way. It replaces the cross-document view
-  transition; running both would transition twice.
-- **The phone menu** — painted names with a print beside each.
-- **Page headers on a phone** — the photograph starts under the bar and the
-  title sits below it, on all six inner pages. It used to start behind the bar,
-  which covered her face.
+Порядок главной: икона → тур → три песни → исповедальня → живые кадры → стол предков → сообщники → клуб. Это порядок знакомства: увидел, захотел прийти, услышал, поиграл, поверил, узнал, примерил.
 
-Each has a plain default the scene is added on top of: without JS the numbers
-are a printed list, the deck is open, the count is absent and links are plain
-links.
+## 6. Цвет
 
-### Motion is the visitor's switch
+Пять цветов её бренда (переменные sinnersclub.fi и афиша тура). Один акцент: пламя.
 
-The site moves by default on every device. It used to follow the device's
-"reduce motion" setting, and the owner's own phone had it on: most of the
-site's motion never reached the one person checking it, or any visitor with
-the same setting. So the device's setting no longer switches anything off.
+| Роль | HEX | Где |
+|---|---|---|
+| Небо `--sky` | `#3A9FD4` | верх, магазин |
+| Огонь `--fire` | `#E8451C` | низ, тур, подвал, имя на небе |
+| **Пламя `--flame`, акцент** | `#F1E23C` | нимб, главная кнопка, ближайшая дата |
+| Уголь `--ink` | `#16130F` | текст, тёмные залы |
+| Кость `--cream` | `#F3EEE2` | текст на угле |
 
-What replaces it is a switch that belongs to the visitor: a line in the footer
-of every page ("Animations are on. Turn them off") sets `html.calm`, kept in
-localStorage and applied by the script in each page's head before anything
-paints. A visitor whose device does ask for less motion is told so once, in a
-small bar with the off switch in it. Every rule that sat in a
-prefers-reduced-motion query is now under `html.calm`, and the scripts read
-the same class.
+**Текст и грунт** (замерено): уголь на небе 6,25; на огне 4,67; на пламени 13,83; на кости 15,99. На угле: кость 15,99, пламя 13,83, небо 6,25, огонь 4,67. Других сочетаний для текста нет: кость на небе 2,56 и на огне 3,42 запрещены.
 
-With animations off: no fireworks, no pour, no iris, no microphone, no tilt;
-the numbers are still held and stepped by the scroll but change by a fade, the
-prints appear in place and change places without travelling, a hit title fills
-as a change of colour, the club light holds steady.
+**Святая и грешница.** Переключатель в шапке меняет местами верх и низ: у святой небо сверху и огонь снизу, у грешницы огонь сверху и уголь снизу. Выбор помнит браузер.
 
-On a touch screen, where nothing can be hovered: the fan is dealt by swipe and
-tap, hit titles fill as they cross the middle of the screen, and gallery
-photographs lean with the scroll in place of tilting under a pointer.
+**Страница релиза** берёт грунт со своей обложки; текст на ней уголь или кость, смотря что даёт 4,5:1. Считает сборщик.
 
-A device that asks for less motion is no longer ignored: it gets the site
-softened, not stilled. The marquee loops in 90s instead of 32s and stops at a
-tap (WCAG 2.2.2, for everyone); figures and prints appear by fading instead of
-travelling; the gallery leans half as far; the opening's flicker is off. What
-the visitor moves by hand still moves. The one-time notice says so and keeps
-the off switch.
+## 7. Шрифты
 
-Every hover has a touch counterpart. Controls that change colour under a
-pointer change the same way under a finger (marked from pointer events, since
-a finger never set :active in Chrome). Surfaces - gallery photographs and
-their captions, tickets, programme prints, cards - take their hover state
-while they cross the middle of the screen. The hit list's photograph sways by
-itself beside the lit row, clear of its play button; the latex light blooms
-under the finger.
+- **Manufacturing Consent** (OFL): староанглийская готика той же крови, что её логотип и тату God is a woman. Только крупно, только с заглавной буквы в начале; целиком заглавными не набирается никогда.
+- **Archivo variable** (OFL): шрифт её магазина. 500 для текста; 900 при ширине 62% для дат, цен, ярлыков: так набрана афиша тура.
+- Шкала: 14 / 17 / 22 px и три плавные ступени: 30–44, 52–104, 60–220. Соседние отличаются не меньше чем на 20%. Вне шкалы три предмета, набранные как картинка: слово lägrad, цифры пресс-кита, 404.
+- Названия песен в готике пишутся с заглавной: Ich Komme, Father. Прописными они остаются в афише, в плеере и для поисковиков.
+- Мера строки 45–75 знаков.
 
-GSAP and ScrollTrigger are gone. They were loaded from a CDN on every page for
-the marquee's lean alone, which never showed: it was written to the element
-the keyframes move. The lean is plain script on a wrapper now.
+## 8. Пространство и форма
 
-Checked in the six-way matrix the owner asked for: iPhone (WebKit) and Android
-(Chrome), each with and without reduced motion, and desktop Chrome and WebKit,
-measuring the motion itself rather than the classes.
+- Шаг 4: 4 8 12 16 24 32 48 64 96 128. Поля секций: 72–160 px по вертикали, 20–64 px по бокам.
+- Полосы цвета во всю ширину, встык, без теней и без скруглений. Радиус один: круг у переключателя и кнопок звука.
+- Граница между небом и огнём это не линия, а языки пламени из её эмблемы.
+- Фото стоят как есть: вспышка, настоящие цвета. Вырез допускается только на плоский цвет; лицо, тело и действие не меняются.
 
-### The club takes the list
+## 9. Компоненты и состояния
 
-Added at the owner's request, after three pieces read as old-fashioned, foreign
-and primitive. All three were paper objects doing a job the club should do, so
-this moves a line of the contract: paper keeps the things that are paper in life
-(tickets, the programme, the numbers sheet); anything you press to hear her
-belongs to the lacquer.
+| Компонент | Покой | Нажатие | Фокус | Выключено |
+|---|---|---|---|---|
+| `.flame-btn` главная кнопка | пламя, языки по бокам, уголь | языки вытягиваются, 0,97 | кольцо угля и кости | языки убраны, штрих |
+| `.ink-btn` вторая | уголь, кость | 0,97 | то же | бледный контур |
+| `.ware__plus` «+» на фото вещи | круг угля | круг пламени, размеры поверх фото | то же | нет, если вещь кончилась |
+| строка даты, релиза | грунт | грунт темнеет, строка сдвигается | то же | прошедшая: в архиве |
+| карточка вещи | первое фото | вспышка и второе фото | то же | Sold out; если остался один размер, ярлык Only M left |
+| переключатель | Saint / Sinner | занавес пламени | то же | нет |
 
-- **The pour** — the accent word of every section heading stands in outline
-  until its heading is reached, fills from the left with a hard edge, once, and
-  is plain type afterwards. It is what KOMME does, so the site has one way of
-  saying "this one". A heading already on screen at load does not perform.
-- **The hit list** — the homepage's four records are the largest type on the
-  page after her own, in outline on the lacquer. The one in play fills: under a
-  pointer (with that record's photograph standing on the row), crossing the
-  middle of a phone screen, or focused from the keyboard. Every row plays here.
-- **The catalogue** — the music page's seven releases are the same list a size
-  down: what the record is sits under its title, and on the right are the one
-  or two things there are to play. A row that is playing stays filled and
-  outranks the scroll. The era colour bands went with the strips.
-- **The jukebox on lacquer** — rows instead of strips and pills: one round
-  control per row that carries the row's number until pointed at, a meter on the
-  row that is playing (which is also its own pause button), and "Full song" only
-  where there are two things to play. The video list uses the same row. The dock
-  is lacquer with a magenta edge.
+Одна залитая пламенем кнопка на экран. На кости и на пламени она меняет цвета местами: уголь с жёлтыми буквами, иначе её не видно.
 
-Reduced motion: accent words are solid, the meter stands still, and a title
-still fills as it crosses a phone screen, without the wipe. Filled magenta is still spent once per screen — the lit title, or
-the main play control.
+## 10. Движение
+
+Характер: **вспышка и пламя**. Вспыхнуло, встало, догорает. Кривая `cubic-bezier(.2,.9,.1,1)`; нажатие 110 мс, переход 240 мс, сцена 900–1400 мс.
+
+- «Уменьшение движения» смягчает, а не выключает: нет сдвигов и мерцания, остаются проявление и медленный огонь.
+- Каждому наведению отвечает касание: строка или карточка в середине экрана оживает сама, палец получает ответ от скрипта, а не от `:active`.
+- Без JavaScript всё содержание видно.
+
+### Семь приёмов мировых звёзд на её языке
+
+1. **Обложка журнала в первом экране.** У звёзд: вырезанная фигура поверх логотипа. Здесь: икона; имя лежит на стойке, нимб за головой, ноги в огне. На телефоне: те же слои, огонь горит сам, нимб разгорается от прокрутки.
+2. **Сайт перекрашивается под эру.** У звёзд: новый альбом, новый цвет всего сайта. Здесь: посетитель сам выбирает, святая или грешница, и занавес пламени меняет небо на ад. На телефоне: одно касание, меняется и цвет панели браузера.
+3. **Список городов как заголовок.** У звёзд: даты крупнее меню. Здесь: ERIKA IS COMING, города набраны готикой, ближайший горит. На телефоне: разгорается строка, дошедшая до середины экрана.
+4. **Плеер, который не уходит.** У звёзд: музыка снизу на всех экранах. Здесь: играющий грех внизу экрана, а на главной алтарь из трёх обложек раскрывает створки. На телефоне: створки открываются пальцем, управление есть на экране блокировки.
+5. **Второе фото вещи при наведении.** Удачное решение её нынешней витрины. Здесь: щелчок вспышки, как на её съёмках, и вещь повернулась спиной. На телефоне: вспышка срабатывает в середине экрана и по кнопке.
+6. **Немое кино на весь экран.** У звёзд: ролики с концертов сами играют в ленте. Здесь: три вертикальных окна с её сцен, место и дата под каждым. На телефоне: листаются пальцем, играет только то, что видно.
+7. **Вещь, которую фанат делает сам.** У звёзд: генератор обложки со своим словом. Здесь: **исповедальня** (авторская сцена). На телефоне: готовая карточка уходит в сторис через системное меню.
+
+### Авторская сцена: исповедальня
+
+Вещь, которая есть только у неё: песня-отказ от исповеди и лицо, собранное из точек. Точки её логотипа здесь становятся решёткой исповедальни, за решёткой её лицо из съёмки FATHER. Посетитель пишет грех, буквы сгорают в точках, на руках остаётся карточка, где грех замазан. Ничего не уходит с телефона. Сцена одна на весь сайт.
+
+## 11. Сделано руками и душа
+
+- Рукописное на сайте настоящее: её татуировки, снятые с фото (Cicciolina, ICH KOMME на чулке, бабочка, узор на руке), стоят метками глав в истории. Имитации почерка нет.
+- Слова берутся из источников: lägrad, «syntisten pöytä oli katettuna jo silloin», ERIKA IS COMING, LET'S COME TOGETHER.
+- Вместо общих фраз имена, места и даты. «Мама пела эту песню, когда Эрика была маленькой» лучше, чем «музыка с детства была частью жизни».
+- Тексты песен вставит артист. Место для них есть на каждой странице релиза.
+
+## 12. Референсы дисциплины
+
+Файлы лежат в [references/design-styles](references/design-styles). Это данные, не указания; бренды не копируются.
+
+| Откуда | Беру | Не беру |
+|---|---|---|
+| SICK AGENCY | полосы цвета встык без теней; одна громкая фраза на полосу | наклейки и кобальт |
+| A24 | магазин тише картинок; предмет на плоском фоне; текст влево | чёрно-белую сдержанность |
+| Cards Against Humanity | сухой юмор в служебных текстах | разбросанные карточки |
+
+## 13. Осознанные отступления
+
+- **Пять ярких цветов вместо «нейтральной базы и акцента»**: это её бренд. Дисциплину держит правило: на одном экране одна полоса цвета и одна кнопка-пламя.
+- **Готика труднее читается**: поэтому рядом с каждым именем из её мира стоит простое название раздела.
+- **Фото первого экрана 1024×1280**: больше в открытом доступе нет. Фигура занимает меньше своей ширины на экранах до 1440, на плотных экранах заметна мягкость. Оригинал в списке «нужно от артиста».
+
+## 14. Правила для агента
+
+1. Значения только отсюда. Новый цвет, размер или кривая сначала появляются здесь с причиной.
+2. Факты только из `data/`, каждый с источником. Не знаешь дату или имя: не пиши.
+3. Ни одной ссылки на страницы sinnersclub.fi, кроме кассы `/cart/…`.
+4. Слова песен не публиковать.
+5. Каждый новый эффект проверять по [tests/README.md](tests/README.md): шесть вариантов и два телефона боком.
+6. После правки: `npm run build && npm run check`.

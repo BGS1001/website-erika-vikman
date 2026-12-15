@@ -1,0 +1,100 @@
+{
+ "bio": {
+  "short": {
+   "en": "Erika Vikman is a Finnish pop star from Tampere. Tango Queen of Finland in 2016, she traded the gown for latex, took ICH KOMME to the Eurovision final in 2025 and rode it out on a golden microphone. Her first European tour runs through March 2027.",
+   "fi": "Erika Vikman on tamperelainen poptähti. Vuoden 2016 tangokuningatar vaihtoi iltapuvun lateksiin, vei ICH KOMMEn euroviisufinaaliin 2025 ja lauloi sen kultaisen mikrofonin päältä. Ensimmäinen Euroopan-kiertue on maaliskuussa 2027."
+  },
+  "long": {
+   "en": "Erika Vikman was born in Tampere in 1993 to a mother who sang tango. She won the girls’ Tangojuniori at fifteen, came second at Tangomarkkinat in 2015 and was crowned Tango Queen of Finland the year after. In 2020 Cicciolina won the public vote at UMK, and Syntisten pöytä, The Sinners’ Table, became the most played song on Finnish radio. Her self-titled debut album entered the chart at number one in 2021, and Ruoska, a duet with Käärijä, was a number one single in 2024. ICH KOMME won UMK 2025 and finished eleventh in the Eurovision final in Basel with 196 points. In 2026 she released her first songs in English, FATHER (I Will Never Confess) and Adam & Steve, opened the interval act of the Eurovision final in Vienna and closed the night at Ziggo Dome in Amsterdam. Her songs return to one theme: shame, and how to put it down. ICH KOMME EUROPE, eight cities in Poland, Germany, the Netherlands and the UK, runs from 5 to 16 March 2027.",
+   "fi": "Erika Vikman syntyi Tampereella 1993 tangoa laulavan äidin tyttäreksi. Hän voitti Tangojuniorin tyttöjen sarjan viisitoistavuotiaana, oli Tangomarkkinoiden toinen 2015 ja tangokuningatar vuotta myöhemmin. Vuonna 2020 Cicciolina voitti UMK:n yleisöäänestyksen, ja Syntisten pöydästä tuli Suomen radioiden soitetuin kappale. Artistin nimeä kantava esikoisalbumi nousi 2021 suoraan listaykköseksi, ja Ruoska, duetto Käärijän kanssa, oli listaykkönen 2024. ICH KOMME voitti UMK:n 2025 ja sijoittui Baselin euroviisufinaalissa yhdenneksitoista 196 pisteellä. Vuonna 2026 Erika julkaisi ensimmäiset englanninkieliset kappaleensa FATHER (I Will Never Confess) ja Adam & Steve, avasi Wienin euroviisufinaalin väliaikanumeron ja päätti illan Amsterdamin Ziggo Domessa. Kappaleissa palaa sama aihe: häpeä ja se, miten siitä pääsee eroon. ICH KOMME EUROPE vie maaliskuussa 2027 kahdeksaan kaupunkiin Puolassa, Saksassa, Alankomaissa ja Britanniassa."
+  }
+ },
+ "facts": [
+  {
+   "n": "11.",
+   "t": {
+    "en": "in the Eurovision final, Basel 2025, 196 points",
+    "fi": "euroviisufinaalissa, Basel 2025, 196 pistettä"
+   },
+   "src": "Wikipedia"
+  },
+  {
+   "n": "35.2 M",
+   "t": {
+    "en": "plays of ICH KOMME on Spotify",
+    "fi": "ICH KOMMEn kuuntelua Spotifyssa"
+   },
+   "src": "Spotify, 15.12.2026"
+  },
+  {
+   "n": "42 M",
+   "t": {
+    "en": "views of 20 official videos",
+    "fi": "katselukertaa 20 virallisella videolla"
+   },
+   "src": "YouTube, 15.12.2026"
+  },
+  {
+   "n": "3",
+   "t": {
+    "en": "number ones in Finland: the debut album, Ruoska, and Erikavision among physical albums",
+    "fi": "listaykköstä Suomessa: esikoisalbumi, Ruoska ja fyysisissä albumeissa Erikavision"
+   },
+   "src": "Musiikkituottajat"
+  },
+  {
+   "n": "332 709",
+   "t": {
+    "en": "monthly listeners on Spotify",
+    "fi": "kuukausittaista kuuntelijaa Spotifyssa"
+   },
+   "src": "Spotify, 15.12.2026"
+  },
+  {
+   "n": "250 k",
+   "t": {
+    "en": "followers on Instagram, 258,800 on TikTok",
+    "fi": "seuraajaa Instagramissa, 258 800 TikTokissa"
+   },
+   "src": "15.12.2026"
+  }
+ ],
+ "photos": [
+  {
+   "id": "eden",
+   "file": "erika-vikman-tauno-vatanen-2026.jpg",
+   "title": "Adam & Steve, 2026",
+   "credit": "Tauno Vatanen",
+   "alt": {
+    "en": "Erika Vikman in front of palm leaves with a gold panther necklace",
+    "fi": "Erika Vikman palmunlehtien edessä, kaulalla kultainen pantteri"
+   },
+   "px": "3000×3999"
+  },
+  {
+   "id": "father-press",
+   "file": "erika-vikman-bardy-sirainen-2026.jpg",
+   "title": "FATHER, 2026",
+   "credit": "Felix Bardy, Aaron Sirainen",
+   "alt": {
+    "en": "Erika Vikman against a blue wall with pink feather eyelashes",
+    "fi": "Erika Vikman sinistä seinää vasten, pinkit höyhenripset"
+   },
+   "px": "900×600"
+  },
+  {
+   "id": "poster",
+   "file": "ich-komme-europe-poster.jpg",
+   "title": "ICH KOMME EUROPE",
+   "credit": "Contra Promotion, Warner Music Live",
+   "alt": {
+    "en": "ICH KOMME EUROPE tour poster with eight dates",
+    "fi": "ICH KOMME EUROPE -kiertuejuliste, kahdeksan päivämäärää"
+   },
+   "px": "1440×1920"
+  }
+ ],
+ "logo": {
+  "file": "erika-vikman-logo.png"
+ }
+}

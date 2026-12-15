@@ -583,8 +583,16 @@
   "w": 3201,
   "h": 978,
   "widths": [
-   800,
+   1000,
    1600
+  ],
+  "alpha": true
+ },
+ "logo-orange": {
+  "w": 3201,
+  "h": 978,
+  "widths": [
+   1000
   ],
   "alpha": true
  },

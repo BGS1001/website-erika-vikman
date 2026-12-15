@@ -118,7 +118,7 @@ section[class*=band-]{padding-block:var(--air)}
 .icon__figure,.icon__name,.icon .halo{position:absolute;left:50%}
 .icon__figure{z-index:2;width:var(--w);top:calc(var(--w)*.15);transform:translate3d(-50%,calc(var(--p,0)*6%),0)}
 .icon__figure img{width:100%;background:none!important}
-.icon__name{z-index:1;width:calc(var(--w)*.885);top:0;margin-top:calc(var(--w)*.065);aspect-ratio:3201/978;background:var(--name);-webkit-mask:url(/img/logo-800.webp) center/100% 100% no-repeat;mask:url(/img/logo-800.webp) center/100% 100% no-repeat;transform:translate3d(-50%,calc(var(--p,0)*-46%),0)}
+.icon__name{z-index:1;width:calc(var(--w)*.885);top:0;margin-top:calc(var(--w)*.065);aspect-ratio:3201/978;background:var(--name);-webkit-mask:url(/img/logo-1000.webp) center/100% 100% no-repeat;mask:url(/img/logo-1000.webp) center/100% 100% no-repeat;transform:translate3d(-50%,calc(var(--p,0)*-46%),0)}
 .icon .halo{z-index:0;width:calc(var(--w)*1.86);top:calc(var(--w)*.585);max-width:none;fill:var(--flame);transform:translate(-50%,-50%) scale(calc(1 + var(--p,0)*.5))}
 .icon__flames{z-index:3;flex:none;margin-bottom:-1px}
 .icon__foot{position:relative;z-index:4;background:var(--below);color:var(--on-below);padding:.25rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom));display:grid;gap:1.1rem}
@@ -216,8 +216,8 @@ option{color:var(--ink);background:var(--cream)}
 /* from the front row */
 .loops{display:flex;gap:.75rem;margin-top:2.5rem;padding-inline:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}
 .loop{flex:0 0 min(70vw,23rem);scroll-snap-align:start}
-.loop__frame{display:block;width:100%;overflow:hidden;background:var(--ink)}
-.loop video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.loop__frame{position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;background:var(--ink)}
+.loop__frame img,.loop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .loop figcaption{margin-top:.75rem;line-height:1.35}
 .loop b{display:block;font:400 var(--t-h)/1 var(--gothic)}
 .loop small{display:block;font-size:var(--t-s)}
@@ -676,6 +676,7 @@ dialog::backdrop{background:none}
   .side .side__saint{padding-left:.65rem}
   .side[aria-pressed=false] .side__saint,.side[aria-pressed=true] .side__sinner{font-weight:900}
 }
+@media (min-width:62rem) and (min-resolution:1.5dppx){.icon__name{-webkit-mask-image:url(/img/logo-1600.webp);mask-image:url(/img/logo-1600.webp)}}
 /* a phone lying on its side */
 @media (orientation:landscape) and (max-height:31rem){
   .icon{--w:min(78svh,48vw)}

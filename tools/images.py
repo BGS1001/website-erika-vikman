@@ -20,7 +20,8 @@ L = [640, 1100, 1800]         # full-width pictures
 # id: (file, widths, options). crop is (left, top, right, bottom) as shares of the original.
 JOBS = {
     'cross': ('cut/cross-rgba.png', [420, 620, 820, 1024], {}),
-    'logo': ('shop/brand/logo-orange.png', [800, 1600], {'mask': True}),
+    'logo': ('shop/brand/logo-orange.png', [1000, 1600], {'mask': (0, 0, 0)}),
+    'logo-orange': ('shop/brand/logo-orange.png', [1000], {'mask': (232, 69, 28)}),
     'emblem': ('shop/brand/banner.png', [700, 1400], {'crop': (0, .19, 1, .81)}),
     'eden': ('press/adam-steve-promo-vatanen.jpg', [480, 900, 1400, 2000], {}),
     'father-face': ('yt/thumbs/xnQRjqXzubo.jpg', [720, 1280], {}),
@@ -100,13 +101,15 @@ for id, (src, widths, o) in JOBS.items():
     elif o.get('fit'): im = ImageOps.fit(im, (im.width, round(im.width * o['fit'][1] / o['fit'][0])) if im.width / im.height < o['fit'][0] / o['fit'][1] else (round(im.height * o['fit'][0] / o['fit'][1]), im.height), Image.LANCZOS)
     up = o.get('up', 1.0)
     if up > 1: im = im.resize((round(im.width * up), round(im.height * up)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 70, 2))
-    if o.get('mask'): a = im.getchannel('A'); im = Image.new('RGBA', im.size, (0, 0, 0, 255)); im.putalpha(a)
     ws = sorted({min(w, im.width) for w in widths})
     for w in ws:
         s = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         if w < im.width * .7 and not alpha: s = s.filter(ImageFilter.UnsharpMask(.5, 45, 2))
+        if o.get('mask'):                                          # one colour, eight steps of edge: a third of the weight
+            a = s.getchannel('A').point(lambda v: round(v / 255 * 7) * 36 if v < 250 else 255); s = Image.new('RGBA', s.size, o['mask'] + (255,)); s.putalpha(a)
+            s.save(f'{OUT}{id}-{w}.webp', lossless=True, quality=100, method=6); continue
         s.save(f'{OUT}{id}-{w}.webp', quality=80 if alpha else 76, method=6)
-        if not o.get('mask'): s.save(f'{OUT}{id}-{w}.avif', quality=56 if alpha else 52, speed=5)
+        s.save(f'{OUT}{id}-{w}.avif', quality=56 if alpha else 52, speed=5)
     man[id] = {'w': im.width, 'h': im.height, 'widths': ws, **({'alpha': True} if alpha else {'avg': average(im)})}
     json.dump(dict(sorted(man.items())), open(MAN, 'w', encoding='utf8'), indent=1); done += 1
     print(id, im.size, ws, flush=True)

@@ -29,10 +29,10 @@ export function playBtn(S, r, track = r.tracks.find(t => t.preview), cls = 'play
   return `<button type="button" class="${cls}" data-play="${esc(track.preview)}" data-title="${esc(name)}" data-by="${esc(r.by || site.name)}" data-cover="${r.cover}" data-href="${S.to('/music/' + (track.slug || r.slug))}" aria-label="${esc(S.t('play_x', { x: name }))}">${ICON.play}</button>`;
 }
 
-export const releaseCard = (S, r, level = 2) => {
+export const releaseCard = (S, r, i = 9, level = 2) => {
   const { ground, text } = groundOf(r.ground);
   return `<li class="cardsin" data-group="${r.group}" style="--g:${ground};--o:${text}">
-<a class="cardsin__cover" href="${S.to('/music/' + r.slug)}" data-morph tabindex="-1" aria-hidden="true">${pic(r.cover, { sizes: '(min-width:1100px) 22vw, (min-width:700px) 30vw, 46vw', max: 640 })}</a>
+<a class="cardsin__cover" href="${S.to('/music/' + r.slug)}" data-morph tabindex="-1" aria-hidden="true">${pic(r.cover, { sizes: '(min-width:1100px) 22vw, (min-width:700px) 30vw, 46vw', max: 640, eager: i < 2 })}</a>
 ${playBtn(S, r)}
 <h${level}><a href="${S.to('/music/' + r.slug)}">${goth(r.title)}</a></h${level}>
 <p>${r.mean ? `<span>${esc(S.lang === 'en' ? r.mean.en : r.mean.fi || '')}</span> ` : ''}<time datetime="${r.date}">${r.date.slice(0, 4)}</time></p>
@@ -69,7 +69,7 @@ export const facade = (S, v, { sizes, cls = '', eager = false, level = 3, say = 
 ${say ? `<h${level}>${goth(v.title)}</h${level}><p>${esc(S.pick(v.where))}${v.sec ? `, ${S.time(v.sec)}` : ''}</p>` : ''}
 </article>`;
 
-export const loops = (S, list) => `<div class="loops" data-swipe>${list.map(l => `<figure class="loop"><button type="button" class="loop__frame" aria-label="${esc(S.t('loop_x', { x: S.pick(l.alt) }))}"><video data-loop="/video/${l.id}.mp4" poster="/img/loop-${l.id}-540.webp" muted playsinline loop preload="none" width="540" height="960" aria-hidden="true"></video></button><figcaption><b>${esc(l.place)}</b> ${esc(S.pick(l.where))} <small>${S.t('film_by')} ${esc(l.by)}</small></figcaption></figure>`).join('')}</div>`;
+export const loops = (S, list) => `<div class="loops" data-swipe>${list.map(l => `<figure class="loop"><button type="button" class="loop__frame" aria-label="${esc(S.t('loop_x', { x: S.pick(l.alt) }))}">${pic('loop-' + l.id, { sizes: '(min-width:992px) 30vw, 60vw' })}<video data-loop="/video/${l.id}.mp4" muted playsinline loop preload="none" width="540" height="960" aria-hidden="true"></video></button><figcaption><b>${esc(l.place)}</b> ${esc(S.pick(l.where))} <small>${S.t('film_by')} ${esc(l.by)}</small></figcaption></figure>`).join('')}</div>`;
 
 const CC = { PL: 'PL', DE: 'DE', NL: 'NL', GB: 'UK', FI: 'FI' };
 export function night(S, n, { level = 3, next = false } = {}) {

@@ -69,9 +69,9 @@ export function pic(id, { alt = '', sizes, cls = '', eager = false, max = 9999, 
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
   return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="/img/${id}-${mid}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}" ${load}${m.avg ? ` style="background:${m.avg}"` : ''}${attrs ? ' ' + attrs : ''}></picture>`;
 }
-export const preload = (id, sizes) => {
+export const preload = (id, sizes, max = 9999) => {
   const m = images[id];
-  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${m.widths.map(w => `/img/${id}-${w}.avif ${w}w`).join(', ')}" imagesizes="${sizes}" fetchpriority="high">`;
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${m.widths.filter(w => w <= max).map(w => `/img/${id}-${w}.avif ${w}w`).join(', ')}" imagesizes="${sizes}" fetchpriority="high">`;
 };
 
 /** Every link to somebody else's site opens in a new tab and says so. Done here, never by hand. */

@@ -107,12 +107,12 @@ ${ahead.length ? '' : `<p class="lead">${S.t('tour_none')}</p>`}</div>
 export function music(S) {
   const groups = ['own', 'with', 'tv', 'before'];
   return {
-    path: '/music', title: S.t('music_title'), desc: S.t('music_desc', { n: releases.length }), og: '/og/music.jpg', cls: 'is-music',
+    path: '/music', title: S.t('music_title'), desc: S.t('music_desc', { n: releases.length }), og: '/og/music.jpg', cls: 'is-music', preload: preload(releases[1].cover, '(min-width:1100px) 22vw, (min-width:700px) 30vw, 46vw', 640),
     schema: [{ '@type': 'ItemList', name: S.t('music_title'), numberOfItems: releases.length, itemListElement: releases.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(S, '/music/' + r.slug), name: r.title })) }],
     body: `
 <section class="sins band-ink"><div class="wrap"><h1 class="huge">${S.t('nav_music')}</h1><p class="lead">${S.t('music_lead', { n: releases.length })}</p>
 <div class="chips" role="group" aria-label="${esc(S.t('filter'))}" data-filter="group"><button type="button" aria-pressed="true" data-value="">${S.t('all')} <sup>${releases.length}</sup></button>${groups.map(g => `<button type="button" aria-pressed="false" data-value="${g}">${S.t('g_' + g)} <sup>${releases.filter(r => r.group === g).length}</sup></button>`).join('')}</div>
-<ul class="cards" data-list>${releases.map(r => releaseCard(S, r)).join('')}</ul></div></section>` };
+<ul class="cards" data-list>${releases.map((r, i) => releaseCard(S, r, i)).join('')}</ul></div></section>` };
 }
 
 const ROLE = ['write', 'produce', 'mix', 'master', 'video', 'choreo', 'costume', 'makeup', 'photo'];
@@ -272,11 +272,11 @@ ${contacts.groups.map(g => `<section aria-labelledby="k-${g.id}"><h2 id="k-${g.i
 export function pressPage(S) {
   const copy = id => `<button type="button" class="ink-btn" data-copy="#${id}">${S.t('copy')}</button>`;
   return {
-    path: '/press', title: S.t('press_title'), desc: S.t('press_desc'), og: '/og/press.jpg', cls: 'is-press',
+    path: '/press', title: S.t('press_title'), desc: S.t('press_desc'), og: '/og/press.jpg', cls: 'is-press', preload: preload(press.photos[0].id, '(min-width:992px) 24vw, 70vw'),
     schema: [{ '@type': 'AboutPage', url: abs(S, '/press'), about: ERIKA(S) }],
     body: `
 <section class="proof band-cream"><div class="wrap"><h1 class="huge">${S.t('nav_press')}</h1><p class="lead">${S.t('press_lead')}</p>
-<h2>${S.t('press_photos')}</h2><ul class="shots">${press.photos.map(f => `<li>${pic(f.id, { alt: S.pick(f.alt), sizes: '(min-width:900px) 30vw, 92vw' })}<p><b>${esc(f.title)}</b> ${S.t('photo_by')} ${esc(f.credit)}</p><a class="ink-btn" href="/files/${f.file}" download>${S.t('download')} <small>${f.px || ''}</small></a></li>`).join('')}<li class="shots__logo"><img src="/files/${press.logo.file}" alt="${esc(S.t('alt_logo'))}" width="1600" height="489" loading="lazy"><p><b>${S.t('logo')}</b> PNG</p><a class="ink-btn" href="/files/${press.logo.file}" download>${S.t('download')} <small>1600×489</small></a></li></ul></div></section>
+<h2>${S.t('press_photos')}</h2><ul class="shots">${press.photos.map((f, i) => `<li>${pic(f.id, { alt: S.pick(f.alt), sizes: '(min-width:992px) 24vw, 70vw', eager: !i })}<p><b>${esc(f.title)}</b> ${S.t('photo_by')} ${esc(f.credit)}</p><a class="ink-btn" href="/files/${f.file}" download>${S.t('download')} <small>${f.px || ''}</small></a></li>`).join('')}<li class="shots__logo"><img src="/img/logo-orange-1000.webp" alt="${esc(S.t('alt_logo'))}" width="1000" height="306" loading="lazy"><p><b>${S.t('logo')}</b> PNG</p><a class="ink-btn" href="/files/${press.logo.file}" download>${S.t('download')} <small>1600×489</small></a></li></ul></div></section>
 <section class="proof band-ink"><div class="wrap"><h2>${S.t('press_bio')}</h2><div class="bios"><div><h3>${S.t('bio_short')}</h3><p id="bio-s">${esc(S.pick(press.bio.short))}</p>${copy('bio-s').replace('ink-btn', 'cream-btn')}</div><div><h3>${S.t('bio_long')}</h3><p id="bio-l">${esc(S.pick(press.bio.long))}</p>${copy('bio-l').replace('ink-btn', 'cream-btn')}</div></div></div></section>
 <section class="proof band-flame"><div class="wrap">${pic('umk-win', { cls: 'proof__pic', alt: S.t('alt_win'), sizes: '(min-width:992px) 30vw, 92vw' })}<h2>${S.t('press_facts')}</h2><dl class="facts">${press.facts.map(f => `<div><dt>${esc(f.n)}</dt><dd>${esc(S.pick(f.t))} <small>${esc(f.src)}</small></dd></div>`).join('')}</dl></div></section>
 <section class="proof band-sky"><div class="wrap"><h2>${S.t('press_more')}</h2><p class="lead">${S.t('press_more_text')}</p><p class="more"><a class="ink-btn" href="${S.to('/contact')}">${S.t('nav_contact')}</a> <a class="ink-btn" href="${S.to('/video')}">${S.t('nav_video')}</a> <a class="ink-btn" href="${S.to('/story')}">${S.t('nav_story')}</a></p></div></section>` };

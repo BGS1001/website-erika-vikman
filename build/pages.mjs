@@ -199,7 +199,7 @@ export function shop(S) {
   const types = Object.keys(productText.types), rels = [...new Set(products.map(p => p.release).filter(Boolean))];
   const chip = (v, l, n) => `<button type="button" aria-pressed="${v === '' ? 'true' : 'false'}" data-value="${v}">${esc(l)} <sup>${n}</sup></button>`;
   return {
-    path: '/shop', title: S.t('shop_title'), desc: S.t('shop_desc', { n: products.length }), og: '/og/shop.jpg', cls: 'is-shop', preload: '',
+    path: '/shop', title: S.t('shop_title'), desc: S.t('shop_desc', { n: products.length }), og: '/og/shop.jpg', cls: 'is-shop', preload: preload('emblem', '(min-width:900px) 60vw, 96vw'),
     schema: [{ '@type': 'CollectionPage', name: S.t('shop_title'), url: abs(S, '/shop'), mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(S, '/shop/' + p.handle), name: S.pick(p.name) })) } }],
     body: `
 <section class="club club--head band-sky"><div class="wrap"><h1 class="club__sign">${pic('emblem', { alt: 'Sinners Club', sizes: '(min-width:900px) 60vw, 96vw', eager: true })}</h1><p class="lead">${S.t('shop_lead')}</p></div>

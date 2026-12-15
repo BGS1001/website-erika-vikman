@@ -59,10 +59,14 @@ export function speak(lang) {
   };
 }
 
+/** A phone packs about three dots into a CSS pixel and the eye makes out two: there a picture asks for three quarters of its width. */
+const capped = sizes => sizes.replace(/(\d+)vw$/, (all, w) => `(max-width:600px) ${Math.round(w * .75)}vw, ${all}`);
+
 /** Responsive picture from data/images.json. `sizes` is required so nobody ships a full-width guess. */
 export function pic(id, { alt = '', sizes, cls = '', eager = false, max = 9999, attrs = '' }) {
   const m = images[id]; if (!m) throw new Error(`No picture "${id}". Run npm run images.`);
   if (!sizes) throw new Error(`Picture "${id}" has no sizes`);
+  sizes = capped(sizes);
   const ws = m.widths.filter(w => w <= max || w === m.widths[0]);
   const set = x => ws.map(w => `/img/${id}-${w}.${x} ${w}w`).join(', ');
   const mid = ws[Math.min(1, ws.length - 1)];
@@ -71,7 +75,7 @@ export function pic(id, { alt = '', sizes, cls = '', eager = false, max = 9999, 
 }
 export const preload = (id, sizes, max = 9999) => {
   const m = images[id];
-  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${m.widths.filter(w => w <= max).map(w => `/img/${id}-${w}.avif ${w}w`).join(', ')}" imagesizes="${sizes}" fetchpriority="high">`;
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${m.widths.filter(w => w <= max).map(w => `/img/${id}-${w}.avif ${w}w`).join(', ')}" imagesizes="${capped(sizes)}" fetchpriority="high">`;
 };
 
 /** Every link to somebody else's site opens in a new tab and says so. Done here, never by hand. */

@@ -21,7 +21,7 @@
 | `/collections/all-products` | все 25 вещей |
 | `/collections/tops`, `/bottoms`, `/accessories` | 18, 3 и 4 вещи |
 | `/products/<вещь>` | 25 страниц: фото, цена, размер, описание в одно предложение |
-| `/pages/faq` | шесть вопросов о доставке, обмене и адресах |
+| `/pages/faq` | пять вопросов о доставке, обмене и адресах |
 | `/pages/shipping-and-returns` | доставка и возврат |
 | `/pages/contact` | форма: имя, почта, телефон, сообщение |
 | `/blogs/uutiset` | пустой блог |

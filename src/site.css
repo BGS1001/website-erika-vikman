@@ -4,6 +4,7 @@
 @font-face{font-family:Archivo;src:url(/fonts/archivo-ext.woff2) format("woff2");font-weight:500 900;font-stretch:62% 100%;font-display:swap;unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0160-0161,U+0179-017E}
 /* stand-ins measured against the real fonts, so nothing jumps when those arrive */
 @font-face{font-family:ArchivoF;src:local("Arial"),local("Roboto");size-adjust:100.4%;ascent-override:87.5%;descent-override:20.9%;line-gap-override:0%}
+@font-face{font-family:ArchivoF;font-stretch:62%;src:local("Arial"),local("Roboto");size-adjust:72.6%;ascent-override:121%;descent-override:28.9%;line-gap-override:0%} /* the narrow capitals of labels */
 @font-face{font-family:ConsentF;src:local("Times New Roman"),local("Noto Serif");size-adjust:87.6%;ascent-override:104.6%;descent-override:32.3%;line-gap-override:0%}
 
 :root{

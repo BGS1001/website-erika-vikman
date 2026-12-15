@@ -8,7 +8,8 @@
 | `node tests/phone.mjs http://localhost:4173 all` | каждую анимацию в восьми вариантах: значение меряется дважды |
 | `node tests/taps.mjs http://localhost:4173` | каждую ссылку и кнопку на странице каждого типа настоящим касанием |
 | `node tests/measure.mjs http://localhost:4173` | размеры шрифтов, контраст по пикселям, цели нажатия, медиа, отступы |
-| `node tests/speed.mjs <адрес>` | LCP, CLS, INP на медленном телефоне и медиану Lighthouse |
+| `node tests/speed.mjs <адрес>` | LCP, CLS, INP на медленном телефоне; с `--lighthouse` ещё и медиана Lighthouse из трёх прогонов, с `--lighthouse-only` только она |
+| `node tests/live.mjs <адрес>` | совпадает ли живая версия с локальной сборкой: каждая страница побайтно |
 | `node tests/look.mjs <папка> <адрес> <phone\|desk\|land> home tour …` | снимки экран за экраном |
 
 Тяжёлое запускать через очередь: `node ~/.claude/browser-lock/browser-lock.js run --timeout 15 -- node tests/phone.mjs …`

@@ -22,7 +22,7 @@ JOBS = {
     'cross': ('cut/cross-rgba.png', [420, 620, 820, 1024], {}),
     'logo': ('shop/brand/logo-orange.png', [1000, 1600], {'mask': (0, 0, 0)}),
     'logo-orange': ('shop/brand/logo-orange.png', [1000], {'mask': (232, 69, 28)}),
-    'emblem': ('shop/brand/banner.png', [700, 1400], {'crop': (0, .19, 1, .81)}),
+    'emblem': ('shop/brand/banner.png', [700, 1000, 1400], {'crop': (0, .19, 1, .81)}),
     'eden': ('press/adam-steve-promo-vatanen.jpg', [480, 900, 1400, 2000], {}),
     'father-face': ('yt/thumbs/xnQRjqXzubo.jpg', [720, 1280], {}),
     'father-press': ('web/optimized-1774861882-erikavikmanpromojan26felixbardyaaronsirainen013.jpg', [480, 900], {}),

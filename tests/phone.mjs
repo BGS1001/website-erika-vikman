@@ -22,7 +22,7 @@ for (const name of which === 'all' ? Object.keys(V) : which.split(',')) {
   });
   await c.route(/youtube|ytimg|itunes\.apple/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>film</p>' }));
   const ok = (k, v, why = '') => { R[k] = v === null ? '—' : v ? 'ok' : 'FAIL ' + why; if (v === false) console.log(`   ${name} FAIL ${k} ${why}`); };
-  const part = async (k, f) => { if (only && !k.includes(only)) return; try { await f(); } catch (x) { R[k] = 'FAIL ' + x.message.split('\n')[0].slice(0, 120); console.log(`   ${name} FAIL ${k} ${x.message.split('\n')[0]}`); } };
+  const part = async (k, f) => { if (only && !only.split(',').some(x => k.includes(x))) return; try { await f(); } catch (x) { R[k] = 'FAIL ' + x.message.split('\n')[0].slice(0, 120); console.log(`   ${name} FAIL ${k} ${x.message.split('\n')[0]}`); } };
   const open = async (path, errs = []) => { const t = await c.newPage(); t.on('pageerror', x => errs.push(x.message)); t.setDefaultTimeout(9000 * slow); await t.goto(base + path, { waitUntil: 'load' }); return t; };
   const tr = (t, s) => t.evaluate(q => { const x = document.querySelector(q); return getComputedStyle(x).transform; }, s);
   const mid = (t, s, at = .5) => t.evaluate(([q, a]) => { const x = typeof q === 'string' ? document.querySelector(q) : q, r = x.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + Math.min(r.height, innerHeight) / 2 - innerHeight * a, behavior: 'instant' }); }, [s, at]);
@@ -30,7 +30,7 @@ for (const name of which === 'all' ? Object.keys(V) : which.split(',')) {
   console.log('==', name);
 
   await part('hero', async () => {
-    const t = await open('/'); const early = await t.evaluate(() => document.getAnimations().filter(a => /rise|halo|climb|fade/.test(a.animationName)).map(a => a.animationName).join()); ok('hero: arrives', early.length > 0 || await t.evaluate(() => !!document.querySelector('.icon__name')), early);
+    const t = await open('/'); const early = await t.evaluate(() => document.getAnimations().filter(a => /rise|halo|climb|fade/.test(a.animationName)).map(a => a.animationName).join()); ok('hero: arrives', early.split(',').filter(Boolean).length >= 3, early || 'nothing is moving');
     await wait(1500); const a = await tr(t, '.icon__flames i'); await wait(1000); const f = await tr(t, '.icon__flames i'); ok('hero: fire burns', a !== f && a !== 'none', `${a} / ${f}`);
     const h0 = await tr(t, '.icon .halo'), n0 = await tr(t, '.icon__name'); await t.evaluate(() => scrollTo({ top: innerHeight * .4, behavior: 'instant' })); await wait(250); const h1 = await tr(t, '.icon .halo'), n1 = await tr(t, '.icon__name'); ok('hero: halo and name answer the scroll', h0 !== h1 && n0 !== n1, h0 + ' / ' + h1); await t.close();
   });
@@ -72,7 +72,7 @@ for (const name of which === 'all' ? Object.keys(V) : which.split(',')) {
     await t.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(300); await tap(t, '[data-film]'); await wait(400); ok('film: opens here, after a tap', /youtube-nocookie\.com\/embed\/V3vbVd1ynnk/.test(await t.evaluate(() => document.querySelector('.film__frame iframe')?.src || ''))); await t.close();
   });
   await part('word', async () => {
-    const t = await open('/story'); await wait(300); const clip = () => t.evaluate(() => getComputedStyle(document.querySelector('.word__huge>*')).clipPath); const a = await clip(); await mid(t, '.word__huge'); await wait(700); const m = await clip(); await wait(quiet ? 2600 : 1900); const z = await clip(); ok('story: the word writes itself', a !== z && (m !== a), `${a} / ${m} / ${z}`);
+    const t = await open('/story'); await wait(300); const clip = () => t.evaluate(() => getComputedStyle(document.querySelector('.word__huge>*')).clipPath); const a = await clip(); await mid(t, '.word__huge'); await wait(700); const m = await clip(); await wait(quiet ? 2600 : 1900); const z = await clip(); ok('story: the word writes itself', a !== z && m !== a && !/100%/.test(z), `${a} / ${m} / ${z}`);
     // a jump past a scene must not spend it
     await t.reload({ waitUntil: 'load' }); await wait(200); await t.evaluate(() => scrollTo({ top: document.body.scrollHeight * .8, behavior: 'smooth' })); await wait(1400); const spent = await t.evaluate(() => [...document.querySelectorAll('[data-ink]')].filter(x => { const y = x.getBoundingClientRect(); return x.classList.contains('is-in') && y.bottom < -innerHeight * 1.2 && y.top + scrollY > innerHeight * 1.6; }).length); await mid(t, '.word__huge'); await wait(1200); ok('story: a jump does not spend the scene', spent === 0 && await t.evaluate(() => document.querySelector('[data-ink]').classList.contains('is-in')), spent + ' spent'); await t.close();
   });

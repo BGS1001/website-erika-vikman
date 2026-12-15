@@ -72,7 +72,8 @@ const onScroll = () => {
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
 top.addEventListener('focusin', () => top.classList.remove('is-away'));
 
-/* ---------- dialogs ---------- */
+/* ---------- dialogs: where the browser has none, the links lead to the footer list and the bag page ---------- */
+const modal = typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype;
 function open(dl) {
   if (dl.open) return; root.style.overflow = 'hidden'; dl.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => dl.classList.add('is-open')));
 }
@@ -89,7 +90,7 @@ const dialog = (cls, label, inner) => {
 
 let menu;
 $('[data-menu-open]').addEventListener('click', e => {
-  e.preventDefault();
+  if (!modal) return; e.preventDefault();
   if (!menu) {
     const lang = $('.top__lang');
     menu = dialog('menu', W.menu, `<div class="menu__in"><div class="menu__bar"><a href="${lang.getAttribute('href')}" hreflang="${lang.hreflang}" lang="${lang.lang}">${lang.lang === 'fi' ? 'Suomeksi' : 'In English'}</a><button type="button" data-shut autofocus>${W.close}</button></div></div>`);
@@ -143,7 +144,7 @@ function openBag() {
   sheet ??= dialog('sheet', W.bag, `<button type="button" class="sheet__scrim" data-shut tabindex="-1" aria-label="${W.close}"></button><div class="sheet__in"><div class="sheet__top"><h2>${W.bag}</h2><button type="button" class="sheet__x" data-shut autofocus>${W.close}</button></div><div data-bag-body></div></div>`);
   paint(); open(sheet); refresh();
 }
-$('[data-bag-open]').addEventListener('click', e => { if ($('[data-bag-page]')) return; e.preventDefault(); openBag(); });
+$('[data-bag-open]').addEventListener('click', e => { if ($('[data-bag-page]') || !modal) return; e.preventDefault(); openBag(); });
 d.addEventListener('click', e => {
   const q = e.target.closest('[data-q]'); if (q) { const i = bag[+q.dataset.n]; if (!i) return; i.q = q.dataset.q === '0' ? 0 : Math.min(20, i.q + +q.dataset.q); bag = bag.filter(x => x.q > 0); save(); return; }
   const p = e.target.closest('[data-add-picked]'); if (p) { pickThenAdd(p); return; }
@@ -215,6 +216,8 @@ const loops = $$('video[data-loop]');
 if (loops.length) {
   const run = v => { if (!v.src) v.src = v.dataset.loop; v.muted = true; v.playbackRate = soft.matches ? .6 : 1; v.play().catch(() => {}); };
   const io = new IntersectionObserver(L => L.forEach(({ target: v, intersectionRatio: r }) => { v._on = r > .45; if (v._on && !v._held && !calm()) run(v); else v.pause(); }), { threshold: [0, .46, .8] });
+  // some WebKit builds pause a looping video after its first round
+  loops.forEach(v => v.addEventListener('pause', () => setTimeout(() => { if (v._on && v.paused && !v._held && !calm() && !d.hidden) run(v); }, 60)));
   loops.forEach(v => { io.observe(v); v.closest('button').addEventListener('click', () => { v._held = !v.paused; v.paused ? run(v) : v.pause(); }); });
   // Low Power Mode refuses to start video by itself: the first touch anywhere lets it
   d.addEventListener('touchend', () => loops.forEach(v => { if (v._on && v.paused && !v._held && !calm()) run(v); }), { once: true, passive: true });

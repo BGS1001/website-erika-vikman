@@ -73,7 +73,7 @@ export const loops = (S, list) => `<div class="loops" data-swipe>${list.map(l =>
 
 const CC = { PL: 'PL', DE: 'DE', NL: 'NL', GB: 'UK', FI: 'FI' };
 export function night(S, n, { level = 3, next = false } = {}) {
-  const meta = [n.doors && S.t('doors', { t: n.doors }), n.age && S.t('age', { n: n.age }), n.price].filter(Boolean);
+  const meta = [n.doors && S.t('doors', { t: S.lang === 'fi' ? n.doors.replace(':', '.') : n.doors }), n.age && S.t('age', { n: n.age }), n.price].filter(Boolean);
   return `<li class="night${next ? ' is-next' : ''}" data-date="${n.date}" id="d${n.date}">
 <time datetime="${n.date}"><span>${S.day(n.date)}</span> <b>${S.short(n.date)}</b></time>
 <div class="night__where"><h${level}>${esc(S.pick(n.city))}<sup>${CC[n.country]}</sup></h${level}>

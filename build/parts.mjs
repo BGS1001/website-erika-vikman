@@ -92,6 +92,7 @@ export function shell(S, p) {
   const og = p.og || '/og/home.jpg';
   const schema = [...(p.schema || []), ...(path !== '/' && !p.noindex ? [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: site.name, item: site.url + (S.lang === 'fi' ? '/fi' : '') }, ...(p.up ? [{ '@type': 'ListItem', position: 2, name: p.up[0], item: site.url + S.to(p.up[1]) }] : []), { '@type': 'ListItem', position: p.up ? 3 : 2, name: p.title, item: here }] }] : [])];
   const closed = !site.accepted || p.noindex;
+  const twin = p.noindex ? (S.lang === 'en' ? '/fi' : '/') : speakPath(S, path); // the same page in the other language
   const html = `<!doctype html>
 <html lang="${S.lang}" class="${p.cls || ''}"${p.ground ? ` style="--ground:${p.ground};--on:${p.text}"` : ''}>
 <head>
@@ -119,7 +120,7 @@ ${schema.length ? `<script type="application/ld+json">${json({ '@context': 'http
 <a class="top__name" href="${S.to('/')}"${path === '/' ? ' aria-current="page"' : ''}>${site.name}</a>
 <nav class="top__nav" aria-label="${esc(S.t('main_nav'))}">${['tour', 'music', 'shop'].map(k => `<a href="${S.to('/' + k)}"${path === '/' + k ? ' aria-current="page"' : path.startsWith(`/${k}/`) ? ' aria-current="true"' : ''}>${S.t('short_' + k)}</a>`).join('')}</nav>
 <button type="button" class="side" data-side aria-pressed="false" aria-label="${esc(S.t('side_label'))}"><span class="side__saint">${S.t('saint')}</span><i aria-hidden="true">${ICON.flame}</i><span class="side__sinner">${S.t('sinner')}</span></button>
-<a class="top__lang" href="${p.noindex ? (S.lang === 'en' ? '/fi' : '/') : speakPath(S, path)}" hreflang="${S.other}" lang="${S.other}" aria-label="${S.other === 'fi' ? 'Suomeksi' : 'In English'}">${S.other.toUpperCase()}</a>
+<a class="top__lang" href="${twin}" hreflang="${S.other}" lang="${S.other}" aria-label="${S.other === 'fi' ? 'Suomeksi' : 'In English'}">${S.other.toUpperCase()}</a>
 <a class="top__bag" href="${S.to('/bag')}" data-bag-open aria-label="${esc(S.t('bag'))}">${ICON.bag}<b data-bag-count hidden></b></a>
 <a class="top__menu" href="#map" data-menu-open>${S.t('menu')}</a>
 </header>
@@ -133,7 +134,7 @@ ${flames()}
 <nav id="map" class="map" aria-label="${esc(S.t('all_pages'))}">${navList(S)}</nav>
 <div class="hell__row">
 <ul class="hell__soc" aria-label="${esc(S.t('follow'))}">${site.socials.map(s => `<li><a href="${s.url}">${s.name}</a></li>`).join('')}</ul>
-<ul class="hell__small">${SMALL.map(k => `<li><a href="${S.to('/' + k)}">${esc(S.t('nav_' + k))}</a></li>`).join('')}<li><button type="button" class="calm-btn" data-calm aria-pressed="false" data-on="${esc(S.t('motion_on'))}" data-off="${esc(S.t('motion_off'))}">${S.t('motion_on')}</button></li></ul>
+<ul class="hell__small"><li><a href="${twin}" hreflang="${S.other}" lang="${S.other}">${S.other === 'fi' ? 'Suomeksi' : 'In English'}</a></li>${SMALL.map(k => `<li><a href="${S.to('/' + k)}">${esc(S.t('nav_' + k))}</a></li>`).join('')}<li><button type="button" class="calm-btn" data-calm aria-pressed="false" data-on="${esc(S.t('motion_on'))}" data-off="${esc(S.t('motion_off'))}">${S.t('motion_on')}</button></li></ul>
 </div>
 <p class="hell__note">© ${site.sources.snapshot.slice(0, 4)} Erika Vikman, Warner Music Finland. ${site.accepted ? '' : S.t('proposal')}</p>
 <p class="hell__up"><a href="#top">${S.t('back_up')}</a></p>

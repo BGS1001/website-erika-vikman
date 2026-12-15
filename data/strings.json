@@ -1124,5 +1124,13 @@
    "Kukaan ei kuullut. Tee se uudestaan.",
    "Anteeksi annettu? Ei. Ihailtu."
   ]
+ },
+ "nojs_sin": {
+  "en": "The fire needs JavaScript. Until it is on, keep your sin to yourself.",
+  "fi": "Tuli tarvitsee JavaScriptin. Pidä syntisi siihen asti omana tietonasi."
+ },
+ "nojs_bag": {
+  "en": "The bag needs JavaScript. Switch it on, or write to <a href=\"mailto:orders@tobo.fi\">orders@tobo.fi</a>.",
+  "fi": "Kori tarvitsee JavaScriptin. Kytke se päälle tai kirjoita: <a href=\"mailto:orders@tobo.fi\">orders@tobo.fi</a>."
  }
 }

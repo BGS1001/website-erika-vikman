@@ -48,11 +48,11 @@ ${flames('icon__flames')}
 <div class="confess__stage" aria-hidden="true">${pic('father-face', { cls: 'confess__still', sizes: '100vw' })}<canvas></canvas></div>
 <div class="confess__box">
 <h2 id="h-confess">${S.t('confess_title')}</h2>
-<form class="confess__form" data-confess-form>
-<label><span>${S.t('confess_sin')}</span><textarea name="sin" rows="2" maxlength="80" required placeholder="${esc(S.t('confess_hint'))}"></textarea></label>
-<label><span>${S.t('confess_name')}</span><input name="who" maxlength="22" autocomplete="off"></label>
+<form class="confess__form" data-confess-form method="dialog">
+<label><span>${S.t('confess_sin')}</span><textarea id="sin" rows="2" maxlength="80" required placeholder="${esc(S.t('confess_hint'))}"></textarea></label>
+<label><span>${S.t('confess_name')}</span><input id="who" maxlength="22" autocomplete="off"></label>
 ${flame(S.t('confess_go'), 'type="submit"')}
-<p class="confess__safe">${S.t('confess_safe')}</p></form>
+<p class="confess__safe">${S.t('confess_safe')}</p></form><noscript><p class="lead">${S.t('nojs_sin')}</p></noscript>
 <div class="confess__after" data-confess-after hidden><p class="confess__answer" data-answer role="status"></p><div class="confess__card"><canvas data-card width="1080" height="1920" role="img" aria-label="${esc(S.t('card_alt'))}"></canvas></div>
 <div class="confess__acts">${flame(S.t('card_share'), 'data-share')}<button type="button" class="cream-btn" data-save>${S.t('card_save')}</button><button type="button" class="text-btn" data-again>${S.t('confess_again')}</button></div></div>
 </div>
@@ -100,7 +100,7 @@ ${eu.length ? `<div class="euro">${pic('poster', { cls: 'euro__pic', alt: S.t('a
 ${ahead.length ? '' : `<p class="lead">${S.t('tour_none')}</p>`}</div>
 </section>
 <section class="bring band-ink"><div class="wrap bring__in"><div><h2>${S.t('tour_book')}</h2><p class="lead">${S.t('tour_book_text')}</p><p class="more"><a class="cream-btn" href="${S.to('/contact')}">${S.t('tour_book_go')}</a></p></div>${pic('live-sit', { alt: S.t('alt_sit'), sizes: '(min-width:992px) 40vw, 92vw' })}</div></section>
-<section class="been band-flame" aria-labelledby="h-been"><div class="wrap"><h2 id="h-been">${S.t('tour_been')}</h2><ol class="been__list">${behind.map(n => `<li><time datetime="${n.date}">${S.date(n.date)}</time> <b>${esc(S.pick(n.city))}</b> <span>${esc(S.pick(n.venue))}${n.note ? `. ${esc(S.pick(n.note))}` : ''}</span></li>`).join('')}</ol></div></section>` };
+<section class="been band-flame" aria-labelledby="h-been"><div class="wrap"><h2 id="h-been">${S.t('tour_been')}</h2></div>${loops(S, videos.loops)}<div class="wrap"><ol class="been__list">${behind.map(n => `<li><time datetime="${n.date}">${S.date(n.date)}</time> <b>${esc(S.pick(n.city))}</b> <span>${esc(S.pick(n.venue))}${n.note ? `. ${esc(S.pick(n.note))}` : ''}</span></li>`).join('')}</ol></div></section>` };
 }
 
 /* ---------- music ---------- */
@@ -228,7 +228,7 @@ export function product(S, p) {
 <div class="thing__say"><h1>${esc(name)}</h1><p class="price">${S.money(p.price)} ${tagOf(S, p)}</p>
 <p class="lead">${esc(S.pick(p.text))}</p>
 ${p.inStock ? `<fieldset class="pick" data-pick><legend>${S.t('size')}</legend>${p.variants.map(v => `<label class="pick__one"><input type="radio" name="size" value="${v.id}" data-size="${esc(sizeName(S, v.name))}" data-price="${v.price}"${v.stock ? '' : ' disabled'}${p.variants.length === 1 ? ' checked' : ''}><span>${esc(sizeName(S, v.name))}</span></label>`).join('')}</fieldset>
-<p class="pick__say" data-pick-say role="status"></p>${flame(S.t('add'), 'data-add-picked')}` : `<p class="thing__gone">${S.t('gone_text')}</p>`}
+<p class="pick__say" data-pick-say role="status"></p>${flame(S.t('add'), 'data-add-picked')}<noscript><p>${S.t('nojs_bag')}</p></noscript>` : `<p class="thing__gone">${S.t('gone_text')}</p>`}
 <ul class="thing__facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
 <p class="thing__post">${S.t('post_short')} <a href="${S.to('/delivery')}">${S.t('nav_delivery')}</a></p>
 ${r ? `<p class="thing__song">${playBtn(S, r)}<span>${S.t('goes_with')} <a href="${S.to('/music/' + r.slug)}">${esc(r.title)}</a></span></p>` : ''}</div>

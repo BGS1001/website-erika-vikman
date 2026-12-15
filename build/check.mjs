@@ -48,5 +48,19 @@ const old = ['/', '/collections', '/collections/all', '/collections/all-products
 for (const u of old) { count.redirects++; const to = land(u).split('?')[0]; if (!pages.has(to)) err('vercel.json', `${u} lands on ${to}, which does not exist`); }
 for (const m of readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)/g)) if (!pages.has(m[1].replace(site.url, '') || '/')) err('sitemap.xml', `unknown page ${m[1]}`);
 const robots = readFileSync(join(OUT, 'robots.txt'), 'utf8'); if (/^Sitemap:/m.test(robots) !== site.accepted || /Disallow: \/$/m.test(robots)) err('robots.txt', 'does not follow data/site.json');
+// the styles keep to DESIGN.md: a new value goes into the contract first, then into these lists
+const css = readFileSync('src/site.css', 'utf8').replace(/url\([^)]*\)|:root\{[^}]*\}/g, ''), off = (what, v) => err('site.css', `${what} outside DESIGN.md: ${v}`);
+const STEPS = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128]), TIMES = new Set([1, 90, 110, 240, 320, 420]), DRAWN = /top__name|icon__line|menu \.map__list b|word__huge|lost__n/;
+for (const [, who, what] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (!/@font-face/.test(who)) {
+  for (const [, k, v] of what.matchAll(/(?:^|;)\s*([\w-]+):([^;]+)/g)) {
+    if (/#[0-9a-f]{3,8}\b|\b(rgb|hsl)a?\(/i.test(v)) off('colour', `${who.trim()} ${k}:${v}`);
+    if (/^(margin|padding|gap|row-gap|column-gap)/.test(k)) for (const [, n, u] of v.matchAll(/(\d*\.?\d+)(rem|px)\b/g)) if (!STEPS.has(n * (u === 'rem' ? 16 : 1))) off('spacing', `${who.trim()} ${k}:${v}`);
+    if (/^font(-size)?$/.test(k) && !/var\(--t-|inherit/.test(v) && !DRAWN.test(who)) off('type size', `${who.trim()} ${k}:${v}`);
+    if (k === 'font-weight' && !/^(400|500|900)$/.test(v)) off('weight', `${who.trim()} ${v}`);
+    if (k === 'border-radius' && !/^(0|50%|99px)$/.test(v)) off('radius', `${who.trim()} ${v}`);
+    if (/cubic-bezier|steps\(/.test(v)) off('curve', `${who.trim()} ${v}`);
+    for (const [, n] of v.matchAll(/(?<![\w.-])(\d+)ms\b/g)) if (!TIMES.has(+n) && (n < 900 || n > 1400)) off('duration', `${who.trim()} ${k}:${v}`);
+  }
+}
 console.log(`${count.pages} pages, ${count.links} links (${count.outside} of them outside), ${count.pictures} pictures, ${count.schema} schema blocks, ${count.redirects} old addresses`);
 if (bad.length) { console.log(`\n${bad.length} problems:\n` + [...new Set(bad)].slice(0, 60).join('\n')); process.exitCode = 1; } else console.log('0 problems');

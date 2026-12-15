@@ -57,7 +57,7 @@ side.addEventListener('click', async () => {
     await go(0, 1); flip(); await go(1, 0);
   } else {
     const go = (a, b, ms, easing) => c.animate({ transform: [`translateY(${a}%)`, `translateY(${b}%)`] }, { duration: ms, easing, fill: 'forwards' }).finished;
-    await go(130, 0, 520, 'cubic-bezier(.5,0,.3,1)'); flip(); await go(0, -135, 620, 'cubic-bezier(.6,0,.2,1)');
+    const draw = 'cubic-bezier(.45,0,.2,1)'; await go(130, 0, 520, draw); flip(); await go(0, -135, 620, draw);
   }
   c.remove(); turning = false;
 });
@@ -79,7 +79,7 @@ function open(dl) {
 }
 function shut(dl) {
   if (!dl.open || dl._shutting) return; dl._shutting = true; dl.classList.remove('is-open');
-  setTimeout(() => { dl.close(); dl._shutting = false; root.style.overflow = ''; }, 300);
+  setTimeout(() => { dl.close(); dl._shutting = false; root.style.overflow = ''; }, 320);
 }
 const dialog = (cls, label, inner) => {
   const dl = el(`<dialog class="${cls}" aria-label="${safe(label)}">${inner}</dialog>`); d.body.append(dl);

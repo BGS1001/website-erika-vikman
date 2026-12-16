@@ -75,7 +75,9 @@ top.addEventListener('focusin', () => top.classList.remove('is-away'));
 /* ---------- dialogs: where the browser has none, the links lead to the footer list and the bag page ---------- */
 const modal = typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype;
 function open(dl) {
-  if (dl.open) return; root.style.overflow = 'hidden'; dl.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => dl.classList.add('is-open')));
+  if (dl.open || dl._opening) return; dl._opening = true;
+  // showModal restyles the whole page (over 100 ms on a slow phone): let the press paint first
+  requestAnimationFrame(() => setTimeout(() => { dl._opening = false; root.style.overflow = 'hidden'; dl.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => dl.classList.add('is-open'))); }));
 }
 function shut(dl) {
   if (!dl.open || dl._shutting) return; dl._shutting = true; dl.classList.remove('is-open');

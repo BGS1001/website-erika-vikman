@@ -19,7 +19,7 @@ L = [640, 1100, 1800]         # full-width pictures
 
 # id: (file, widths, options). crop is (left, top, right, bottom) as shares of the original.
 JOBS = {
-    'cross': ('cut/cross-rgba.png', [420, 620, 820, 1024], {}),
+    'saint': ('cut/cross-rgba.png', [420, 620, 820, 1024], {}),
     'logo': ('shop/brand/logo-orange.png', [1000, 1600], {'mask': (0, 0, 0)}),
     'logo-orange': ('shop/brand/logo-orange.png', [1000], {'mask': (232, 69, 28)}),
     'emblem': ('shop/brand/banner.png', [700, 1000, 1400], {'crop': (0, .19, 1, .81)}),

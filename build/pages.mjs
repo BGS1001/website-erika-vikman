@@ -19,13 +19,13 @@ export function home(S) {
   const t1 = story.chapters[0];
   return {
     path: '/', title: S.t('home_title'), desc: S.t('home_desc'), og: '/og/home.jpg', cls: 'is-home',
-    preload: preload('cross', FIG),
+    preload: preload('saint', FIG),
     schema: [ERIKA(S), { '@type': 'WebSite', '@id': site.url + '/#site', url: abs(S, '/'), name: site.name, inLanguage: S.lang }],
     body: `
 <section class="icon">
 <div class="icon__stage">${HALO}
 <h1 class="icon__name"><span class="sr">${site.name}</span></h1>
-${pic('cross', { cls: 'icon__figure', alt: S.t('alt_cross'), sizes: FIG, eager: true })}</div>
+${pic('saint', { cls: 'icon__figure', alt: S.t('alt_cross'), sizes: FIG, eager: true })}</div>
 ${flames('icon__flames')}
 <div class="icon__foot"><p class="icon__line"><span>${S.t('hero_1')}</span> <span>${S.t('hero_2')}</span></p>
 <div class="icon__act">${flame(S.t('get_tickets'), `href="${S.to('/tour')}"`)}${n ? `<p data-next-line>${S.t('next_show', { d: S.short(n.date), x: esc(S.pick(n.city) + ', ' + S.pick(n.venue)) })}</p>` : ''}</div></div>

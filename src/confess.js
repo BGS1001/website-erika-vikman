@@ -1,18 +1,33 @@
-// The confessional: her face behind a grille of dots. Type a sin, it appears in the dots; burn it, it is gone.
+// The confessional: her face flies together out of pieces. Type a sin and the picture breaks into a grille of dots
+// that spells it; burn it, it is gone and the picture is whole again.
 // Everything happens on this device. Loaded only when the visitor comes near.
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FRAG = `precision highp float;
-uniform vec2 r,fit,mid;uniform sampler2D face,txt;uniform float open,burn,t,cell,on;uniform vec3 ptr;
+uniform vec2 r,fit,mid;uniform sampler2D face,txt;uniform float open,burn,t,cell,grid;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec3 shot(vec2 q){return texture2D(face,(q/r-.5)*fit+mid).rgb;}
 void main(){
- vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y),g=px/cell;float o=mod(floor(g.y),2.)*.5;g.x+=o;
+ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y);vec3 ink=vec3(.086,.075,.059),res=ink;
+ if(open<1.){
+  // the photograph in pieces: each flies in from its own side, turning, and drops into its place
+  float S=r.x/5.;vec2 home=floor(px/S),last=floor((r-1.)/S);
+  for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){
+   vec2 id=home+vec2(float(i),float(j));if(id.x<0.||id.y<0.||id.x>last.x||id.y>last.y)continue;
+   float n=h(id),q=clamp((open-n*.6)/.4,0.,1.);if(q<=0.)continue;
+   float way=(1.-q)*(1.-q)*(1.-q),a=(n-.5)*5.*way;
+   vec2 at=(id+.5)*S+vec2(cos(n*40.),sin(n*40.))*way*S*1.4,d=mat2(cos(a),-sin(a),sin(a),cos(a))*(px-at)/(1.-.55*way);
+   float e=max(abs(d.x),abs(d.y));if(e>S*.5+.5)continue;
+   res=way>.002&&e>S*.5-cell*.3?vec3(.945,.886,.235):shot((id+.5)*S+d);
+  }
+ }else res=shot(px);
+ vec2 g=px/cell;float o=mod(floor(g.y),2.)*.5;g.x+=o;
  vec2 id=floor(g),c=(id+.5-vec2(o,0.))*cell;float n=h(id),d=length(px-c)/cell;
- float near=exp(-pow(distance(c,ptr.xy)/(min(r.x,r.y)*.3),2.))*ptr.z;
- vec3 far=texture2D(face,(c/r-.5)*fit+mid).rgb,real=texture2D(face,(px/r-.5)*fit+mid).rgb;
- float lum=dot(far,vec3(.3,.59,.11)),wave=clamp(open*1.7-n*.25-length(c/r-.5)*.6,0.,1.);
- float size=mix(.12,.6,sqrt(lum))*wave;size=mix(size,.78,near*wave);size*=1.-.62*on*(1.-burn);
- vec3 col=mix(far*1.06,real,near),ink=vec3(.086,.075,.059);
- vec3 res=mix(ink,col,smoothstep(size,size-1.4/cell,d));
+ if(grid>0.){
+  vec3 far=shot(c);float lum=dot(far,vec3(.3,.59,.11));
+  // at .8 the dots cover everything: the grille grows out of the whole picture
+  float size=mix(.8,mix(.12,.6,sqrt(lum))*(1.-.62*(1.-burn)),grid);
+  res=mix(ink,mix(res,far,grid),smoothstep(size,size-1.4/cell,d));
+ }
  float lift=burn*burn*(.25+n)*r.y*.55;vec2 q=c+vec2(sin(n*40.+t*5.)*cell*3.*burn,lift);
  float a=q.y<r.y?texture2D(txt,q/r).a:0.;float life=smoothstep(n*.65,n*.65+.35,burn);
  float s2=a*.56*(1.-life);vec3 fire=mix(vec3(.945,.886,.235),vec3(.91,.27,.11),clamp(life*1.6+burn*.4,0.,1.));
@@ -21,7 +36,7 @@ void main(){
 
 export default function confess(box, { W, say, tell, soft, calm }) {
   const $ = (s, e = box) => e.querySelector(s), form = $('[data-confess-form]'), after = $('[data-confess-after]'), stage = $('.confess__stage'), cv = $('canvas', stage);
-  const F = form.elements; let gl, U = {}, tex = {}, on = 0, burn = 0, opened = 0, started = 0, visible = false, raf = 0, ptr = { x: 0, y: 0, z: 0, held: 0 }, dpr = 1, dirty = true;
+  const F = form.elements; let gl, U = {}, tex = {}, on = 0, burn = 0, grid = 0, opened = 0, started = 0, due = false, visible = false, raf = 0, dpr = 1, dirty = true;
   const txt = document.createElement('canvas'), tc = txt.getContext('2d', { willReadFrequently: true });
 
   /* ---- the grille ---- */
@@ -31,7 +46,7 @@ export default function confess(box, { W, say, tell, soft, calm }) {
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return false;
     gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    for (const k of ['r', 'fit', 'mid', 'face', 'txt', 'open', 'burn', 't', 'cell', 'on', 'ptr']) U[k] = gl.getUniformLocation(p, k);
+    for (const k of ['r', 'fit', 'mid', 'face', 'txt', 'open', 'burn', 't', 'cell', 'grid']) U[k] = gl.getUniformLocation(p, k);
     const make = (unit, src) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return x; };
     txt.width = txt.height = 2; tex.face = make(0, img); tex.txt = make(1, txt); gl.uniform1i(U.face, 0); gl.uniform1i(U.txt, 1);
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; box.classList.remove('is-live'); });
@@ -55,24 +70,26 @@ export default function confess(box, { W, say, tell, soft, calm }) {
     gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, txt);
   }
   function frame(now) {
-    raf = 0; if (!gl || !visible) return; const quiet = calm(), slow = soft.matches;
-    if (!started) started = now; opened = quiet ? 1 : Math.min(1, (now - started) / (slow ? 2400 : 1500));
-    // nobody touching: the grille opens by itself, a slow look from eye to eye
-    if (!ptr.held) { const k = now / (slow ? 5200 : 2600); ptr.x += ((.5 + Math.sin(k) * .2) * cv.width - ptr.x) * .04; ptr.y += ((.4 + Math.sin(k * 1.7) * .14) * cv.height - ptr.y) * .04; ptr.z += ((quiet ? 0 : on ? .15 : .75) - ptr.z) * .04; }
-    else ptr.z += (1 - ptr.z) * .18;
-    gl.uniform1f(U.open, 1 - (1 - opened) ** 3); gl.uniform1f(U.burn, burn); gl.uniform1f(U.on, on); gl.uniform1f(U.t, now / 1000); gl.uniform3f(U.ptr, ptr.x, ptr.y, ptr.z); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!quiet || opened < 1 || burn || dirty) { dirty = false; go(); }
+    raf = 0; if (!gl || !visible) return; const quiet = calm();
+    if (due && !started) started = now; opened = quiet ? 1 : started ? Math.min(1, (now - started) / 3200) : 0;
+    grid = quiet || Math.abs(on - grid) < .01 ? on : grid + (on - grid) * .12;
+    gl.uniform1f(U.open, opened); gl.uniform1f(U.burn, burn); gl.uniform1f(U.grid, grid); gl.uniform1f(U.t, now / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // a whole, still photograph costs nothing: draw only while something moves
+    if ((due && opened < 1) || burn || grid !== on || dirty) { dirty = false; go(); }
   }
   const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  // half of it on screen: it assembles; once it has left altogether it will do it again
+  const replay = () => { due = true; started = 0; go(); };
   const img = new Image(); img.src = box.dataset.face;
   img.decode().then(() => document.fonts.load('80px Consent')).then(() => {
     ratio = img.naturalWidth / img.naturalHeight; try { if (!setup(img)) return; } catch { gl = null; return; }
-    size(); ptr.x = cv.width / 2; ptr.y = cv.height / 2; box.classList.add('is-live'); new ResizeObserver(() => { size(); go(); }).observe(stage);
-    new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) go(); }).observe(stage);
+    size(); box.classList.add('is-live'); new ResizeObserver(() => { size(); go(); }).observe(stage);
+    new IntersectionObserver(([x]) => {
+      visible = x.isIntersecting; if (!visible) { due = false; started = 0; dirty = true; return; }
+      if (!due && x.intersectionRatio >= .5) replay(); else go();
+    }, { threshold: [0, .5] }).observe(stage);
   }).catch(() => {});
-  const at = e => { const b = cv.getBoundingClientRect(); ptr.x = (e.clientX - b.left) * dpr; ptr.y = (e.clientY - b.top) * dpr; };
-  stage.addEventListener('pointerdown', e => { ptr.held = 1; at(e); go(); }, { passive: true }); stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || ptr.held) { ptr.held = 1; at(e); } }, { passive: true });
-  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) stage.addEventListener(ev, () => { ptr.held = 0; }, { passive: true });
+  stage.addEventListener('click', replay);
 
   /* ---- sin, fire, answer ---- */
   let wait; F.sin.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { words(F.sin.value); go(); }, 60); });
@@ -92,7 +109,7 @@ export default function confess(box, { W, say, tell, soft, calm }) {
   async function card(sin, who) {
     const c = C.getContext('2d'), [w, h] = [C.width, C.height], sinner = document.documentElement.classList.contains('sinner');
     const up = sinner ? '#E8451C' : '#3A9FD4', down = sinner ? '#16130F' : '#E8451C', onDown = sinner ? '#F3EEE2' : '#16130F', name = sinner ? '#16130F' : '#E8451C';
-    const [fig, logo, fl] = await Promise.all([load('/img/cross-1024.webp'), load('/img/logo-1600.webp'), load('/img/flames-a.svg'), document.fonts.load('120px Consent'), document.fonts.load('900 60px Archivo')]);
+    const [fig, logo, fl] = await Promise.all([load('/img/saint-1024.webp'), load('/img/logo-1600.webp'), load('/img/flames-a.svg'), document.fonts.load('120px Consent'), document.fonts.load('900 60px Archivo')]);
     c.fillStyle = up; c.fillRect(0, 0, w, h);
     const path = document.querySelector('.halo path').getAttribute('d'); c.save(); c.translate(w / 2, 560); c.scale(.36, .36); c.fillStyle = '#F1E23C'; c.fill(new Path2D(path), 'evenodd'); c.restore();
     const tinted = (im, col, W1, H1) => { const x = document.createElement('canvas'); x.width = W1; x.height = H1; const k = x.getContext('2d'); k.drawImage(im, 0, 0, W1, H1); k.globalCompositeOperation = 'source-in'; k.fillStyle = col; k.fillRect(0, 0, W1, H1); return x; };

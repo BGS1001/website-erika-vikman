@@ -50,7 +50,7 @@ for (const m of readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([
 const robots = readFileSync(join(OUT, 'robots.txt'), 'utf8'); if (/^Sitemap:/m.test(robots) !== site.accepted || /Disallow: \/$/m.test(robots)) err('robots.txt', 'does not follow data/site.json');
 // the styles keep to DESIGN.md: a new value goes into the contract first, then into these lists
 const css = readFileSync('src/site.css', 'utf8').replace(/url\([^)]*\)|:root\{[^}]*\}/g, ''), off = (what, v) => err('site.css', `${what} outside DESIGN.md: ${v}`);
-const STEPS = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128]), TIMES = new Set([1, 90, 110, 240, 320, 420]), DRAWN = /top__name|icon__line|menu \.map__list b|word__huge|lost__n/;
+const STEPS = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128]), TIMES = new Set([1, 90, 110, 240, 320, 420, 600, 2600]), DRAWN = /top__name|icon__line|menu \.map__list b|word__huge|lost__n/;
 for (const [, who, what] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (!/@font-face/.test(who)) {
   for (const [, k, v] of what.matchAll(/(?:^|;)\s*([\w-]+):([^;]+)/g)) {
     if (/#[0-9a-f]{3,8}\b|\b(rgb|hsl)a?\(/i.test(v)) off('colour', `${who.trim()} ${k}:${v}`);

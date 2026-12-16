@@ -31,7 +31,10 @@ for (const name of which === 'all' ? Object.keys(V) : which.split(',')) {
 
   await part('hero', async () => {
     const t = await open('/'); const early = await t.evaluate(() => document.getAnimations().filter(a => /rise|halo|climb|fade/.test(a.animationName)).map(a => a.animationName).join()); ok('hero: arrives', early.split(',').filter(Boolean).length >= 3, early || 'nothing is moving');
-    await wait(1500); const a = await tr(t, '.icon__flames i'); await wait(1000); const f = await tr(t, '.icon__flames i'); ok('hero: fire burns', a !== f && a !== 'none', `${a} / ${f}`);
+    await wait(900); const way = await tr(t, '.icon__name'); await wait(600); const still = await tr(t, '.icon__name'); ok('hero: the name is still on its way after 1.5 s', way !== still, `${way} / ${still}`);
+    const x = () => t.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.icon__flames i')).transform).m41);
+    const a = await x(); await wait(1000); const f = await x(); ok('hero: the tongues travel', Math.abs(a - f) > 8, `${a} / ${f}`);
+    await wait(1500);
     const h0 = await tr(t, '.icon .halo'), n0 = await tr(t, '.icon__name'); await t.evaluate(() => scrollTo({ top: innerHeight * .4, behavior: 'instant' })); await wait(250); const h1 = await tr(t, '.icon .halo'), n1 = await tr(t, '.icon__name'); ok('hero: halo and name answer the scroll', h0 !== h1 && n0 !== n1, h0 + ' / ' + h1); await t.close();
   });
   await part('side', async () => {
@@ -52,15 +55,17 @@ for (const name of which === 'all' ? Object.keys(V) : which.split(',')) {
     const y0 = await tr(t, '.top'); await t.evaluate(() => scrollTo({ top: 900, behavior: 'instant' })); await wait(60); await t.evaluate(() => scrollBy({ top: 400, behavior: 'instant' })); await wait(600); const y1 = await tr(t, '.top'); await t.evaluate(() => scrollBy({ top: -300, behavior: 'instant' })); await wait(600); const y2 = await tr(t, '.top'); ok('header: steps aside and returns', y1 !== y2 && /-5\d|-6\d|-3\d/.test(y1), `${y0} ${y1} ${y2}`); await t.close();
   });
   await part('altar', async () => {
-    const t = await open('/'); await wait(300); const wide = await t.evaluate(() => { const a = document.querySelector('[data-altar]'); return a.scrollWidth <= a.clientWidth + 4; }); const w = '.wing:nth-child(2) .wing__in', a = await tr(t, w); await mid(t, '[data-altar]');
+    const t = await open('/'); await wait(300); const wide = await t.evaluate(() => { const a = document.querySelector('[data-altar]'); return a.scrollWidth <= a.clientWidth + 4; }); const w = '.wing:nth-child(2) .wing__in', a = await tr(t, w);
+    if (!wide) { const one = () => t.evaluate(() => { const c = getComputedStyle(document.querySelector('.wing .wing__in')); return [+c.opacity, c.transform]; }); const before = await one(); await mid(t, '[data-altar]'); await t.waitForFunction(() => document.querySelector('[data-altar]').classList.contains('is-in')); await wait(500); const during = await one(); await wait(2200); const after = await one(); ok('altar: the cards unfold when you get there', before[0] === 0 && during[1] !== after[1] && after[0] === 1, `${before} / ${during} / ${after}`); }
+    await mid(t, '[data-altar]');
     if (wide) { await wait(700); const m = await tr(t, w); await wait(1900); const z = await tr(t, w); ok('altar: wings open', a !== z && (m !== z || slow > 1), `${a} / ${m} / ${z}`); }
     else { await wait(300); await t.evaluate(() => document.querySelector('[data-altar]').scrollBy({ left: 170, behavior: 'instant' })); await wait(350); const m = await tr(t, w); await t.evaluate(() => { const x = document.querySelector('[data-altar]'); x.scrollTo({ left: document.querySelector('.wing:nth-child(2)').offsetLeft - 30, behavior: 'instant' }); }); await wait(600); const z = await tr(t, w); ok('altar: wings open', a !== m && a !== z, `${a} / ${m} / ${z}`); }
     await t.close();
   });
   await part('confess', async () => {
-    const t = await open('/'); await mid(t, '.confess__stage', .45); await wait(2600); const live = await t.evaluate(() => document.querySelector('.confess').classList.contains('is-live')); if (!live) { ok('confession: the grille breathes', e === 'webkit' ? null : false, 'no WebGL'); }
+    const t = await open('/'); await mid(t, '.confess__stage', .45); await wait(2600); const live = await t.evaluate(() => document.querySelector('.confess').classList.contains('is-live')); if (!live) { ok('confession: the face assembles', e === 'webkit' ? null : false, 'no WebGL'); }
     const shot = async () => (await t.locator('.confess__stage').screenshot({ type: 'png' })); const diff = (p, q) => { let n = 0; const l = Math.min(p.length, q.length); for (let i = 0; i < l; i += 97) if (p[i] !== q[i]) n++; return n / (l / 97); };
-    if (live) { const p = await shot(); await wait(1200); const q = await shot(); ok('confession: the grille breathes', diff(p, q) > .02, diff(p, q).toFixed(3)); }
+    if (live) { await wait(2400); await shot(); await wait(700); const p = await shot(); await wait(900); const q = await shot(); ok('confession: a whole picture holds still', diff(p, q) === 0, diff(p, q).toFixed(3)); await tap(t, '.confess__stage'); await wait(300); const r = await shot(); await wait(900); const u = await shot(); ok('confession: the face assembles', diff(r, u) > .2 && diff(r, p) > .2, `${diff(r, u).toFixed(3)} ${diff(r, p).toFixed(3)}`); await wait(3500); }
     const net = []; t.on('request', r => net.push(r.url())); await t.locator('#sin').fill('I ate the last cinnamon bun'); await wait(500); const typed = live && await shot(); await t.locator('#who').fill('Test'); await tap(t, '.confess .flame-btn'); await wait(700); if (live) { const burning = await shot(); ok('confession: the words burn', diff(typed, burning) > .02, diff(typed, burning).toFixed(3)); }
     await t.waitForSelector('[data-confess-after]:not([hidden])'); await wait(900); const ink = await t.evaluate(() => { const k = document.querySelector('[data-card]'), d = k.getContext('2d').getImageData(0, 0, k.width, k.height).data, s = new Set(); for (let i = 0; i < d.length; i += 40004) s.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]); return s.size; }); ok('confession: a card is drawn', ink > 6, ink + ' colours');
     const out = net.filter(u => !u.startsWith(base) && !u.startsWith('blob') && !u.startsWith('data')); ok('confession: nothing leaves the phone', !out.length && !net.some(u => /cinnamon|Test/.test(decodeURIComponent(u))), out.join(' ')); await t.close();

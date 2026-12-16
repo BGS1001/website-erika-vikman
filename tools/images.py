@@ -57,6 +57,8 @@ JOBS = {
     'loop-ilosaarirock': ('frames/loop-ilosaarirock.png', [360, 540], {}),
     'loop-ruisrock': ('frames/loop-ruisrock.png', [360, 540], {}),
     'loop-ziggo': ('frames/loop-ziggo.png', [360, 540], {}),
+    'card-en': ('frames/card-en.png', [480, 960], {}),
+    'card-fi': ('frames/card-fi.png', [480, 960], {}),
 }
 
 def products():

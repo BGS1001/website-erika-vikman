@@ -437,7 +437,7 @@ html:not(.js) :is(.stall__tools,.sins .chips,.confess__form,.write,[data-add-pic
 .ch__pic figcaption{font-size:var(--t-s);margin-top:.5rem}
 .ch__say h2{font-size:var(--t-b);line-height:.88;margin-bottom:1.25rem}
 .ch__say h2 small{display:block;font:900 var(--t-l)/1 var(--plain);font-stretch:62%;word-spacing:.08em;margin-bottom:.5rem}
-.ch__say p{max-width:36em}
+.ch__say p{max-width:34em}
 .ch__say>p+p{margin-top:1rem}
 blockquote{margin-top:2rem}
 blockquote p{font:400 var(--t-h)/1.02 var(--gothic);max-width:20em!important}
@@ -481,7 +481,7 @@ cite{display:block;font-style:normal;font-size:var(--t-s);margin-top:.75rem}
 .proof h2{font-size:var(--t-b);line-height:.9;margin-top:2rem}
 .proof.band-ink h2,.proof.band-flame h2,.proof.band-sky h2{margin-top:0}
 .bios{display:grid;gap:2.5rem;margin-top:2rem}
-.bios p{margin:.75rem 0 1rem;max-width:36em}
+.bios p{margin:.75rem 0 1rem;max-width:34em}
 .facts{display:grid;gap:2rem 1.5rem;margin-top:2rem}
 .facts dt{font:900 var(--t-b)/.85 var(--plain);font-stretch:62%;word-spacing:.08em;letter-spacing:-.01em;white-space:nowrap}
 .facts dd{margin-top:.5rem;max-width:22em}

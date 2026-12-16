@@ -244,9 +244,14 @@ const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Helsinki' }).
 if (nights.length) {
   const ahead = nights.filter(x => x.dataset.date >= today); nights.forEach(x => { if (x.dataset.date < today) x.classList.add('is-over'); });
   nights.forEach(x => x.classList.toggle('is-next', x === ahead[0]));
-  const max = +$('[data-nights]').dataset.nights; if (max) ahead.slice(max).forEach(x => { x.hidden = true; });
+  const max = +$('[data-nights]').dataset.nights; if (max) ahead.forEach((x, i) => { x.hidden = i >= max; });
   for (const x of ahead) { const k = Math.round((Date.parse(x.dataset.date) - Date.parse(today)) / 864e5), s = $('[data-days]', x); if (x === ahead[0] || k < 2) { s.textContent = k < 2 ? W['days_' + k] : say('days_n', { n: k }); s.hidden = false; } }
-  if (!ahead.length) $('[data-next-line]')?.remove();
+  // a leg whose last night is over leaves with its heading; the first screen names the night that is next today, not on the day of the build
+  const n = ahead[0], none = $('[data-none]'), line = $('[data-next-line]'), all = $('[data-all-nights]');
+  $$('[data-leg]').forEach(l => { l.hidden = !$('.night:not(.is-over)', l); });
+  if (none) none.hidden = !!n;
+  if (line) { line.hidden = !n; if (n) line.textContent = say('next_show', { d: $('time b', n).textContent, x: `${$('h3', n).firstChild.textContent}, ${$('p b', n).textContent}` }); }
+  if (all) { all.textContent = say('all_nights', { n: ahead.length }); all.parentNode.hidden = ahead.length < 2; }
 }
 
 /* ---------- the altar folds under a finger ---------- */

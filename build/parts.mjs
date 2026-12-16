@@ -72,9 +72,9 @@ ${say ? `<h${level}>${goth(v.title)}</h${level}><p>${esc(S.pick(v.where))}${v.se
 export const loops = (S, list) => `<div class="loops" data-swipe>${list.map(l => `<figure class="loop"><button type="button" class="loop__frame" aria-label="${esc(S.t('loop_x', { x: S.pick(l.alt) }))}">${pic('loop-' + l.id, { sizes: '(min-width:992px) 30vw, 60vw' })}<video data-loop="/video/${l.id}.mp4" muted playsinline loop preload="none" width="540" height="960" aria-hidden="true"></video></button><figcaption><b>${esc(l.place)}</b> ${esc(S.pick(l.where))} <small>${S.t('film_by')} ${esc(l.by)}</small></figcaption></figure>`).join('')}</div>`;
 
 const CC = { PL: 'PL', DE: 'DE', NL: 'NL', GB: 'UK', FI: 'FI' };
-export function night(S, n, { level = 3, next = false } = {}) {
+export function night(S, n, { level = 3, next = false, hidden = false } = {}) {
   const meta = [n.doors && S.t('doors', { t: S.lang === 'fi' ? n.doors.replace(':', '.') : n.doors }), n.age && S.t('age', { n: n.age }), n.price].filter(Boolean);
-  return `<li class="night${next ? ' is-next' : ''}" data-date="${n.date}" id="d${n.date}">
+  return `<li class="night${next ? ' is-next' : ''}" data-date="${n.date}" id="d${n.date}"${hidden ? ' hidden' : ''}>
 <time datetime="${n.date}"><span>${S.day(n.date)}</span> <b>${S.short(n.date)}</b></time>
 <div class="night__where"><h${level}>${esc(S.pick(n.city))}<sup>${CC[n.country]}</sup></h${level}>
 <p><b>${esc(S.pick(n.venue))}</b>${n.place ? `, ${esc(S.pick(n.place))}` : ''}${n.address ? `, ${esc(n.address)}` : ''}</p>${meta.length ? `<p class="night__meta">${meta.map(esc).join(' · ')}</p>` : ''}${n.note ? `<p class="night__note">${esc(S.pick(n.note))}</p>` : ''}</div>
@@ -150,7 +150,7 @@ const speakPath = (S, path) => S.other === 'fi' ? (path === '/' ? '/fi' : '/fi' 
 // The few words the script needs, in the page's language.
 const words = S => ({
   lang: S.lang, u_shop: S.to('/shop'), u_checkout: site.checkout, free: site.freeShippingFrom,
-  ...Object.fromEntries(['bag', 'bag_empty', 'bag_go', 'checkout', 'checkout_note', 'subtotal', 'remove_x', 'more_x', 'less_x', 'added_x', 'free_left', 'free_done', 'close', 'play_x', 'pause_x', 'preview', 'full_song', 'days_0', 'days_1', 'days_n', 'menu', 'copied', 'card_done', 'answers', 'sinner', 'no_wares', 'wares_n', 'to_fi', 'to_fi_yes', 'to_fi_no', 'changed_price', 'changed_gone', 'mail_copied', 'pick_first'].map(k => [k, strip(S, k)]))
+  ...Object.fromEntries(['bag', 'bag_empty', 'bag_go', 'checkout', 'checkout_note', 'subtotal', 'remove_x', 'more_x', 'less_x', 'added_x', 'free_left', 'free_done', 'close', 'play_x', 'pause_x', 'preview', 'full_song', 'days_0', 'days_1', 'days_n', 'next_show', 'all_nights', 'menu', 'copied', 'card_done', 'answers', 'sinner', 'no_wares', 'wares_n', 'to_fi', 'to_fi_yes', 'to_fi_no', 'changed_price', 'changed_gone', 'mail_copied', 'pick_first'].map(k => [k, strip(S, k)]))
 });
 // Placeholders stay in: the script fills them.
 const strip = (S, k) => { if (!strings[k]) throw new Error(`No string "${k}" in data/strings.json`); return S.pick(strings[k]); };

@@ -31,11 +31,11 @@ ${flames('icon__flames')}
 <div class="icon__act">${flame(S.t('get_tickets'), `href="${S.to('/tour')}"`)}${n ? `<p data-next-line>${S.t('next_show', { d: S.short(n.date), x: esc(S.pick(n.city) + ', ' + S.pick(n.venue)) })}</p>` : ''}</div></div>
 </section>
 
-<section class="coming band-fire" aria-labelledby="h-tour">
+<section class="coming band-fire" aria-labelledby="h-tour" data-leg>
 <div class="wrap"><h2 id="h-tour" class="big">${S.t('nav_tour')}</h2>
 <p class="lead">${S.t('home_tour_lead')}</p>
-<ol class="nights" data-nights="4">${ahead.slice(0, 5).map((x, i) => night(S, x, { next: !i })).join('')}</ol>
-<p class="more"><a class="ink-btn" href="${S.to('/tour')}">${S.t('all_nights', { n: ahead.length })}</a></p></div>
+<ol class="nights" data-nights="4">${ahead.map((x, i) => night(S, x, { next: !i, hidden: i > 3 })).join('')}</ol>
+<p class="more"><a class="ink-btn" data-all-nights href="${S.to('/tour')}">${S.t('all_nights', { n: ahead.length })}</a></p></div>
 </section>
 
 <section class="altar band-ink" aria-labelledby="h-three">
@@ -95,9 +95,9 @@ export function tour(S) {
 <section class="saint saint--tour">${pic('live-arm', { alt: S.t('alt_arm'), sizes: '100vw', cls: 'saint__pic', eager: true })}<div class="saint__say wrap"><h1 class="huge">${S.t('nav_tour')}</h1><p class="lead">${S.t('tour_lead')}</p></div></section>
 <section class="coming coming--page band-fire">
 <div class="wrap">
-${homeGround.length ? `<h2 class="nights__head">${S.t('tour_home')}</h2>${rows(homeGround, true)}` : ''}
-${eu.length ? `<div class="euro">${pic('poster', { cls: 'euro__pic', alt: S.t('alt_poster'), sizes: '(min-width:992px) 26vw, 92vw' })}<div><h2 class="nights__head">${shows.tour.name} <span>${esc(S.pick(shows.tour.season))}</span></h2>${rows(eu, !homeGround.length)}</div></div>` : ''}
-${ahead.length ? '' : `<p class="lead">${S.t('tour_none')}</p>`}</div>
+${homeGround.length ? `<div data-leg><h2 class="nights__head">${S.t('tour_home')}</h2>${rows(homeGround, true)}</div>` : ''}
+${eu.length ? `<div class="euro" data-leg>${pic('poster', { cls: 'euro__pic', alt: S.t('alt_poster'), sizes: '(min-width:992px) 26vw, 92vw' })}<div><h2 class="nights__head">${shows.tour.name} <span>${esc(S.pick(shows.tour.season))}</span></h2>${rows(eu, !homeGround.length)}</div></div>` : ''}
+<p class="lead" data-none${ahead.length ? ' hidden' : ''}>${S.t('tour_none')}</p></div>
 </section>
 <section class="bring band-ink"><div class="wrap bring__in"><div><h2>${S.t('tour_book')}</h2><p class="lead">${S.t('tour_book_text')}</p><p class="more"><a class="cream-btn" href="${S.to('/contact')}">${S.t('tour_book_go')}</a></p></div>${pic('live-sit', { alt: S.t('alt_sit'), sizes: '(min-width:992px) 40vw, 92vw' })}</div></section>
 <section class="been band-flame" aria-labelledby="h-been"><div class="wrap"><h2 id="h-been">${S.t('tour_been')}</h2></div>${loops(S, videos.loops)}<div class="wrap"><ol class="been__list">${behind.map(n => `<li><time datetime="${n.date}">${S.date(n.date)}</time> <b>${esc(S.pick(n.city))}</b> <span>${esc(S.pick(n.venue))}${n.note ? `. ${esc(S.pick(n.note))}` : ''}</span></li>`).join('')}</ol></div></section>` };

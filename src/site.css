@@ -321,7 +321,7 @@ option{color:var(--ink);background:var(--cream)}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none}
 .js .chips,.js .find{display:flex}
-html:not(.js) :is(.stall__tools,.sins .chips,.confess__form,[data-add-picked]){display:none}
+html:not(.js) :is(.stall__tools,.sins .chips,.confess__form,.write,[data-add-picked]){display:none}
 .chips button{min-height:2.75rem;padding:0 1rem;border:2px solid;font-weight:900;font-stretch:62%;word-spacing:.08em;font-size:var(--t-m);text-transform:uppercase;line-height:1;transition:background-color var(--d),color var(--d)}
 .chips sup{font-size:var(--t-s);vertical-align:.35em;margin-left:.15em}
 .chips [aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
